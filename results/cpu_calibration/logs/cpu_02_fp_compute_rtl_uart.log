@@ -1,0 +1,5 @@
+[BENCH] cpu_02_fp_compute start (DGEMM 24x24)
+[METRIC] fpu_dgemm_cycles=15811
+[METRIC] total_soc_cycles=123533
+[METRIC] errors=0
+[PASS] cpu_02_fp_compute (errors=0)

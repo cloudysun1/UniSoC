@@ -1,0 +1,30 @@
+{
+  "simulator": "gem5_cmodel",
+  "workload": "05_qwen_vtrace",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 14.309,
+  "metrics": {
+    "gpu_cycles": 948203,
+    "offload_wall_cycles": 951465,
+    "projection_cycles": 968348,
+    "gpu_noc_req_flits": 49823,
+    "gpu_noc_rsp_flits": 97854,
+    "gpu_noc_stall_cycles": 48682,
+    "gpu_noc_pkt_injected": 98447,
+    "gpu_dram_rd_reqs": 37049,
+    "gpu_dram_wr_reqs": 576,
+    "errors": 0,
+    "gem5_simTicks": 1068863000,
+    "gem5_hostSeconds": 12.48,
+    "gem5_cpu_numCycles": 1060672,
+    "gem5_cpu_committedInsts": 52494,
+    "gem5_noc_memReads": 37260,
+    "gem5_noc_memWrites": 612,
+    "gem5_vortex_gpuActiveCycles": 948203,
+    "gem5_vortex_gpuLaunches": 1,
+    "gem5_vortex_dmaReads": 37044,
+    "gem5_vortex_dmaWrites": 576
+  },
+  "log": "/data/sunhaotian/SoC/results/qwen36/05_qwen_vtrace_gem5.log"
+}

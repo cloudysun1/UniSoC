@@ -1,0 +1,619 @@
+{
+  "noc_rtl": 24,
+  "default_counters": 41,
+  "points": {
+    "base": {
+      "id": "d70817b2d085b6b26c5b4b11a0f900ecff3b61b7dce9b46690aff58bb2fe4821",
+      "config": {
+        "soc": {
+          "name": "xs_vortex_2x2_soc",
+          "clock_hz": 1000000000,
+          "clock_period_ns": 1
+        },
+        "noc": {
+          "topology": "mesh",
+          "rows": 2,
+          "cols": 2,
+          "routing": "xy_dor",
+          "virtual_networks": 2,
+          "flit_data_bits": 256,
+          "flit_data_bytes": 32,
+          "router_fifo_depth": 8,
+          "router_pipe_latency": 2,
+          "virtual_channels": 2,
+          "terminal_payload_bits": 396,
+          "router_payload_bits": 396,
+          "combine_rcva": "auto",
+          "link_flits_per_cycle": 1,
+          "nodes": {
+            "xs_cpu": {
+              "x": 0,
+              "y": 0,
+              "id": 0,
+              "role": "XiangShan Host CPU Complex"
+            },
+            "vortex_gpu": {
+              "x": 1,
+              "y": 0,
+              "id": 1,
+              "role": "Vortex GPGPU Complex (Master + MMIO)"
+            },
+            "periph_hub": {
+              "x": 0,
+              "y": 1,
+              "id": 2,
+              "role": "UART / SimCtrl / NoC Telemetry Hub"
+            },
+            "dram_ctrl": {
+              "x": 1,
+              "y": 1,
+              "id": 3,
+              "role": "Shared Main Memory Controller"
+            }
+          }
+        },
+        "memory": {
+          "dram_base": 2147483648,
+          "dram_size": 536870912,
+          "ddr4": {
+            "controller_div": 5,
+            "cmd_depth": 8,
+            "read_depth": 16,
+            "write_depth": 16,
+            "read_time": 64,
+            "write_time": 32,
+            "auto_precharge": true,
+            "bank_alignment": 8192,
+            "max_outstanding": 32
+          },
+          "dram_latency_cycles": 20,
+          "dram_bandwidth_gbps": 32,
+          "regions": {
+            "cpu_fw_base": 2147483648,
+            "cpu_fw_size": 16777216,
+            "cpu_stack_top": 2164256768,
+            "gpu_kernel_base": 2164260864,
+            "gpu_kernel_size": 16777216,
+            "shared_arg_base": 2181038080,
+            "shared_buf_base": 2181042176,
+            "flush_scratch_base": 2214592512,
+            "flush_scratch_size": 134217728
+          }
+        },
+        "mmio": {
+          "uart_base": 1080033280,
+          "uart_size": 4096,
+          "sim_exit_off": 4080,
+          "soc_cycle_off": 4088,
+          "noc_perf_base": 1342177280,
+          "noc_perf_size": 4096,
+          "vortex_base": 1342242816,
+          "vortex_size": 65536
+        },
+        "cpu": {
+          "config_name": "DefaultConfig",
+          "num_cores": 1,
+          "xlen": 64,
+          "rst_vec": 2147483648,
+          "decode_width": 8,
+          "rename_width": 8,
+          "commit_width": 8,
+          "rob_size": 160,
+          "lq_size": 120,
+          "sq_size": 64,
+          "l1i_size": "64kB",
+          "l1i_assoc": 4,
+          "l1d_size": "64kB",
+          "l1d_assoc": 4,
+          "l2_size": "2MB",
+          "l2_assoc": 8,
+          "l3_size": "32MB",
+          "l3_assoc": 16,
+          "cacheline_bytes": 64
+        },
+        "vortex": {
+          "xlen": 64,
+          "num_clusters": 1,
+          "num_cores": 2,
+          "num_warps": 4,
+          "num_threads": 4,
+          "l2_enable": 0,
+          "l3_enable": 0,
+          "dcache_writeback": 0,
+          "mem_block_size": 64,
+          "axi_data_width": 256,
+          "axi_addr_width": 64,
+          "dcr_cache_flush": 0,
+          "dcr_startup_addr0": 16,
+          "dcr_startup_addr1": 17,
+          "dcr_kernel_entry0": 18,
+          "dcr_kernel_entry1": 19,
+          "dcr_startup_arg0": 20,
+          "dcr_startup_arg1": 21,
+          "dcr_block_dim_x": 22,
+          "dcr_block_dim_y": 23,
+          "dcr_block_dim_z": 24,
+          "dcr_grid_dim_x": 25,
+          "dcr_grid_dim_y": 26,
+          "dcr_grid_dim_z": 27,
+          "dcr_lmem_size": 28,
+          "dcr_block_size": 29,
+          "dcr_warp_step_x": 30,
+          "dcr_warp_step_y": 31,
+          "dcr_warp_step_z": 32,
+          "dcr_cluster_dim_x": 33,
+          "dcr_cluster_dim_y": 34,
+          "dcr_cluster_dim_z": 35
+        }
+      },
+      "results": {
+        "01_noc_mem_bench": {
+          "firmware": {
+            "cpu_bin": "d4aaabe8a4dd4af16c4795b2de83b4b4f16ec27af2bc95994f65a7f5126d7ba7"
+          },
+          "metrics": {
+            "fast": {
+              "mmio_64reads_cycles": 4526,
+              "seq_32k_wr_cycles": 4211,
+              "seq_32k_rd_cycles": 6491,
+              "dram_528_chase_cycles": 108503,
+              "total_soc_cycles": 155215,
+              "total_noc_req_flits": 1505,
+              "total_noc_rsp_flits": 4025,
+              "total_noc_stall_cycles": 5233,
+              "total_noc_pkt_injected": 2815,
+              "total_dram_rd_reqs": 1260,
+              "total_dram_wr_reqs": 48,
+              "errors": 0
+            }
+          }
+        },
+        "02_vortex_vecadd": {
+          "firmware": {
+            "cpu_bin": "73ff9047ff214d054fa9e35723159f05bf6735e9f62863518c7c621ab03f3fba",
+            "gpu_bin": "cf45811956640244bcbc294c5a080f1279381bc0f664ae6d68a217197f9d6b03"
+          },
+          "metrics": {
+            "fast": {
+              "gpu_cycles": 24904,
+              "offload_wall_cycles": 27896,
+              "total_soc_cycles": 91515,
+              "gpu_noc_req_flits": 2696,
+              "gpu_noc_rsp_flits": 2252,
+              "gpu_noc_stall_cycles": 13501,
+              "gpu_noc_pkt_injected": 3296,
+              "gpu_dram_rd_reqs": 279,
+              "gpu_dram_wr_reqs": 1024,
+              "errors": 0
+            }
+          }
+        },
+        "03_hetero_concurrent": {
+          "firmware": {
+            "cpu_bin": "c6c11107d4c8dcc0b173cb030aa0d741610f46f563838e4b36ff8e33b72f167d",
+            "gpu_bin": "3c2c114fdf567c9237dbfd76d53bc6912b6b95f8ee13862e2ad3b34327324e41"
+          },
+          "metrics": {
+            "fast": {
+              "solo_gpu_cycles": 30695,
+              "solo_wall_cycles": 33674,
+              "solo_noc_req_flits": 2649,
+              "solo_noc_rsp_flits": 2158,
+              "solo_noc_stall_cycles": 14037,
+              "solo_noc_pkt_injected": 3202,
+              "solo_dram_rd_reqs": 279,
+              "solo_dram_wr_reqs": 1024,
+              "concurrent_gpu_cycles": 88249,
+              "cpu_stream_cycles": 317484,
+              "concurrent_total_cycles": 322160,
+              "conc_noc_req_flits": 11618,
+              "conc_noc_rsp_flits": 29323,
+              "conc_noc_stall_cycles": 391827,
+              "conc_noc_pkt_injected": 21141,
+              "conc_dram_rd_reqs": 9504,
+              "conc_dram_wr_reqs": 1024,
+              "total_soc_cycles": 514999,
+              "errors": 0
+            }
+          }
+        }
+      }
+    },
+    "proof": {
+      "id": "14338f8dd999752c8db33952c91004fea591eaa1d170493034cfb6b232966207",
+      "config": {
+        "soc": {
+          "name": "xs_vortex_2x2_soc",
+          "clock_hz": 1000000000,
+          "clock_period_ns": 1
+        },
+        "noc": {
+          "topology": "mesh",
+          "rows": 2,
+          "cols": 2,
+          "routing": "yx_dor",
+          "virtual_networks": 2,
+          "flit_data_bits": 256,
+          "flit_data_bytes": 32,
+          "router_fifo_depth": 4,
+          "router_pipe_latency": 2,
+          "virtual_channels": 2,
+          "terminal_payload_bits": 396,
+          "router_payload_bits": 396,
+          "combine_rcva": "auto",
+          "link_flits_per_cycle": 1,
+          "nodes": {
+            "xs_cpu": {
+              "x": 0,
+              "y": 0,
+              "id": 0,
+              "role": "XiangShan Host CPU Complex"
+            },
+            "vortex_gpu": {
+              "x": 1,
+              "y": 0,
+              "id": 1,
+              "role": "Vortex GPGPU Complex (Master + MMIO)"
+            },
+            "periph_hub": {
+              "x": 0,
+              "y": 1,
+              "id": 2,
+              "role": "UART / SimCtrl / NoC Telemetry Hub"
+            },
+            "dram_ctrl": {
+              "x": 1,
+              "y": 1,
+              "id": 3,
+              "role": "Shared Main Memory Controller"
+            }
+          }
+        },
+        "memory": {
+          "dram_base": 2147483648,
+          "dram_size": 536870912,
+          "ddr4": {
+            "controller_div": 5,
+            "cmd_depth": 4,
+            "read_depth": 16,
+            "write_depth": 16,
+            "read_time": 64,
+            "write_time": 32,
+            "auto_precharge": true,
+            "bank_alignment": 8192,
+            "max_outstanding": 32
+          },
+          "dram_latency_cycles": 20,
+          "dram_bandwidth_gbps": 32,
+          "regions": {
+            "cpu_fw_base": 2147483648,
+            "cpu_fw_size": 16777216,
+            "cpu_stack_top": 2164256768,
+            "gpu_kernel_base": 2164260864,
+            "gpu_kernel_size": 16777216,
+            "shared_arg_base": 2181038080,
+            "shared_buf_base": 2181042176,
+            "flush_scratch_base": 2214592512,
+            "flush_scratch_size": 134217728
+          }
+        },
+        "mmio": {
+          "uart_base": 1080033280,
+          "uart_size": 4096,
+          "sim_exit_off": 4080,
+          "soc_cycle_off": 4088,
+          "noc_perf_base": 1342177280,
+          "noc_perf_size": 4096,
+          "vortex_base": 1342242816,
+          "vortex_size": 65536
+        },
+        "cpu": {
+          "config_name": "DefaultConfig",
+          "num_cores": 1,
+          "xlen": 64,
+          "rst_vec": 2147483648,
+          "decode_width": 8,
+          "rename_width": 8,
+          "commit_width": 8,
+          "rob_size": 192,
+          "lq_size": 120,
+          "sq_size": 64,
+          "l1i_size": "64kB",
+          "l1i_assoc": 4,
+          "l1d_size": "64kB",
+          "l1d_assoc": 4,
+          "l2_size": "1MB",
+          "l2_assoc": 8,
+          "l3_size": "16MB",
+          "l3_assoc": 16,
+          "cacheline_bytes": 64
+        },
+        "vortex": {
+          "xlen": 64,
+          "num_clusters": 1,
+          "num_cores": 1,
+          "num_warps": 4,
+          "num_threads": 4,
+          "l2_enable": 0,
+          "l3_enable": 0,
+          "dcache_writeback": 0,
+          "mem_block_size": 64,
+          "axi_data_width": 256,
+          "axi_addr_width": 64,
+          "dcr_cache_flush": 0,
+          "dcr_startup_addr0": 16,
+          "dcr_startup_addr1": 17,
+          "dcr_kernel_entry0": 18,
+          "dcr_kernel_entry1": 19,
+          "dcr_startup_arg0": 20,
+          "dcr_startup_arg1": 21,
+          "dcr_block_dim_x": 22,
+          "dcr_block_dim_y": 23,
+          "dcr_block_dim_z": 24,
+          "dcr_grid_dim_x": 25,
+          "dcr_grid_dim_y": 26,
+          "dcr_grid_dim_z": 27,
+          "dcr_lmem_size": 28,
+          "dcr_block_size": 29,
+          "dcr_warp_step_x": 30,
+          "dcr_warp_step_y": 31,
+          "dcr_warp_step_z": 32,
+          "dcr_cluster_dim_x": 33,
+          "dcr_cluster_dim_y": 34,
+          "dcr_cluster_dim_z": 35
+        }
+      },
+      "results": {
+        "01_noc_mem_bench": {
+          "firmware": {
+            "cpu_bin": "d4aaabe8a4dd4af16c4795b2de83b4b4f16ec27af2bc95994f65a7f5126d7ba7"
+          },
+          "metrics": {
+            "fast": {
+              "mmio_64reads_cycles": 4551,
+              "seq_32k_wr_cycles": 4216,
+              "seq_32k_rd_cycles": 6491,
+              "dram_528_chase_cycles": 108623,
+              "total_soc_cycles": 151169,
+              "total_noc_req_flits": 1505,
+              "total_noc_rsp_flits": 4025,
+              "total_noc_stall_cycles": 5136,
+              "total_noc_pkt_injected": 2815,
+              "total_dram_rd_reqs": 1260,
+              "total_dram_wr_reqs": 48,
+              "errors": 0
+            }
+          }
+        },
+        "02_vortex_vecadd": {
+          "firmware": {
+            "cpu_bin": "73ff9047ff214d054fa9e35723159f05bf6735e9f62863518c7c621ab03f3fba",
+            "gpu_bin": "cf45811956640244bcbc294c5a080f1279381bc0f664ae6d68a217197f9d6b03"
+          },
+          "metrics": {
+            "fast": {
+              "gpu_cycles": 27979,
+              "offload_wall_cycles": 30962,
+              "total_soc_cycles": 90564,
+              "gpu_noc_req_flits": 2723,
+              "gpu_noc_rsp_flits": 2306,
+              "gpu_noc_stall_cycles": 3727,
+              "gpu_noc_pkt_injected": 3350,
+              "gpu_dram_rd_reqs": 269,
+              "gpu_dram_wr_reqs": 1024,
+              "errors": 0
+            },
+            "rtl": {
+              "gpu_cycles": 27794,
+              "offload_wall_cycles": 32064,
+              "total_soc_cycles": 93951,
+              "gpu_noc_req_flits": 2767,
+              "gpu_noc_rsp_flits": 2387,
+              "gpu_noc_stall_cycles": 3462,
+              "gpu_noc_pkt_injected": 3432,
+              "gpu_dram_rd_reqs": 268,
+              "gpu_dram_wr_reqs": 1024,
+              "errors": 0
+            }
+          }
+        },
+        "03_hetero_concurrent": {
+          "firmware": {
+            "cpu_bin": "c6c11107d4c8dcc0b173cb030aa0d741610f46f563838e4b36ff8e33b72f167d",
+            "gpu_bin": "3c2c114fdf567c9237dbfd76d53bc6912b6b95f8ee13862e2ad3b34327324e41"
+          },
+          "metrics": {
+            "fast": {
+              "solo_gpu_cycles": 35570,
+              "solo_wall_cycles": 38596,
+              "solo_noc_req_flits": 2684,
+              "solo_noc_rsp_flits": 2228,
+              "solo_noc_stall_cycles": 3526,
+              "solo_noc_pkt_injected": 3272,
+              "solo_dram_rd_reqs": 269,
+              "solo_dram_wr_reqs": 1024,
+              "concurrent_gpu_cycles": 152857,
+              "cpu_stream_cycles": 361027,
+              "concurrent_total_cycles": 365245,
+              "conc_noc_req_flits": 11609,
+              "conc_noc_rsp_flits": 29306,
+              "conc_noc_stall_cycles": 501154,
+              "conc_noc_pkt_injected": 21123,
+              "conc_dram_rd_reqs": 9495,
+              "conc_dram_wr_reqs": 1024,
+              "total_soc_cycles": 557059,
+              "errors": 0
+            }
+          }
+        }
+      }
+    },
+    "edge": {
+      "id": "60d49e825c135ab09a21d6af241306d261c96e0730ae62ccf6630499376ca1af",
+      "config": {
+        "soc": {
+          "name": "xs_vortex_2x2_soc",
+          "clock_hz": 1000000000,
+          "clock_period_ns": 1
+        },
+        "noc": {
+          "topology": "mesh",
+          "rows": 2,
+          "cols": 2,
+          "routing": "xy_dor",
+          "virtual_networks": 2,
+          "flit_data_bits": 256,
+          "flit_data_bytes": 32,
+          "router_fifo_depth": 8,
+          "router_pipe_latency": 2,
+          "virtual_channels": 4,
+          "terminal_payload_bits": 396,
+          "router_payload_bits": 256,
+          "combine_rcva": "auto",
+          "link_flits_per_cycle": 1,
+          "nodes": {
+            "xs_cpu": {
+              "x": 0,
+              "y": 0,
+              "id": 0,
+              "role": "XiangShan Host CPU Complex"
+            },
+            "vortex_gpu": {
+              "x": 1,
+              "y": 0,
+              "id": 1,
+              "role": "Vortex GPGPU Complex (Master + MMIO)"
+            },
+            "periph_hub": {
+              "x": 0,
+              "y": 1,
+              "id": 2,
+              "role": "UART / SimCtrl / NoC Telemetry Hub"
+            },
+            "dram_ctrl": {
+              "x": 1,
+              "y": 1,
+              "id": 3,
+              "role": "Shared Main Memory Controller"
+            }
+          }
+        },
+        "memory": {
+          "dram_base": 2147483648,
+          "dram_size": 536870912,
+          "ddr4": {
+            "controller_div": 4,
+            "cmd_depth": 8,
+            "read_depth": 16,
+            "write_depth": 16,
+            "read_time": 64,
+            "write_time": 32,
+            "auto_precharge": true,
+            "bank_alignment": 8192,
+            "max_outstanding": 32
+          },
+          "dram_latency_cycles": 20,
+          "dram_bandwidth_gbps": 32,
+          "regions": {
+            "cpu_fw_base": 2147483648,
+            "cpu_fw_size": 16777216,
+            "cpu_stack_top": 2164256768,
+            "gpu_kernel_base": 2164260864,
+            "gpu_kernel_size": 16777216,
+            "shared_arg_base": 2181038080,
+            "shared_buf_base": 2181042176,
+            "flush_scratch_base": 2214592512,
+            "flush_scratch_size": 134217728
+          }
+        },
+        "mmio": {
+          "uart_base": 1080033280,
+          "uart_size": 4096,
+          "sim_exit_off": 4080,
+          "soc_cycle_off": 4088,
+          "noc_perf_base": 1342177280,
+          "noc_perf_size": 4096,
+          "vortex_base": 1342242816,
+          "vortex_size": 65536
+        },
+        "cpu": {
+          "config_name": "DefaultConfig",
+          "num_cores": 1,
+          "xlen": 64,
+          "rst_vec": 2147483648,
+          "decode_width": 8,
+          "rename_width": 8,
+          "commit_width": 8,
+          "rob_size": 160,
+          "lq_size": 96,
+          "sq_size": 32,
+          "l1i_size": "32kB",
+          "l1i_assoc": 4,
+          "l1d_size": "32kB",
+          "l1d_assoc": 4,
+          "l2_size": "2MB",
+          "l2_assoc": 8,
+          "l3_size": "32MB",
+          "l3_assoc": 16,
+          "cacheline_bytes": 64
+        },
+        "vortex": {
+          "xlen": 64,
+          "num_clusters": 1,
+          "num_cores": 2,
+          "num_warps": 8,
+          "num_threads": 8,
+          "l2_enable": 0,
+          "l3_enable": 0,
+          "dcache_writeback": 0,
+          "mem_block_size": 64,
+          "axi_data_width": 256,
+          "axi_addr_width": 64,
+          "dcr_cache_flush": 0,
+          "dcr_startup_addr0": 16,
+          "dcr_startup_addr1": 17,
+          "dcr_kernel_entry0": 18,
+          "dcr_kernel_entry1": 19,
+          "dcr_startup_arg0": 20,
+          "dcr_startup_arg1": 21,
+          "dcr_block_dim_x": 22,
+          "dcr_block_dim_y": 23,
+          "dcr_block_dim_z": 24,
+          "dcr_grid_dim_x": 25,
+          "dcr_grid_dim_y": 26,
+          "dcr_grid_dim_z": 27,
+          "dcr_lmem_size": 28,
+          "dcr_block_size": 29,
+          "dcr_warp_step_x": 30,
+          "dcr_warp_step_y": 31,
+          "dcr_warp_step_z": 32,
+          "dcr_cluster_dim_x": 33,
+          "dcr_cluster_dim_y": 34,
+          "dcr_cluster_dim_z": 35
+        }
+      },
+      "results": {
+        "02_vortex_vecadd": {
+          "firmware": {
+            "cpu_bin": "7b72dea6ac6574f0a5a0aff07512f6f27e8bd012f06307e0abb248484b5c29fa",
+            "gpu_bin": "cf45811956640244bcbc294c5a080f1279381bc0f664ae6d68a217197f9d6b03"
+          },
+          "metrics": {
+            "fast": {
+              "gpu_cycles": 18060,
+              "offload_wall_cycles": 21147,
+              "total_soc_cycles": 83517,
+              "gpu_noc_req_flits": 1579,
+              "gpu_noc_rsp_flits": 1554,
+              "gpu_noc_stall_cycles": 12545,
+              "gpu_noc_pkt_injected": 2086,
+              "gpu_dram_rd_reqs": 279,
+              "gpu_dram_wr_reqs": 512,
+              "errors": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

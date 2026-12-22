@@ -1,0 +1,17 @@
+[Vsoc_top] Preloaded CPU (3152 bytes) at 0x80000000
+Core  0's Commit SHA is: 03e7d62e95, dirty: 0
+[BENCH] 14_fenced_store start
+[METRIC] mmio_64reads_cycles=4756
+[METRIC] seq_32k_wr_cycles=4230
+[METRIC] seq_32k_rd_cycles=6669
+[METRIC] dram_528_chase_cycles=98366
+[METRIC] total_soc_cycles=156072
+[METRIC] total_noc_req_flits=1342
+[METRIC] total_noc_rsp_flits=3545
+[METRIC] total_noc_stall_cycles=2942
+[METRIC] total_noc_pkt_injected=2493
+[METRIC] total_dram_rd_reqs=1099
+[METRIC] total_dram_wr_reqs=48
+[METRIC] errors=0
+[PASS] 14_fenced_store (errors=0)
+[Vsoc_top] exited=1 exit_code=0 sim_cycles=179905

@@ -1,0 +1,17 @@
+make: Entering directory '/data/sunhaotian/SoC/benchmarks/xs-preview/apps/coremark'
+# Building coremark-2-iteration [riscv64-xs] with AM_HOME {/data/sunhaotian/SoC/benchmarks/xs-preview}
++ CC src/core_list_join.c
++ CC src/core_main.c
++ CC src/core_matrix.c
++ CC src/core_util.c
++ CC src/core_portme.c
++ CC src/core_state.c
+# Building lib-klib [riscv64-xs]
+# Building lib-am [riscv64-xs]
++ AS src/nemu/common/mainargs.S
++ AR -> build/am-riscv64-xs.a
+# Creating binary image [riscv64-xs]
++ LD -> build/coremark-2-iteration-riscv64-xs.elf
+/data/sunhaotian/SoC/tools/conda-env/bin/riscv64-conda-linux-gnu-ld: warning: /data/sunhaotian/SoC/benchmarks/xs-preview/apps/coremark/build/coremark-2-iteration-riscv64-xs.elf has a LOAD segment with RWX permissions
++ OBJCOPY -> build/coremark-2-iteration-riscv64-xs.bin
+make: Leaving directory '/data/sunhaotian/SoC/benchmarks/xs-preview/apps/coremark'

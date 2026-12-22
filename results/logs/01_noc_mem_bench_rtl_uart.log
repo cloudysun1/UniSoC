@@ -1,0 +1,14 @@
+[BENCH] 01_noc_mem_bench start
+[METRIC] mmio_64reads_cycles=4668
+[METRIC] seq_32k_wr_cycles=5227
+[METRIC] seq_32k_rd_cycles=6667
+[METRIC] dram_528_chase_cycles=39590
+[METRIC] total_soc_cycles=85052
+[METRIC] total_noc_req_flits=4046
+[METRIC] total_noc_rsp_flits=10813
+[METRIC] total_noc_stall_cycles=4
+[METRIC] total_noc_pkt_injected=2576
+[METRIC] total_dram_rd_reqs=1145
+[METRIC] total_dram_wr_reqs=48
+[METRIC] errors=0
+[PASS] 01_noc_mem_bench (errors=0)

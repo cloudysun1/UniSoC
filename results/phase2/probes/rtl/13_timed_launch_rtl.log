@@ -1,0 +1,12 @@
+[Vsoc_top] Preloaded CPU (1776 bytes) at 0x80000000
+[Vsoc_top] Preloaded GPU (416 bytes) at 0x81000000
+Core  0's Commit SHA is: 03e7d62e95, dirty: 0
+[BENCH] 13_timed_launch start
+[METRIC] launch_a_cycles=30691
+[METRIC] launch_b_cycles=30713
+[METRIC] launch_c_cycles=30681
+[METRIC] launch_d_cycles=30714
+[METRIC] total_soc_cycles=360088
+[METRIC] errors=0
+[PASS] 13_timed_launch
+[Vsoc_top] exited=1 exit_code=0 sim_cycles=376229

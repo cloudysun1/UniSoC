@@ -1,0 +1,40 @@
+d67e3e53f07d439d8009d8d45c7ba65ee42aa9be0f7508009f4ab7e91c53c321  rtl/constellation/Constellation.sv
+
+-- Running command `read_slang --top Constellation_NoC -DSYNTHESIS rtl/constellation/Constellation.sv; synth -top Constellation_NoC; check -assert; stat' --
+
+1. Executing SLANG frontend.
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== Constellation_NoC ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    46968 wires
+   238703 wire bits
+     5397 public wires
+   194892 public wire bits
+       70 ports
+     4040 port bits
+   106157 cells
+      222   $_ANDNOT_
+     9751   $_AND_
+    42696   $_DFFE_PP_
+       24   $_DFF_P_
+    33153   $_MUX_
+    16934   $_NAND_
+      124   $_NOR_
+      284   $_NOT_
+       95   $_ORNOT_
+     2280   $_OR_
+        1   $_SDFFCE_PN0P_
+      241   $_SDFFE_PP0P_
+      118   $_SDFF_PP0_
+       14   $_SDFF_PP1_
+       77   $_XNOR_
+      143   $_XOR_
+
+End of script. Logfile hash: 7ce82c689f, time: 22.16s, user: 27.97s, system: 5.84s, MEM: 400.75 MB peak
+Yosys 0.72+ (git sha1 d7023d2a3-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_h51a3fdd_1797356665/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]
+Time spent: 32% 1x abc (14 sec), 24% 28x opt_clean (11 sec), ...

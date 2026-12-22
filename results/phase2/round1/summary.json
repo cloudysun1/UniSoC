@@ -1,0 +1,3032 @@
+{
+  "network": {
+    "cases": 108,
+    "flits": 74160
+  },
+  "points": {
+    "xy8": {
+      "01_noc_mem_bench": {
+        "rtl": {
+          "metrics": {
+            "mmio_64reads_cycles": 4755,
+            "seq_32k_wr_cycles": 5367,
+            "seq_32k_rd_cycles": 6667,
+            "dram_528_chase_cycles": 98360,
+            "total_soc_cycles": 156359,
+            "total_noc_req_flits": 1442,
+            "total_noc_rsp_flits": 3845,
+            "total_noc_stall_cycles": 5432,
+            "total_noc_pkt_injected": 2693,
+            "total_dram_rd_reqs": 1199,
+            "total_dram_wr_reqs": 48,
+            "errors": 0
+          },
+          "stats": {
+            "rtl_sim_cycles": 180244,
+            "rtl_soc_cycles_reg": 180244,
+            "rtl_mem_read_reqs": 1235,
+            "rtl_mem_write_reqs": 48,
+            "rtl_exited": true,
+            "rtl_exit_code": 0
+          },
+          "trace": {
+            "injected": 1283,
+            "completed": 1283,
+            "end_cycle": 158690,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 1235,
+              "W": 48
+            }
+          }
+        },
+        "before": {
+          "metrics": {
+            "mmio_64reads_cycles": 4526,
+            "seq_32k_wr_cycles": 4192,
+            "seq_32k_rd_cycles": 6491,
+            "dram_528_chase_cycles": 108883,
+            "total_soc_cycles": 154601,
+            "total_noc_req_flits": 1430,
+            "total_noc_rsp_flits": 3800,
+            "total_noc_stall_cycles": 5220,
+            "total_noc_pkt_injected": 2665,
+            "total_dram_rd_reqs": 1185,
+            "total_dram_wr_reqs": 48,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 175606000,
+            "gem5_hostSeconds": 2.39,
+            "gem5_cpu_numCycles": 167415,
+            "gem5_cpu_committedInsts": 61559,
+            "gem5_noc_memReads": 1213,
+            "gem5_noc_memWrites": 48,
+            "gem5_vortex_gpuActiveCycles": 0,
+            "gem5_vortex_gpuLaunches": 0,
+            "gem5_vortex_dmaReads": 0,
+            "gem5_vortex_dmaWrites": 0
+          },
+          "trace": {
+            "injected": 1261,
+            "completed": 1261,
+            "end_cycle": 157125,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 1213,
+              "W": 48
+            }
+          }
+        },
+        "fast": {
+          "metrics": {
+            "mmio_64reads_cycles": 4526,
+            "seq_32k_wr_cycles": 4192,
+            "seq_32k_rd_cycles": 6491,
+            "dram_528_chase_cycles": 108758,
+            "total_soc_cycles": 154601,
+            "total_noc_req_flits": 1430,
+            "total_noc_rsp_flits": 3800,
+            "total_noc_stall_cycles": 5000,
+            "total_noc_pkt_injected": 2665,
+            "total_dram_rd_reqs": 1185,
+            "total_dram_wr_reqs": 48,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 175606000,
+            "gem5_hostSeconds": 1.89,
+            "gem5_cpu_numCycles": 167415,
+            "gem5_cpu_committedInsts": 61559,
+            "gem5_noc_memReads": 1213,
+            "gem5_noc_memWrites": 48,
+            "gem5_vortex_gpuActiveCycles": 0,
+            "gem5_vortex_gpuLaunches": 0,
+            "gem5_vortex_dmaReads": 0,
+            "gem5_vortex_dmaWrites": 0
+          },
+          "trace": {
+            "injected": 1261,
+            "completed": 1261,
+            "end_cycle": 157125,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 1213,
+              "W": 48
+            }
+          }
+        },
+        "hybrid": {
+          "metrics": {
+            "mmio_64reads_cycles": 4526,
+            "seq_32k_wr_cycles": 4192,
+            "seq_32k_rd_cycles": 6491,
+            "dram_528_chase_cycles": 108758,
+            "total_soc_cycles": 154601,
+            "total_noc_req_flits": 1430,
+            "total_noc_rsp_flits": 3800,
+            "total_noc_stall_cycles": 5000,
+            "total_noc_pkt_injected": 2665,
+            "total_dram_rd_reqs": 1185,
+            "total_dram_wr_reqs": 48,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 175606000,
+            "gem5_hostSeconds": 2.11,
+            "gem5_cpu_numCycles": 167415,
+            "gem5_cpu_committedInsts": 61559,
+            "gem5_noc_memReads": 1213,
+            "gem5_noc_memWrites": 48,
+            "gem5_vortex_gpuActiveCycles": 0,
+            "gem5_vortex_gpuLaunches": 0,
+            "gem5_vortex_dmaReads": 0,
+            "gem5_vortex_dmaWrites": 0
+          },
+          "trace": {
+            "injected": 1261,
+            "completed": 1261,
+            "end_cycle": 157125,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 1213,
+              "W": 48
+            }
+          }
+        }
+      },
+      "02_vortex_vecadd": {
+        "rtl": {
+          "metrics": {
+            "gpu_cycles": 24869,
+            "offload_wall_cycles": 29242,
+            "total_soc_cycles": 91826,
+            "gpu_noc_req_flits": 2745,
+            "gpu_noc_rsp_flits": 2329,
+            "gpu_noc_stall_cycles": 12631,
+            "gpu_noc_pkt_injected": 3375,
+            "gpu_dram_rd_reqs": 278,
+            "gpu_dram_wr_reqs": 1024,
+            "errors": 0
+          },
+          "stats": {
+            "rtl_sim_cycles": 114896,
+            "rtl_soc_cycles_reg": 114896,
+            "rtl_mem_read_reqs": 625,
+            "rtl_mem_write_reqs": 1217,
+            "rtl_exited": true,
+            "rtl_exit_code": 0
+          },
+          "trace": {
+            "injected": 1842,
+            "completed": 1842,
+            "end_cycle": 97385,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 625,
+              "W": 1217
+            },
+            "launches": [
+              {
+                "start": 40560,
+                "end": 65405,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 317,
+                "address_multiset": "4ce5ed7892453f3dd06343fd0ccceb58c7aa5282cdbc2472df291d62c91e9e3c",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 58.67,
+                  "m_d": 147.5
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 29.43,
+                  "m_d": 102.93
+                }
+              }
+            ]
+          }
+        },
+        "before": {
+          "metrics": {
+            "gpu_cycles": 30509,
+            "offload_wall_cycles": 32527,
+            "total_soc_cycles": 76312,
+            "gpu_noc_req_flits": 2855,
+            "gpu_noc_rsp_flits": 2570,
+            "gpu_noc_stall_cycles": 27026,
+            "gpu_noc_pkt_injected": 3614,
+            "gpu_dram_rd_reqs": 279,
+            "gpu_dram_wr_reqs": 1024,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 96536000,
+            "gem5_hostSeconds": 1.32,
+            "gem5_cpu_numCycles": 88345,
+            "gem5_cpu_committedInsts": 23245,
+            "gem5_noc_memReads": 589,
+            "gem5_noc_memWrites": 1217,
+            "gem5_vortex_gpuActiveCycles": 30509,
+            "gem5_vortex_gpuLaunches": 1,
+            "gem5_vortex_dmaReads": 276,
+            "gem5_vortex_dmaWrites": 1024
+          },
+          "trace": {
+            "injected": 1806,
+            "completed": 1806,
+            "end_cycle": 86460,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 589,
+              "W": 1217
+            },
+            "launches": [
+              {
+                "start": 25853,
+                "end": 56340,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 497,
+                "address_multiset": "4ce5ed7892453f3dd06343fd0ccceb58c7aa5282cdbc2472df291d62c91e9e3c",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 92.95,
+                  "m_d": 191.92
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 14,
+                  "i_m": 61.53,
+                  "m_d": 162.57
+                }
+              }
+            ]
+          }
+        },
+        "fast": {
+          "metrics": {
+            "gpu_cycles": 30243,
+            "offload_wall_cycles": 32261,
+            "total_soc_cycles": 76323,
+            "gpu_noc_req_flits": 2851,
+            "gpu_noc_rsp_flits": 2562,
+            "gpu_noc_stall_cycles": 14774,
+            "gpu_noc_pkt_injected": 3606,
+            "gpu_dram_rd_reqs": 279,
+            "gpu_dram_wr_reqs": 1024,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 96541000,
+            "gem5_hostSeconds": 1.31,
+            "gem5_cpu_numCycles": 88350,
+            "gem5_cpu_committedInsts": 23233,
+            "gem5_noc_memReads": 581,
+            "gem5_noc_memWrites": 1217,
+            "gem5_vortex_gpuActiveCycles": 30243,
+            "gem5_vortex_gpuLaunches": 1,
+            "gem5_vortex_dmaReads": 276,
+            "gem5_vortex_dmaWrites": 1024
+          },
+          "trace": {
+            "injected": 1798,
+            "completed": 1798,
+            "end_cycle": 86460,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 581,
+              "W": 1217
+            },
+            "launches": [
+              {
+                "start": 25853,
+                "end": 56075,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 487,
+                "address_multiset": "4ce5ed7892453f3dd06343fd0ccceb58c7aa5282cdbc2472df291d62c91e9e3c",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 65.8,
+                  "m_d": 179.58
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 34.15,
+                  "m_d": 133.16
+                }
+              }
+            ]
+          }
+        },
+        "hybrid": {
+          "metrics": {
+            "gpu_cycles": 30243,
+            "offload_wall_cycles": 32261,
+            "total_soc_cycles": 76323,
+            "gpu_noc_req_flits": 2851,
+            "gpu_noc_rsp_flits": 2562,
+            "gpu_noc_stall_cycles": 14774,
+            "gpu_noc_pkt_injected": 3606,
+            "gpu_dram_rd_reqs": 279,
+            "gpu_dram_wr_reqs": 1024,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 96541000,
+            "gem5_hostSeconds": 1.42,
+            "gem5_cpu_numCycles": 88350,
+            "gem5_cpu_committedInsts": 23233,
+            "gem5_noc_memReads": 581,
+            "gem5_noc_memWrites": 1217,
+            "gem5_vortex_gpuActiveCycles": 30243,
+            "gem5_vortex_gpuLaunches": 1,
+            "gem5_vortex_dmaReads": 276,
+            "gem5_vortex_dmaWrites": 1024
+          },
+          "trace": {
+            "injected": 1798,
+            "completed": 1798,
+            "end_cycle": 86460,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 581,
+              "W": 1217
+            },
+            "launches": [
+              {
+                "start": 25853,
+                "end": 56075,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 487,
+                "address_multiset": "4ce5ed7892453f3dd06343fd0ccceb58c7aa5282cdbc2472df291d62c91e9e3c",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 65.8,
+                  "m_d": 179.58
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 34.15,
+                  "m_d": 133.16
+                }
+              }
+            ]
+          }
+        }
+      },
+      "03_hetero_concurrent": {
+        "rtl": {
+          "metrics": {
+            "solo_gpu_cycles": 30716,
+            "solo_wall_cycles": 35298,
+            "solo_noc_req_flits": 2503,
+            "solo_noc_rsp_flits": 1822,
+            "solo_noc_stall_cycles": 14116,
+            "solo_noc_pkt_injected": 2879,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 89063,
+            "cpu_stream_cycles": 321325,
+            "concurrent_total_cycles": 325166,
+            "conc_noc_req_flits": 11449,
+            "conc_noc_rsp_flits": 28810,
+            "conc_noc_stall_cycles": 396997,
+            "conc_noc_pkt_injected": 20800,
+            "conc_dram_rd_reqs": 9333,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 515707,
+            "errors": 0
+          },
+          "stats": {
+            "rtl_sim_cycles": 523091,
+            "rtl_soc_cycles_reg": 523091,
+            "rtl_mem_read_reqs": 10425,
+            "rtl_mem_write_reqs": 2306,
+            "rtl_exited": true,
+            "rtl_exit_code": 0
+          },
+          "trace": {
+            "injected": 12731,
+            "completed": 12731,
+            "end_cycle": 495545,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 10425,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 41298,
+                "end": 71990,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 435,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 29.01,
+                  "m_d": 169.86
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 34.37,
+                  "m_d": 84.58
+                }
+              },
+              {
+                "start": 118296,
+                "end": 207335,
+                "cpu_accepts": 674,
+                "source_changes": 1326,
+                "direction_changes": 1188,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 6,
+                  "i_m": 151.84,
+                  "m_d": 176.81
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 150.38,
+                  "m_d": 149.31
+                }
+              }
+            ],
+            "stream_reads": 9321,
+            "stream_distinct": 9321,
+            "stream_below_a": 49,
+            "stream_inside_unique": 8192,
+            "stream_outside_unique": 1129,
+            "stream_writes": 0
+          }
+        },
+        "before": {
+          "metrics": {
+            "solo_gpu_cycles": 30655,
+            "solo_wall_cycles": 32648,
+            "solo_noc_req_flits": 2655,
+            "solo_noc_rsp_flits": 2170,
+            "solo_noc_stall_cycles": 19246,
+            "solo_noc_pkt_injected": 3214,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 111271,
+            "cpu_stream_cycles": 381091,
+            "concurrent_total_cycles": 385369,
+            "conc_noc_req_flits": 11648,
+            "conc_noc_rsp_flits": 29449,
+            "conc_noc_stall_cycles": 480890,
+            "conc_noc_pkt_injected": 21225,
+            "conc_dram_rd_reqs": 9546,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 542036,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 548666000,
+            "gem5_hostSeconds": 8.03,
+            "gem5_cpu_numCycles": 540475,
+            "gem5_cpu_committedInsts": 157084,
+            "gem5_noc_memReads": 10830,
+            "gem5_noc_memWrites": 2306,
+            "gem5_vortex_gpuActiveCycles": 141926,
+            "gem5_vortex_gpuLaunches": 2,
+            "gem5_vortex_dmaReads": 552,
+            "gem5_vortex_dmaWrites": 2048
+          },
+          "trace": {
+            "injected": 13136,
+            "completed": 13136,
+            "end_cycle": 542895,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 10830,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 28152,
+                "end": 58785,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 375,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 45.82,
+                  "m_d": 170.74
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 13,
+                  "i_m": 46.82,
+                  "m_d": 77.53
+                }
+              },
+              {
+                "start": 86455,
+                "end": 197705,
+                "cpu_accepts": 807,
+                "source_changes": 1565,
+                "direction_changes": 1406,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 7,
+                  "i_m": 231.01,
+                  "m_d": 233.22
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 9,
+                  "i_m": 215.22,
+                  "m_d": 224.57
+                }
+              }
+            ],
+            "stream_reads": 9759,
+            "stream_distinct": 9759,
+            "stream_below_a": 548,
+            "stream_inside_unique": 8192,
+            "stream_outside_unique": 1567,
+            "stream_writes": 0
+          }
+        },
+        "fast": {
+          "metrics": {
+            "solo_gpu_cycles": 27695,
+            "solo_wall_cycles": 29764,
+            "solo_noc_req_flits": 2627,
+            "solo_noc_rsp_flits": 2114,
+            "solo_noc_stall_cycles": 6188,
+            "solo_noc_pkt_injected": 3158,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 85697,
+            "cpu_stream_cycles": 362436,
+            "concurrent_total_cycles": 367064,
+            "conc_noc_req_flits": 12121,
+            "conc_noc_rsp_flits": 30832,
+            "conc_noc_stall_cycles": 435089,
+            "conc_noc_pkt_injected": 22147,
+            "conc_dram_rd_reqs": 10007,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 523450,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 529901000,
+            "gem5_hostSeconds": 7.48,
+            "gem5_cpu_numCycles": 521710,
+            "gem5_cpu_committedInsts": 151523,
+            "gem5_noc_memReads": 11336,
+            "gem5_noc_memWrites": 2306,
+            "gem5_vortex_gpuActiveCycles": 113392,
+            "gem5_vortex_gpuLaunches": 2,
+            "gem5_vortex_dmaReads": 552,
+            "gem5_vortex_dmaWrites": 2048
+          },
+          "trace": {
+            "injected": 13642,
+            "completed": 13642,
+            "end_cycle": 502510,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 11336,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 28152,
+                "end": 55825,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 329,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 51.92,
+                  "m_d": 157.88
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 19.01,
+                  "m_d": 88.64
+                }
+              },
+              {
+                "start": 84915,
+                "end": 170590,
+                "cpu_accepts": 654,
+                "source_changes": 1279,
+                "direction_changes": 1162,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 6,
+                  "i_m": 154.23,
+                  "m_d": 183.86
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 141.79,
+                  "m_d": 142.71
+                }
+              }
+            ],
+            "stream_reads": 10261,
+            "stream_distinct": 10261,
+            "stream_below_a": 867,
+            "stream_inside_unique": 8192,
+            "stream_outside_unique": 2069,
+            "stream_writes": 0
+          }
+        },
+        "hybrid": {
+          "metrics": {
+            "solo_gpu_cycles": 27695,
+            "solo_wall_cycles": 29764,
+            "solo_noc_req_flits": 2627,
+            "solo_noc_rsp_flits": 2114,
+            "solo_noc_stall_cycles": 6188,
+            "solo_noc_pkt_injected": 3158,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 85697,
+            "cpu_stream_cycles": 362436,
+            "concurrent_total_cycles": 367064,
+            "conc_noc_req_flits": 12121,
+            "conc_noc_rsp_flits": 30832,
+            "conc_noc_stall_cycles": 435089,
+            "conc_noc_pkt_injected": 22147,
+            "conc_dram_rd_reqs": 10007,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 523450,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 529901000,
+            "gem5_hostSeconds": 8.0,
+            "gem5_cpu_numCycles": 521710,
+            "gem5_cpu_committedInsts": 151523,
+            "gem5_noc_memReads": 11336,
+            "gem5_noc_memWrites": 2306,
+            "gem5_vortex_gpuActiveCycles": 113392,
+            "gem5_vortex_gpuLaunches": 2,
+            "gem5_vortex_dmaReads": 552,
+            "gem5_vortex_dmaWrites": 2048
+          },
+          "trace": {
+            "injected": 13642,
+            "completed": 13642,
+            "end_cycle": 502510,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 11336,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 28152,
+                "end": 55825,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 329,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 51.92,
+                  "m_d": 157.88
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 19.01,
+                  "m_d": 88.64
+                }
+              },
+              {
+                "start": 84915,
+                "end": 170590,
+                "cpu_accepts": 654,
+                "source_changes": 1279,
+                "direction_changes": 1162,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 6,
+                  "i_m": 154.23,
+                  "m_d": 183.86
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 141.79,
+                  "m_d": 142.71
+                }
+              }
+            ],
+            "stream_reads": 10261,
+            "stream_distinct": 10261,
+            "stream_below_a": 867,
+            "stream_inside_unique": 8192,
+            "stream_outside_unique": 2069,
+            "stream_writes": 0
+          }
+        },
+        "tracker": {
+          "metrics": {
+            "solo_gpu_cycles": 27605,
+            "solo_wall_cycles": 29674,
+            "solo_noc_req_flits": 2626,
+            "solo_noc_rsp_flits": 2112,
+            "solo_noc_stall_cycles": 5681,
+            "solo_noc_pkt_injected": 3156,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 112987,
+            "cpu_stream_cycles": 373001,
+            "concurrent_total_cycles": 378245,
+            "conc_noc_req_flits": 11658,
+            "conc_noc_rsp_flits": 29554,
+            "conc_noc_stall_cycles": 474818,
+            "conc_noc_pkt_injected": 21295,
+            "conc_dram_rd_reqs": 9581,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 534379,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 541011000,
+            "gem5_hostSeconds": 10.5,
+            "gem5_cpu_numCycles": 532820,
+            "gem5_cpu_committedInsts": 151325,
+            "gem5_noc_memReads": 10899,
+            "gem5_noc_memWrites": 2306,
+            "gem5_vortex_gpuActiveCycles": 140592,
+            "gem5_vortex_gpuLaunches": 2,
+            "gem5_vortex_dmaReads": 552,
+            "gem5_vortex_dmaWrites": 2048
+          },
+          "trace": {
+            "injected": 13205,
+            "completed": 13205,
+            "end_cycle": 535240,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 10899,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 28152,
+                "end": 55735,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 327,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 50.22,
+                  "m_d": 157.5
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 23.81,
+                  "m_d": 89.08
+                }
+              },
+              {
+                "start": 83805,
+                "end": 196770,
+                "cpu_accepts": 828,
+                "source_changes": 1615,
+                "direction_changes": 1406,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 223.42,
+                  "m_d": 243.64
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 216.01,
+                  "m_d": 227.62
+                }
+              }
+            ],
+            "stream_reads": 9806,
+            "stream_distinct": 9806,
+            "stream_below_a": 535,
+            "stream_inside_unique": 8192,
+            "stream_outside_unique": 1614,
+            "stream_writes": 0
+          }
+        },
+        "stream": {
+          "metrics": {
+            "solo_gpu_cycles": 27605,
+            "solo_wall_cycles": 29674,
+            "solo_noc_req_flits": 2626,
+            "solo_noc_rsp_flits": 2112,
+            "solo_noc_stall_cycles": 5681,
+            "solo_noc_pkt_injected": 3156,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 112401,
+            "cpu_stream_cycles": 379281,
+            "concurrent_total_cycles": 384105,
+            "conc_noc_req_flits": 11670,
+            "conc_noc_rsp_flits": 29620,
+            "conc_noc_stall_cycles": 480847,
+            "conc_noc_pkt_injected": 21332,
+            "conc_dram_rd_reqs": 9603,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 539990,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 546441000,
+            "gem5_hostSeconds": 8.52,
+            "gem5_cpu_numCycles": 538250,
+            "gem5_cpu_committedInsts": 151325,
+            "gem5_noc_memReads": 10843,
+            "gem5_noc_memWrites": 2306,
+            "gem5_vortex_gpuActiveCycles": 140006,
+            "gem5_vortex_gpuLaunches": 2,
+            "gem5_vortex_dmaReads": 552,
+            "gem5_vortex_dmaWrites": 2048
+          },
+          "trace": {
+            "injected": 13149,
+            "completed": 13149,
+            "end_cycle": 519370,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 10843,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 28152,
+                "end": 55735,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 327,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 50.22,
+                  "m_d": 157.5
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 23.81,
+                  "m_d": 89.08
+                }
+              },
+              {
+                "start": 83610,
+                "end": 195990,
+                "cpu_accepts": 823,
+                "source_changes": 1603,
+                "direction_changes": 1402,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 7,
+                  "i_m": 223.38,
+                  "m_d": 234.49
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 216.46,
+                  "m_d": 226.59
+                }
+              }
+            ],
+            "stream_reads": 9765,
+            "stream_distinct": 9765,
+            "stream_below_a": 500,
+            "stream_inside_unique": 8192,
+            "stream_outside_unique": 1573,
+            "stream_writes": 0
+          }
+        },
+        "ni": {
+          "metrics": {
+            "solo_gpu_cycles": 27695,
+            "solo_wall_cycles": 29764,
+            "solo_noc_req_flits": 2627,
+            "solo_noc_rsp_flits": 2114,
+            "solo_noc_stall_cycles": 6188,
+            "solo_noc_pkt_injected": 3158,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 97437,
+            "cpu_stream_cycles": 367051,
+            "concurrent_total_cycles": 370679,
+            "conc_noc_req_flits": 11680,
+            "conc_noc_rsp_flits": 29563,
+            "conc_noc_stall_cycles": 449515,
+            "conc_noc_pkt_injected": 21301,
+            "conc_dram_rd_reqs": 9584,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 523530,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 529981000,
+            "gem5_hostSeconds": 7.33,
+            "gem5_cpu_numCycles": 521790,
+            "gem5_cpu_committedInsts": 151506,
+            "gem5_noc_memReads": 10839,
+            "gem5_noc_memWrites": 2306,
+            "gem5_vortex_gpuActiveCycles": 125132,
+            "gem5_vortex_gpuLaunches": 2,
+            "gem5_vortex_dmaReads": 552,
+            "gem5_vortex_dmaWrites": 2048
+          },
+          "trace": {
+            "injected": 13145,
+            "completed": 13145,
+            "end_cycle": 502665,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 10839,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 28152,
+                "end": 55825,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 329,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 51.92,
+                  "m_d": 157.88
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 19.01,
+                  "m_d": 88.64
+                }
+              },
+              {
+                "start": 83425,
+                "end": 180840,
+                "cpu_accepts": 688,
+                "source_changes": 1331,
+                "direction_changes": 1218,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 6,
+                  "i_m": 184.09,
+                  "m_d": 209.93
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 163.03,
+                  "m_d": 205.59
+                }
+              }
+            ],
+            "stream_reads": 9786,
+            "stream_distinct": 9786,
+            "stream_below_a": 508,
+            "stream_inside_unique": 8192,
+            "stream_outside_unique": 1594,
+            "stream_writes": 0
+          }
+        },
+        "llc": {
+          "metrics": {
+            "solo_gpu_cycles": 27695,
+            "solo_wall_cycles": 29764,
+            "solo_noc_req_flits": 2627,
+            "solo_noc_rsp_flits": 2114,
+            "solo_noc_stall_cycles": 6188,
+            "solo_noc_pkt_injected": 3158,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 85697,
+            "cpu_stream_cycles": 359111,
+            "concurrent_total_cycles": 364369,
+            "conc_noc_req_flits": 12157,
+            "conc_noc_rsp_flits": 30940,
+            "conc_noc_stall_cycles": 432242,
+            "conc_noc_pkt_injected": 22219,
+            "conc_dram_rd_reqs": 10043,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 519464,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 525915000,
+            "gem5_hostSeconds": 7.62,
+            "gem5_cpu_numCycles": 517724,
+            "gem5_cpu_committedInsts": 151523,
+            "gem5_noc_memReads": 11353,
+            "gem5_noc_memWrites": 2306,
+            "gem5_vortex_gpuActiveCycles": 113392,
+            "gem5_vortex_gpuLaunches": 2,
+            "gem5_vortex_dmaReads": 552,
+            "gem5_vortex_dmaWrites": 2048
+          },
+          "trace": {
+            "injected": 13659,
+            "completed": 13659,
+            "end_cycle": 498485,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 11353,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 28152,
+                "end": 55825,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 329,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 51.92,
+                  "m_d": 157.88
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 19.01,
+                  "m_d": 88.64
+                }
+              },
+              {
+                "start": 84915,
+                "end": 170590,
+                "cpu_accepts": 654,
+                "source_changes": 1279,
+                "direction_changes": 1162,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 6,
+                  "i_m": 154.23,
+                  "m_d": 183.86
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 141.79,
+                  "m_d": 142.71
+                }
+              }
+            ],
+            "stream_reads": 10278,
+            "stream_distinct": 10278,
+            "stream_below_a": 879,
+            "stream_inside_unique": 8192,
+            "stream_outside_unique": 2086,
+            "stream_writes": 0
+          }
+        }
+      }
+    },
+    "xy2": {
+      "01_noc_mem_bench": {
+        "rtl": {
+          "metrics": {
+            "mmio_64reads_cycles": 4755,
+            "seq_32k_wr_cycles": 5367,
+            "seq_32k_rd_cycles": 6667,
+            "dram_528_chase_cycles": 98360,
+            "total_soc_cycles": 156359,
+            "total_noc_req_flits": 1442,
+            "total_noc_rsp_flits": 3845,
+            "total_noc_stall_cycles": 5433,
+            "total_noc_pkt_injected": 2693,
+            "total_dram_rd_reqs": 1199,
+            "total_dram_wr_reqs": 48,
+            "errors": 0
+          },
+          "stats": {
+            "rtl_sim_cycles": 180244,
+            "rtl_soc_cycles_reg": 180244,
+            "rtl_mem_read_reqs": 1235,
+            "rtl_mem_write_reqs": 48,
+            "rtl_exited": true,
+            "rtl_exit_code": 0
+          }
+        },
+        "before": {
+          "metrics": {
+            "mmio_64reads_cycles": 4526,
+            "seq_32k_wr_cycles": 4192,
+            "seq_32k_rd_cycles": 6491,
+            "dram_528_chase_cycles": 108883,
+            "total_soc_cycles": 154601,
+            "total_noc_req_flits": 1430,
+            "total_noc_rsp_flits": 3800,
+            "total_noc_stall_cycles": 5229,
+            "total_noc_pkt_injected": 2665,
+            "total_dram_rd_reqs": 1185,
+            "total_dram_wr_reqs": 48,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 175606000,
+            "gem5_hostSeconds": 1.99,
+            "gem5_cpu_numCycles": 167415,
+            "gem5_cpu_committedInsts": 61559,
+            "gem5_noc_memReads": 1213,
+            "gem5_noc_memWrites": 48,
+            "gem5_vortex_gpuActiveCycles": 0,
+            "gem5_vortex_gpuLaunches": 0,
+            "gem5_vortex_dmaReads": 0,
+            "gem5_vortex_dmaWrites": 0
+          },
+          "trace": {
+            "injected": 1261,
+            "completed": 1261,
+            "end_cycle": 157125,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 1213,
+              "W": 48
+            }
+          }
+        },
+        "fast": {
+          "metrics": {
+            "mmio_64reads_cycles": 4526,
+            "seq_32k_wr_cycles": 4192,
+            "seq_32k_rd_cycles": 6491,
+            "dram_528_chase_cycles": 108758,
+            "total_soc_cycles": 154601,
+            "total_noc_req_flits": 1430,
+            "total_noc_rsp_flits": 3800,
+            "total_noc_stall_cycles": 5099,
+            "total_noc_pkt_injected": 2665,
+            "total_dram_rd_reqs": 1185,
+            "total_dram_wr_reqs": 48,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 175606000,
+            "gem5_hostSeconds": 1.98,
+            "gem5_cpu_numCycles": 167415,
+            "gem5_cpu_committedInsts": 61559,
+            "gem5_noc_memReads": 1213,
+            "gem5_noc_memWrites": 48,
+            "gem5_vortex_gpuActiveCycles": 0,
+            "gem5_vortex_gpuLaunches": 0,
+            "gem5_vortex_dmaReads": 0,
+            "gem5_vortex_dmaWrites": 0
+          },
+          "trace": {
+            "injected": 1261,
+            "completed": 1261,
+            "end_cycle": 157125,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 1213,
+              "W": 48
+            }
+          }
+        },
+        "hybrid": {
+          "metrics": {
+            "mmio_64reads_cycles": 4526,
+            "seq_32k_wr_cycles": 4192,
+            "seq_32k_rd_cycles": 6491,
+            "dram_528_chase_cycles": 108758,
+            "total_soc_cycles": 154601,
+            "total_noc_req_flits": 1430,
+            "total_noc_rsp_flits": 3800,
+            "total_noc_stall_cycles": 5099,
+            "total_noc_pkt_injected": 2665,
+            "total_dram_rd_reqs": 1185,
+            "total_dram_wr_reqs": 48,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 175606000,
+            "gem5_hostSeconds": 2.09,
+            "gem5_cpu_numCycles": 167415,
+            "gem5_cpu_committedInsts": 61559,
+            "gem5_noc_memReads": 1213,
+            "gem5_noc_memWrites": 48,
+            "gem5_vortex_gpuActiveCycles": 0,
+            "gem5_vortex_gpuLaunches": 0,
+            "gem5_vortex_dmaReads": 0,
+            "gem5_vortex_dmaWrites": 0
+          },
+          "trace": {
+            "injected": 1261,
+            "completed": 1261,
+            "end_cycle": 157125,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 1213,
+              "W": 48
+            }
+          }
+        }
+      },
+      "02_vortex_vecadd": {
+        "rtl": {
+          "metrics": {
+            "gpu_cycles": 24869,
+            "offload_wall_cycles": 29242,
+            "total_soc_cycles": 91826,
+            "gpu_noc_req_flits": 2745,
+            "gpu_noc_rsp_flits": 2329,
+            "gpu_noc_stall_cycles": 12631,
+            "gpu_noc_pkt_injected": 3375,
+            "gpu_dram_rd_reqs": 278,
+            "gpu_dram_wr_reqs": 1024,
+            "errors": 0
+          },
+          "stats": {
+            "rtl_sim_cycles": 114896,
+            "rtl_soc_cycles_reg": 114896,
+            "rtl_mem_read_reqs": 625,
+            "rtl_mem_write_reqs": 1217,
+            "rtl_exited": true,
+            "rtl_exit_code": 0
+          }
+        },
+        "before": {
+          "metrics": {
+            "gpu_cycles": 30509,
+            "offload_wall_cycles": 32527,
+            "total_soc_cycles": 76312,
+            "gpu_noc_req_flits": 2855,
+            "gpu_noc_rsp_flits": 2570,
+            "gpu_noc_stall_cycles": 27026,
+            "gpu_noc_pkt_injected": 3614,
+            "gpu_dram_rd_reqs": 279,
+            "gpu_dram_wr_reqs": 1024,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 96536000,
+            "gem5_hostSeconds": 1.35,
+            "gem5_cpu_numCycles": 88345,
+            "gem5_cpu_committedInsts": 23245,
+            "gem5_noc_memReads": 589,
+            "gem5_noc_memWrites": 1217,
+            "gem5_vortex_gpuActiveCycles": 30509,
+            "gem5_vortex_gpuLaunches": 1,
+            "gem5_vortex_dmaReads": 276,
+            "gem5_vortex_dmaWrites": 1024
+          },
+          "trace": {
+            "injected": 1806,
+            "completed": 1806,
+            "end_cycle": 86460,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 589,
+              "W": 1217
+            },
+            "launches": [
+              {
+                "start": 25853,
+                "end": 56340,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 497,
+                "address_multiset": "4ce5ed7892453f3dd06343fd0ccceb58c7aa5282cdbc2472df291d62c91e9e3c",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 92.95,
+                  "m_d": 191.92
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 14,
+                  "i_m": 61.53,
+                  "m_d": 162.57
+                }
+              }
+            ]
+          }
+        },
+        "fast": {
+          "metrics": {
+            "gpu_cycles": 30243,
+            "offload_wall_cycles": 32261,
+            "total_soc_cycles": 76323,
+            "gpu_noc_req_flits": 2851,
+            "gpu_noc_rsp_flits": 2562,
+            "gpu_noc_stall_cycles": 14774,
+            "gpu_noc_pkt_injected": 3606,
+            "gpu_dram_rd_reqs": 279,
+            "gpu_dram_wr_reqs": 1024,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 96541000,
+            "gem5_hostSeconds": 1.32,
+            "gem5_cpu_numCycles": 88350,
+            "gem5_cpu_committedInsts": 23233,
+            "gem5_noc_memReads": 581,
+            "gem5_noc_memWrites": 1217,
+            "gem5_vortex_gpuActiveCycles": 30243,
+            "gem5_vortex_gpuLaunches": 1,
+            "gem5_vortex_dmaReads": 276,
+            "gem5_vortex_dmaWrites": 1024
+          },
+          "trace": {
+            "injected": 1798,
+            "completed": 1798,
+            "end_cycle": 86460,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 581,
+              "W": 1217
+            },
+            "launches": [
+              {
+                "start": 25853,
+                "end": 56075,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 487,
+                "address_multiset": "4ce5ed7892453f3dd06343fd0ccceb58c7aa5282cdbc2472df291d62c91e9e3c",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 65.8,
+                  "m_d": 179.58
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 34.15,
+                  "m_d": 133.16
+                }
+              }
+            ]
+          }
+        },
+        "hybrid": {
+          "metrics": {
+            "gpu_cycles": 30243,
+            "offload_wall_cycles": 32261,
+            "total_soc_cycles": 76323,
+            "gpu_noc_req_flits": 2851,
+            "gpu_noc_rsp_flits": 2562,
+            "gpu_noc_stall_cycles": 14774,
+            "gpu_noc_pkt_injected": 3606,
+            "gpu_dram_rd_reqs": 279,
+            "gpu_dram_wr_reqs": 1024,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 96541000,
+            "gem5_hostSeconds": 1.38,
+            "gem5_cpu_numCycles": 88350,
+            "gem5_cpu_committedInsts": 23233,
+            "gem5_noc_memReads": 581,
+            "gem5_noc_memWrites": 1217,
+            "gem5_vortex_gpuActiveCycles": 30243,
+            "gem5_vortex_gpuLaunches": 1,
+            "gem5_vortex_dmaReads": 276,
+            "gem5_vortex_dmaWrites": 1024
+          },
+          "trace": {
+            "injected": 1798,
+            "completed": 1798,
+            "end_cycle": 86460,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 581,
+              "W": 1217
+            },
+            "launches": [
+              {
+                "start": 25853,
+                "end": 56075,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 487,
+                "address_multiset": "4ce5ed7892453f3dd06343fd0ccceb58c7aa5282cdbc2472df291d62c91e9e3c",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 65.8,
+                  "m_d": 179.58
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 34.15,
+                  "m_d": 133.16
+                }
+              }
+            ]
+          }
+        }
+      },
+      "03_hetero_concurrent": {
+        "rtl": {
+          "metrics": {
+            "solo_gpu_cycles": 30716,
+            "solo_wall_cycles": 35298,
+            "solo_noc_req_flits": 2503,
+            "solo_noc_rsp_flits": 1822,
+            "solo_noc_stall_cycles": 14116,
+            "solo_noc_pkt_injected": 2879,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 89063,
+            "cpu_stream_cycles": 321325,
+            "concurrent_total_cycles": 325166,
+            "conc_noc_req_flits": 11449,
+            "conc_noc_rsp_flits": 28810,
+            "conc_noc_stall_cycles": 396997,
+            "conc_noc_pkt_injected": 20800,
+            "conc_dram_rd_reqs": 9333,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 515707,
+            "errors": 0
+          },
+          "stats": {
+            "rtl_sim_cycles": 523091,
+            "rtl_soc_cycles_reg": 523091,
+            "rtl_mem_read_reqs": 10425,
+            "rtl_mem_write_reqs": 2306,
+            "rtl_exited": true,
+            "rtl_exit_code": 0
+          }
+        },
+        "before": {
+          "metrics": {
+            "solo_gpu_cycles": 30655,
+            "solo_wall_cycles": 32648,
+            "solo_noc_req_flits": 2655,
+            "solo_noc_rsp_flits": 2170,
+            "solo_noc_stall_cycles": 19246,
+            "solo_noc_pkt_injected": 3214,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 111271,
+            "cpu_stream_cycles": 381091,
+            "concurrent_total_cycles": 385369,
+            "conc_noc_req_flits": 11648,
+            "conc_noc_rsp_flits": 29449,
+            "conc_noc_stall_cycles": 480890,
+            "conc_noc_pkt_injected": 21225,
+            "conc_dram_rd_reqs": 9546,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 542036,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 548666000,
+            "gem5_hostSeconds": 8.28,
+            "gem5_cpu_numCycles": 540475,
+            "gem5_cpu_committedInsts": 157084,
+            "gem5_noc_memReads": 10830,
+            "gem5_noc_memWrites": 2306,
+            "gem5_vortex_gpuActiveCycles": 141926,
+            "gem5_vortex_gpuLaunches": 2,
+            "gem5_vortex_dmaReads": 552,
+            "gem5_vortex_dmaWrites": 2048
+          },
+          "trace": {
+            "injected": 13136,
+            "completed": 13136,
+            "end_cycle": 542895,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 10830,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 28152,
+                "end": 58785,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 375,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 45.82,
+                  "m_d": 170.74
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 13,
+                  "i_m": 46.82,
+                  "m_d": 77.53
+                }
+              },
+              {
+                "start": 86455,
+                "end": 197705,
+                "cpu_accepts": 807,
+                "source_changes": 1565,
+                "direction_changes": 1406,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 7,
+                  "i_m": 231.01,
+                  "m_d": 233.22
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 9,
+                  "i_m": 215.22,
+                  "m_d": 224.57
+                }
+              }
+            ],
+            "stream_reads": 9759,
+            "stream_distinct": 9759,
+            "stream_below_a": 548,
+            "stream_inside_unique": 8192,
+            "stream_outside_unique": 1567,
+            "stream_writes": 0
+          }
+        },
+        "fast": {
+          "metrics": {
+            "solo_gpu_cycles": 27695,
+            "solo_wall_cycles": 29764,
+            "solo_noc_req_flits": 2627,
+            "solo_noc_rsp_flits": 2114,
+            "solo_noc_stall_cycles": 6188,
+            "solo_noc_pkt_injected": 3158,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 87671,
+            "cpu_stream_cycles": 359181,
+            "concurrent_total_cycles": 362284,
+            "conc_noc_req_flits": 12093,
+            "conc_noc_rsp_flits": 30748,
+            "conc_noc_stall_cycles": 431652,
+            "conc_noc_pkt_injected": 22091,
+            "conc_dram_rd_reqs": 9979,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 517368,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 523819000,
+            "gem5_hostSeconds": 7.63,
+            "gem5_cpu_numCycles": 515628,
+            "gem5_cpu_committedInsts": 151506,
+            "gem5_noc_memReads": 11262,
+            "gem5_noc_memWrites": 2306,
+            "gem5_vortex_gpuActiveCycles": 115366,
+            "gem5_vortex_gpuLaunches": 2,
+            "gem5_vortex_dmaReads": 552,
+            "gem5_vortex_dmaWrites": 2048
+          },
+          "trace": {
+            "injected": 13568,
+            "completed": 13568,
+            "end_cycle": 496595,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 11262,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 28152,
+                "end": 55825,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 329,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 51.92,
+                  "m_d": 157.88
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 19.01,
+                  "m_d": 88.64
+                }
+              },
+              {
+                "start": 84930,
+                "end": 172580,
+                "cpu_accepts": 661,
+                "source_changes": 1299,
+                "direction_changes": 1172,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 6,
+                  "i_m": 155.59,
+                  "m_d": 178.37
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 144.88,
+                  "m_d": 143.75
+                }
+              }
+            ],
+            "stream_reads": 10213,
+            "stream_distinct": 10213,
+            "stream_below_a": 901,
+            "stream_inside_unique": 8192,
+            "stream_outside_unique": 2021,
+            "stream_writes": 0
+          }
+        },
+        "hybrid": {
+          "metrics": {
+            "solo_gpu_cycles": 27695,
+            "solo_wall_cycles": 29764,
+            "solo_noc_req_flits": 2627,
+            "solo_noc_rsp_flits": 2114,
+            "solo_noc_stall_cycles": 6188,
+            "solo_noc_pkt_injected": 3158,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 87671,
+            "cpu_stream_cycles": 359181,
+            "concurrent_total_cycles": 362284,
+            "conc_noc_req_flits": 12093,
+            "conc_noc_rsp_flits": 30748,
+            "conc_noc_stall_cycles": 431652,
+            "conc_noc_pkt_injected": 22091,
+            "conc_dram_rd_reqs": 9979,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 517368,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 523819000,
+            "gem5_hostSeconds": 8.12,
+            "gem5_cpu_numCycles": 515628,
+            "gem5_cpu_committedInsts": 151506,
+            "gem5_noc_memReads": 11262,
+            "gem5_noc_memWrites": 2306,
+            "gem5_vortex_gpuActiveCycles": 115366,
+            "gem5_vortex_gpuLaunches": 2,
+            "gem5_vortex_dmaReads": 552,
+            "gem5_vortex_dmaWrites": 2048
+          },
+          "trace": {
+            "injected": 13568,
+            "completed": 13568,
+            "end_cycle": 496595,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 11262,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 28152,
+                "end": 55825,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 329,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 51.92,
+                  "m_d": 157.88
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 19.01,
+                  "m_d": 88.64
+                }
+              },
+              {
+                "start": 84930,
+                "end": 172580,
+                "cpu_accepts": 661,
+                "source_changes": 1299,
+                "direction_changes": 1172,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 6,
+                  "i_m": 155.59,
+                  "m_d": 178.37
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 144.88,
+                  "m_d": 143.75
+                }
+              }
+            ],
+            "stream_reads": 10213,
+            "stream_distinct": 10213,
+            "stream_below_a": 901,
+            "stream_inside_unique": 8192,
+            "stream_outside_unique": 2021,
+            "stream_writes": 0
+          }
+        }
+      }
+    },
+    "yx8": {
+      "01_noc_mem_bench": {
+        "rtl": {
+          "metrics": {
+            "mmio_64reads_cycles": 4755,
+            "seq_32k_wr_cycles": 5352,
+            "seq_32k_rd_cycles": 6667,
+            "dram_528_chase_cycles": 99381,
+            "total_soc_cycles": 156576,
+            "total_noc_req_flits": 1424,
+            "total_noc_rsp_flits": 3809,
+            "total_noc_stall_cycles": 3182,
+            "total_noc_pkt_injected": 2664,
+            "total_dram_rd_reqs": 1187,
+            "total_dram_wr_reqs": 48,
+            "errors": 0
+          },
+          "stats": {
+            "rtl_sim_cycles": 180494,
+            "rtl_soc_cycles_reg": 180494,
+            "rtl_mem_read_reqs": 1237,
+            "rtl_mem_write_reqs": 48,
+            "rtl_exited": true,
+            "rtl_exit_code": 0
+          }
+        },
+        "before": {
+          "metrics": {
+            "mmio_64reads_cycles": 4526,
+            "seq_32k_wr_cycles": 4192,
+            "seq_32k_rd_cycles": 6491,
+            "dram_528_chase_cycles": 108883,
+            "total_soc_cycles": 154601,
+            "total_noc_req_flits": 1430,
+            "total_noc_rsp_flits": 3800,
+            "total_noc_stall_cycles": 5220,
+            "total_noc_pkt_injected": 2665,
+            "total_dram_rd_reqs": 1185,
+            "total_dram_wr_reqs": 48,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 175606000,
+            "gem5_hostSeconds": 2.25,
+            "gem5_cpu_numCycles": 167415,
+            "gem5_cpu_committedInsts": 61559,
+            "gem5_noc_memReads": 1213,
+            "gem5_noc_memWrites": 48,
+            "gem5_vortex_gpuActiveCycles": 0,
+            "gem5_vortex_gpuLaunches": 0,
+            "gem5_vortex_dmaReads": 0,
+            "gem5_vortex_dmaWrites": 0
+          },
+          "trace": {
+            "injected": 1261,
+            "completed": 1261,
+            "end_cycle": 157125,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 1213,
+              "W": 48
+            }
+          }
+        },
+        "fast": {
+          "metrics": {
+            "mmio_64reads_cycles": 4526,
+            "seq_32k_wr_cycles": 4192,
+            "seq_32k_rd_cycles": 6491,
+            "dram_528_chase_cycles": 108758,
+            "total_soc_cycles": 154601,
+            "total_noc_req_flits": 1430,
+            "total_noc_rsp_flits": 3800,
+            "total_noc_stall_cycles": 5000,
+            "total_noc_pkt_injected": 2665,
+            "total_dram_rd_reqs": 1185,
+            "total_dram_wr_reqs": 48,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 175606000,
+            "gem5_hostSeconds": 1.94,
+            "gem5_cpu_numCycles": 167415,
+            "gem5_cpu_committedInsts": 61559,
+            "gem5_noc_memReads": 1213,
+            "gem5_noc_memWrites": 48,
+            "gem5_vortex_gpuActiveCycles": 0,
+            "gem5_vortex_gpuLaunches": 0,
+            "gem5_vortex_dmaReads": 0,
+            "gem5_vortex_dmaWrites": 0
+          },
+          "trace": {
+            "injected": 1261,
+            "completed": 1261,
+            "end_cycle": 157125,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 1213,
+              "W": 48
+            }
+          }
+        },
+        "hybrid": {
+          "metrics": {
+            "mmio_64reads_cycles": 4526,
+            "seq_32k_wr_cycles": 4192,
+            "seq_32k_rd_cycles": 6491,
+            "dram_528_chase_cycles": 108758,
+            "total_soc_cycles": 154601,
+            "total_noc_req_flits": 1430,
+            "total_noc_rsp_flits": 3800,
+            "total_noc_stall_cycles": 5000,
+            "total_noc_pkt_injected": 2665,
+            "total_dram_rd_reqs": 1185,
+            "total_dram_wr_reqs": 48,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 175606000,
+            "gem5_hostSeconds": 1.99,
+            "gem5_cpu_numCycles": 167415,
+            "gem5_cpu_committedInsts": 61559,
+            "gem5_noc_memReads": 1213,
+            "gem5_noc_memWrites": 48,
+            "gem5_vortex_gpuActiveCycles": 0,
+            "gem5_vortex_gpuLaunches": 0,
+            "gem5_vortex_dmaReads": 0,
+            "gem5_vortex_dmaWrites": 0
+          },
+          "trace": {
+            "injected": 1261,
+            "completed": 1261,
+            "end_cycle": 157125,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 1213,
+              "W": 48
+            }
+          }
+        }
+      },
+      "02_vortex_vecadd": {
+        "rtl": {
+          "metrics": {
+            "gpu_cycles": 24869,
+            "offload_wall_cycles": 29255,
+            "total_soc_cycles": 92024,
+            "gpu_noc_req_flits": 2744,
+            "gpu_noc_rsp_flits": 2327,
+            "gpu_noc_stall_cycles": 12635,
+            "gpu_noc_pkt_injected": 3373,
+            "gpu_dram_rd_reqs": 278,
+            "gpu_dram_wr_reqs": 1024,
+            "errors": 0
+          },
+          "stats": {
+            "rtl_sim_cycles": 115076,
+            "rtl_soc_cycles_reg": 115076,
+            "rtl_mem_read_reqs": 626,
+            "rtl_mem_write_reqs": 1217,
+            "rtl_exited": true,
+            "rtl_exit_code": 0
+          }
+        },
+        "before": {
+          "metrics": {
+            "gpu_cycles": 30509,
+            "offload_wall_cycles": 32527,
+            "total_soc_cycles": 76454,
+            "gpu_noc_req_flits": 2855,
+            "gpu_noc_rsp_flits": 2570,
+            "gpu_noc_stall_cycles": 27026,
+            "gpu_noc_pkt_injected": 3614,
+            "gpu_dram_rd_reqs": 279,
+            "gpu_dram_wr_reqs": 1024,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 96681000,
+            "gem5_hostSeconds": 1.47,
+            "gem5_cpu_numCycles": 88490,
+            "gem5_cpu_committedInsts": 23245,
+            "gem5_noc_memReads": 589,
+            "gem5_noc_memWrites": 1217,
+            "gem5_vortex_gpuActiveCycles": 30509,
+            "gem5_vortex_gpuLaunches": 1,
+            "gem5_vortex_dmaReads": 276,
+            "gem5_vortex_dmaWrites": 1024
+          },
+          "trace": {
+            "injected": 1806,
+            "completed": 1806,
+            "end_cycle": 86460,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 589,
+              "W": 1217
+            },
+            "launches": [
+              {
+                "start": 25853,
+                "end": 56340,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 497,
+                "address_multiset": "4ce5ed7892453f3dd06343fd0ccceb58c7aa5282cdbc2472df291d62c91e9e3c",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 92.95,
+                  "m_d": 191.92
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 14,
+                  "i_m": 61.53,
+                  "m_d": 162.57
+                }
+              }
+            ]
+          }
+        },
+        "fast": {
+          "metrics": {
+            "gpu_cycles": 30243,
+            "offload_wall_cycles": 32261,
+            "total_soc_cycles": 76455,
+            "gpu_noc_req_flits": 2851,
+            "gpu_noc_rsp_flits": 2562,
+            "gpu_noc_stall_cycles": 14774,
+            "gpu_noc_pkt_injected": 3606,
+            "gpu_dram_rd_reqs": 279,
+            "gpu_dram_wr_reqs": 1024,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 96677000,
+            "gem5_hostSeconds": 1.37,
+            "gem5_cpu_numCycles": 88486,
+            "gem5_cpu_committedInsts": 23233,
+            "gem5_noc_memReads": 581,
+            "gem5_noc_memWrites": 1217,
+            "gem5_vortex_gpuActiveCycles": 30243,
+            "gem5_vortex_gpuLaunches": 1,
+            "gem5_vortex_dmaReads": 276,
+            "gem5_vortex_dmaWrites": 1024
+          },
+          "trace": {
+            "injected": 1798,
+            "completed": 1798,
+            "end_cycle": 86460,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 581,
+              "W": 1217
+            },
+            "launches": [
+              {
+                "start": 25853,
+                "end": 56075,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 487,
+                "address_multiset": "4ce5ed7892453f3dd06343fd0ccceb58c7aa5282cdbc2472df291d62c91e9e3c",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 65.8,
+                  "m_d": 179.58
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 34.15,
+                  "m_d": 133.16
+                }
+              }
+            ]
+          }
+        },
+        "hybrid": {
+          "metrics": {
+            "gpu_cycles": 30243,
+            "offload_wall_cycles": 32261,
+            "total_soc_cycles": 76455,
+            "gpu_noc_req_flits": 2851,
+            "gpu_noc_rsp_flits": 2562,
+            "gpu_noc_stall_cycles": 14774,
+            "gpu_noc_pkt_injected": 3606,
+            "gpu_dram_rd_reqs": 279,
+            "gpu_dram_wr_reqs": 1024,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 96677000,
+            "gem5_hostSeconds": 1.53,
+            "gem5_cpu_numCycles": 88486,
+            "gem5_cpu_committedInsts": 23233,
+            "gem5_noc_memReads": 581,
+            "gem5_noc_memWrites": 1217,
+            "gem5_vortex_gpuActiveCycles": 30243,
+            "gem5_vortex_gpuLaunches": 1,
+            "gem5_vortex_dmaReads": 276,
+            "gem5_vortex_dmaWrites": 1024
+          },
+          "trace": {
+            "injected": 1798,
+            "completed": 1798,
+            "end_cycle": 86460,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 581,
+              "W": 1217
+            },
+            "launches": [
+              {
+                "start": 25853,
+                "end": 56075,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 487,
+                "address_multiset": "4ce5ed7892453f3dd06343fd0ccceb58c7aa5282cdbc2472df291d62c91e9e3c",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 65.8,
+                  "m_d": 179.58
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 34.15,
+                  "m_d": 133.16
+                }
+              }
+            ]
+          }
+        }
+      },
+      "03_hetero_concurrent": {
+        "rtl": {
+          "metrics": {
+            "solo_gpu_cycles": 30653,
+            "solo_wall_cycles": 35340,
+            "solo_noc_req_flits": 2501,
+            "solo_noc_rsp_flits": 1818,
+            "solo_noc_stall_cycles": 14541,
+            "solo_noc_pkt_injected": 2875,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 151092,
+            "cpu_stream_cycles": 380960,
+            "concurrent_total_cycles": 384900,
+            "conc_noc_req_flits": 11409,
+            "conc_noc_rsp_flits": 28690,
+            "conc_noc_stall_cycles": 519266,
+            "conc_noc_pkt_injected": 20720,
+            "conc_dram_rd_reqs": 9293,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 576471,
+            "errors": 0
+          },
+          "stats": {
+            "rtl_sim_cycles": 583848,
+            "rtl_soc_cycles_reg": 583848,
+            "rtl_mem_read_reqs": 10376,
+            "rtl_mem_write_reqs": 2306,
+            "rtl_exited": true,
+            "rtl_exit_code": 0
+          }
+        },
+        "before": {
+          "metrics": {
+            "solo_gpu_cycles": 30655,
+            "solo_wall_cycles": 32648,
+            "solo_noc_req_flits": 2655,
+            "solo_noc_rsp_flits": 2170,
+            "solo_noc_stall_cycles": 19246,
+            "solo_noc_pkt_injected": 3214,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 151091,
+            "cpu_stream_cycles": 402036,
+            "concurrent_total_cycles": 404981,
+            "conc_noc_req_flits": 11616,
+            "conc_noc_rsp_flits": 29332,
+            "conc_noc_stall_cycles": 539742,
+            "conc_noc_pkt_injected": 21147,
+            "conc_dram_rd_reqs": 9507,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 561271,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 567952000,
+            "gem5_hostSeconds": 8.8,
+            "gem5_cpu_numCycles": 559761,
+            "gem5_cpu_committedInsts": 157084,
+            "gem5_noc_memReads": 10757,
+            "gem5_noc_memWrites": 2306,
+            "gem5_vortex_gpuActiveCycles": 181746,
+            "gem5_vortex_gpuLaunches": 2,
+            "gem5_vortex_dmaReads": 552,
+            "gem5_vortex_dmaWrites": 2048
+          },
+          "trace": {
+            "injected": 13063,
+            "completed": 13063,
+            "end_cycle": 562130,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 10757,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 28152,
+                "end": 58785,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 375,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 45.82,
+                  "m_d": 170.74
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 13,
+                  "i_m": 46.82,
+                  "m_d": 77.53
+                }
+              },
+              {
+                "start": 86455,
+                "end": 237525,
+                "cpu_accepts": 1315,
+                "source_changes": 2597,
+                "direction_changes": 2048,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 330.41,
+                  "m_d": 207.61
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 7,
+                  "i_m": 321.42,
+                  "m_d": 234.97
+                }
+              }
+            ],
+            "stream_reads": 9697,
+            "stream_distinct": 9697,
+            "stream_below_a": 538,
+            "stream_inside_unique": 8192,
+            "stream_outside_unique": 1505,
+            "stream_writes": 0
+          }
+        },
+        "fast": {
+          "metrics": {
+            "solo_gpu_cycles": 27695,
+            "solo_wall_cycles": 29764,
+            "solo_noc_req_flits": 2627,
+            "solo_noc_rsp_flits": 2114,
+            "solo_noc_stall_cycles": 6188,
+            "solo_noc_pkt_injected": 3158,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 152221,
+            "cpu_stream_cycles": 408316,
+            "concurrent_total_cycles": 412710,
+            "conc_noc_req_flits": 12168,
+            "conc_noc_rsp_flits": 30973,
+            "conc_noc_stall_cycles": 547779,
+            "conc_noc_pkt_injected": 22241,
+            "conc_dram_rd_reqs": 10054,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 568958,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 575409000,
+            "gem5_hostSeconds": 7.82,
+            "gem5_cpu_numCycles": 567218,
+            "gem5_cpu_committedInsts": 151540,
+            "gem5_noc_memReads": 11388,
+            "gem5_noc_memWrites": 2306,
+            "gem5_vortex_gpuActiveCycles": 179916,
+            "gem5_vortex_gpuLaunches": 2,
+            "gem5_vortex_dmaReads": 552,
+            "gem5_vortex_dmaWrites": 2048
+          },
+          "trace": {
+            "injected": 13694,
+            "completed": 13694,
+            "end_cycle": 564705,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 11388,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 28152,
+                "end": 55825,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 329,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 51.92,
+                  "m_d": 157.88
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 19.01,
+                  "m_d": 88.64
+                }
+              },
+              {
+                "start": 84915,
+                "end": 237115,
+                "cpu_accepts": 1310,
+                "source_changes": 2597,
+                "direction_changes": 2048,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 7,
+                  "i_m": 299.38,
+                  "m_d": 197.41
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 7,
+                  "i_m": 273.92,
+                  "m_d": 234.22
+                }
+              }
+            ],
+            "stream_reads": 10329,
+            "stream_distinct": 10329,
+            "stream_below_a": 923,
+            "stream_inside_unique": 8192,
+            "stream_outside_unique": 2137,
+            "stream_writes": 0
+          }
+        },
+        "hybrid": {
+          "metrics": {
+            "solo_gpu_cycles": 27695,
+            "solo_wall_cycles": 29764,
+            "solo_noc_req_flits": 2627,
+            "solo_noc_rsp_flits": 2114,
+            "solo_noc_stall_cycles": 6188,
+            "solo_noc_pkt_injected": 3158,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 152221,
+            "cpu_stream_cycles": 408316,
+            "concurrent_total_cycles": 412710,
+            "conc_noc_req_flits": 12168,
+            "conc_noc_rsp_flits": 30973,
+            "conc_noc_stall_cycles": 547779,
+            "conc_noc_pkt_injected": 22241,
+            "conc_dram_rd_reqs": 10054,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 568958,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 575409000,
+            "gem5_hostSeconds": 8.65,
+            "gem5_cpu_numCycles": 567218,
+            "gem5_cpu_committedInsts": 151540,
+            "gem5_noc_memReads": 11388,
+            "gem5_noc_memWrites": 2306,
+            "gem5_vortex_gpuActiveCycles": 179916,
+            "gem5_vortex_gpuLaunches": 2,
+            "gem5_vortex_dmaReads": 552,
+            "gem5_vortex_dmaWrites": 2048
+          },
+          "trace": {
+            "injected": 13694,
+            "completed": 13694,
+            "end_cycle": 564705,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 11388,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 28152,
+                "end": 55825,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 329,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 51.92,
+                  "m_d": 157.88
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 19.01,
+                  "m_d": 88.64
+                }
+              },
+              {
+                "start": 84915,
+                "end": 237115,
+                "cpu_accepts": 1310,
+                "source_changes": 2597,
+                "direction_changes": 2048,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 7,
+                  "i_m": 299.38,
+                  "m_d": 197.41
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 7,
+                  "i_m": 273.92,
+                  "m_d": 234.22
+                }
+              }
+            ],
+            "stream_reads": 10329,
+            "stream_distinct": 10329,
+            "stream_below_a": 923,
+            "stream_inside_unique": 8192,
+            "stream_outside_unique": 2137,
+            "stream_writes": 0
+          }
+        }
+      }
+    },
+    "holdout": {
+      "04_offset": {
+        "rtl": {
+          "metrics": {
+            "solo_gpu_cycles": 30425,
+            "solo_wall_cycles": 34800,
+            "solo_noc_req_flits": 2501,
+            "solo_noc_rsp_flits": 1818,
+            "solo_noc_stall_cycles": 14164,
+            "solo_noc_pkt_injected": 2875,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 86308,
+            "cpu_stream_cycles": 150478,
+            "concurrent_total_cycles": 154509,
+            "conc_noc_req_flits": 5370,
+            "conc_noc_rsp_flits": 10573,
+            "conc_noc_stall_cycles": 228505,
+            "conc_noc_pkt_injected": 8642,
+            "conc_dram_rd_reqs": 3254,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 335937,
+            "errors": 0
+          },
+          "stats": {
+            "rtl_sim_cycles": 342433,
+            "rtl_soc_cycles_reg": 342433,
+            "rtl_mem_read_reqs": 4227,
+            "rtl_mem_write_reqs": 2306,
+            "rtl_exited": true,
+            "rtl_exit_code": 0
+          },
+          "trace": {
+            "injected": 6533,
+            "completed": 6533,
+            "end_cycle": 315925,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 4227,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 39314,
+                "end": 69715,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 435,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 32.28,
+                  "m_d": 172.32
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 34.51,
+                  "m_d": 81.68
+                }
+              },
+              {
+                "start": 116856,
+                "end": 203140,
+                "cpu_accepts": 673,
+                "source_changes": 1322,
+                "direction_changes": 1196,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 6,
+                  "i_m": 156.17,
+                  "m_d": 158.03
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 7,
+                  "i_m": 142.01,
+                  "m_d": 143.46
+                }
+              }
+            ],
+            "stream_reads": 3207,
+            "stream_distinct": 3207,
+            "stream_below_a": 94,
+            "stream_inside_unique": 2048,
+            "stream_outside_unique": 1159,
+            "stream_writes": 0
+          }
+        },
+        "before": {
+          "metrics": {
+            "solo_gpu_cycles": 30825,
+            "solo_wall_cycles": 32886,
+            "solo_noc_req_flits": 2657,
+            "solo_noc_rsp_flits": 2174,
+            "solo_noc_stall_cycles": 18959,
+            "solo_noc_pkt_injected": 3218,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 98177,
+            "cpu_stream_cycles": 156111,
+            "concurrent_total_cycles": 159519,
+            "conc_noc_req_flits": 5531,
+            "conc_noc_rsp_flits": 11059,
+            "conc_noc_stall_cycles": 247429,
+            "conc_noc_pkt_injected": 8966,
+            "conc_dram_rd_reqs": 3416,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 305519,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 311324000,
+            "gem5_hostSeconds": 5.3,
+            "gem5_cpu_numCycles": 303133,
+            "gem5_cpu_committedInsts": 108189,
+            "gem5_noc_memReads": 4602,
+            "gem5_noc_memWrites": 2306,
+            "gem5_vortex_gpuActiveCycles": 129002,
+            "gem5_vortex_gpuLaunches": 2,
+            "gem5_vortex_dmaReads": 552,
+            "gem5_vortex_dmaWrites": 2048
+          },
+          "trace": {
+            "injected": 6908,
+            "completed": 6908,
+            "end_cycle": 306285,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 4602,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 27127,
+                "end": 57930,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 375,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 46.19,
+                  "m_d": 170.85
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 14,
+                  "i_m": 45.87,
+                  "m_d": 79.65
+                }
+              },
+              {
+                "start": 85660,
+                "end": 183815,
+                "cpu_accepts": 798,
+                "source_changes": 1541,
+                "direction_changes": 1368,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 7,
+                  "i_m": 216.24,
+                  "m_d": 196.67
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 9,
+                  "i_m": 189.53,
+                  "m_d": 176.26
+                }
+              }
+            ],
+            "stream_reads": 3571,
+            "stream_distinct": 3571,
+            "stream_below_a": 575,
+            "stream_inside_unique": 2048,
+            "stream_outside_unique": 1523,
+            "stream_writes": 0
+          }
+        },
+        "fast": {
+          "metrics": {
+            "solo_gpu_cycles": 27115,
+            "solo_wall_cycles": 29148,
+            "solo_noc_req_flits": 2621,
+            "solo_noc_rsp_flits": 2102,
+            "solo_noc_stall_cycles": 5540,
+            "solo_noc_pkt_injected": 3146,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 82787,
+            "cpu_stream_cycles": 162741,
+            "concurrent_total_cycles": 164982,
+            "conc_noc_req_flits": 6080,
+            "conc_noc_rsp_flits": 12706,
+            "conc_noc_stall_cycles": 236569,
+            "conc_noc_pkt_injected": 10064,
+            "conc_dram_rd_reqs": 3965,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 309039,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 314705000,
+            "gem5_hostSeconds": 4.62,
+            "gem5_cpu_numCycles": 306514,
+            "gem5_cpu_committedInsts": 101061,
+            "gem5_noc_memReads": 5165,
+            "gem5_noc_memWrites": 2306,
+            "gem5_vortex_gpuActiveCycles": 109902,
+            "gem5_vortex_gpuLaunches": 2,
+            "gem5_vortex_dmaReads": 552,
+            "gem5_vortex_dmaWrites": 2048
+          },
+          "trace": {
+            "injected": 7471,
+            "completed": 7471,
+            "end_cycle": 288365,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 5165,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 27127,
+                "end": 54220,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 361,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 44.25,
+                  "m_d": 166.67
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 17.6,
+                  "m_d": 93.02
+                }
+              },
+              {
+                "start": 82355,
+                "end": 165120,
+                "cpu_accepts": 646,
+                "source_changes": 1269,
+                "direction_changes": 1174,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 6,
+                  "i_m": 148.37,
+                  "m_d": 166.49
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 138.03,
+                  "m_d": 141.2
+                }
+              }
+            ],
+            "stream_reads": 4153,
+            "stream_distinct": 4153,
+            "stream_below_a": 854,
+            "stream_inside_unique": 2048,
+            "stream_outside_unique": 2105,
+            "stream_writes": 0
+          }
+        }
+      },
+      "05_reverse": {
+        "rtl": {
+          "metrics": {
+            "solo_gpu_cycles": 30355,
+            "solo_wall_cycles": 34964,
+            "solo_noc_req_flits": 2500,
+            "solo_noc_rsp_flits": 1816,
+            "solo_noc_stall_cycles": 14163,
+            "solo_noc_pkt_injected": 2873,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 82668,
+            "cpu_stream_cycles": 144431,
+            "concurrent_total_cycles": 148349,
+            "conc_noc_req_flits": 5294,
+            "conc_noc_rsp_flits": 10345,
+            "conc_noc_stall_cycles": 218487,
+            "conc_noc_pkt_injected": 8490,
+            "conc_dram_rd_reqs": 3178,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 330143,
+            "errors": 0
+          },
+          "stats": {
+            "rtl_sim_cycles": 336734,
+            "rtl_soc_cycles_reg": 336734,
+            "rtl_mem_read_reqs": 4141,
+            "rtl_mem_write_reqs": 2306,
+            "rtl_exited": true,
+            "rtl_exit_code": 0
+          },
+          "trace": {
+            "injected": 6447,
+            "completed": 6447,
+            "end_cycle": 310160,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 4141,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 39384,
+                "end": 69715,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 435,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 32.29,
+                  "m_d": 171.3
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 34.52,
+                  "m_d": 81.68
+                }
+              },
+              {
+                "start": 117006,
+                "end": 199650,
+                "cpu_accepts": 662,
+                "source_changes": 1300,
+                "direction_changes": 1160,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 6,
+                  "i_m": 149.75,
+                  "m_d": 156.81
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 137.51,
+                  "m_d": 140.37
+                }
+              }
+            ],
+            "stream_reads": 3106,
+            "stream_distinct": 3106,
+            "stream_below_a": 834,
+            "stream_inside_unique": 2048,
+            "stream_outside_unique": 1058,
+            "stream_writes": 0
+          }
+        },
+        "before": {
+          "metrics": {
+            "solo_gpu_cycles": 30785,
+            "solo_wall_cycles": 32759,
+            "solo_noc_req_flits": 2656,
+            "solo_noc_rsp_flits": 2172,
+            "solo_noc_stall_cycles": 18870,
+            "solo_noc_pkt_injected": 3216,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 91387,
+            "cpu_stream_cycles": 139482,
+            "concurrent_total_cycles": 142090,
+            "conc_noc_req_flits": 5136,
+            "conc_noc_rsp_flits": 9919,
+            "conc_noc_stall_cycles": 224125,
+            "conc_noc_pkt_injected": 8205,
+            "conc_dram_rd_reqs": 3036,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 286848,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 292683000,
+            "gem5_hostSeconds": 4.5,
+            "gem5_cpu_numCycles": 284492,
+            "gem5_cpu_committedInsts": 107986,
+            "gem5_noc_memReads": 4148,
+            "gem5_noc_memWrites": 2306,
+            "gem5_vortex_gpuActiveCycles": 122172,
+            "gem5_vortex_gpuLaunches": 2,
+            "gem5_vortex_dmaReads": 552,
+            "gem5_vortex_dmaWrites": 2048
+          },
+          "trace": {
+            "injected": 6454,
+            "completed": 6454,
+            "end_cycle": 287615,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 4148,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 27167,
+                "end": 57930,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 375,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 46.11,
+                  "m_d": 173.01
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 14,
+                  "i_m": 45.65,
+                  "m_d": 79.32
+                }
+              },
+              {
+                "start": 85925,
+                "end": 177290,
+                "cpu_accepts": 747,
+                "source_changes": 1465,
+                "direction_changes": 1284,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 7,
+                  "i_m": 194.58,
+                  "m_d": 171.0
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 182.81,
+                  "m_d": 167.66
+                }
+              }
+            ],
+            "stream_reads": 3117,
+            "stream_distinct": 3117,
+            "stream_below_a": 678,
+            "stream_inside_unique": 2048,
+            "stream_outside_unique": 1069,
+            "stream_writes": 0
+          }
+        },
+        "fast": {
+          "metrics": {
+            "solo_gpu_cycles": 27075,
+            "solo_wall_cycles": 29141,
+            "solo_noc_req_flits": 2621,
+            "solo_noc_rsp_flits": 2102,
+            "solo_noc_stall_cycles": 5519,
+            "solo_noc_pkt_injected": 3146,
+            "solo_dram_rd_reqs": 279,
+            "solo_dram_wr_reqs": 1024,
+            "concurrent_gpu_cycles": 77171,
+            "cpu_stream_cycles": 134841,
+            "concurrent_total_cycles": 137001,
+            "conc_noc_req_flits": 5413,
+            "conc_noc_rsp_flits": 10708,
+            "conc_noc_stall_cycles": 204464,
+            "conc_noc_pkt_injected": 8731,
+            "conc_dram_rd_reqs": 3299,
+            "conc_dram_wr_reqs": 1024,
+            "total_soc_cycles": 279989,
+            "errors": 0
+          },
+          "stats": {
+            "gem5_simTicks": 285726000,
+            "gem5_hostSeconds": 4.32,
+            "gem5_cpu_numCycles": 277535,
+            "gem5_cpu_committedInsts": 101056,
+            "gem5_noc_memReads": 4508,
+            "gem5_noc_memWrites": 2306,
+            "gem5_vortex_gpuActiveCycles": 104246,
+            "gem5_vortex_gpuLaunches": 2,
+            "gem5_vortex_dmaReads": 552,
+            "gem5_vortex_dmaWrites": 2048
+          },
+          "trace": {
+            "injected": 6814,
+            "completed": 6814,
+            "end_cycle": 275740,
+            "waiting_for_M": 0,
+            "waiting_for_D": 0,
+            "accepted": {
+              "R": 4508,
+              "W": 2306
+            },
+            "launches": [
+              {
+                "start": 27167,
+                "end": 54220,
+                "cpu_accepts": 0,
+                "source_changes": 0,
+                "direction_changes": 361,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 8,
+                  "i_m": 44.2,
+                  "m_d": 166.38
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 17.57,
+                  "m_d": 92.6
+                }
+              },
+              {
+                "start": 82920,
+                "end": 160070,
+                "cpu_accepts": 640,
+                "source_changes": 1237,
+                "direction_changes": 1128,
+                "address_multiset": "438916b7817d25318eec28b040f95f6a9e4f4bf232b078fcd5f75ecb969a8b92",
+                "R": {
+                  "count": 276,
+                  "peak": 6,
+                  "i_m": 140.93,
+                  "m_d": 147.59
+                },
+                "W": {
+                  "count": 1024,
+                  "peak": 8,
+                  "i_m": 131.24,
+                  "m_d": 131.4
+                }
+              }
+            ],
+            "stream_reads": 3479,
+            "stream_distinct": 3479,
+            "stream_below_a": 928,
+            "stream_inside_unique": 2048,
+            "stream_outside_unique": 1431,
+            "stream_writes": 0
+          }
+        }
+      }
+    }
+  }
+}

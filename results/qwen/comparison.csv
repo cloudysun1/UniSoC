@@ -1,0 +1,11 @@
+metric,fast,hybrid,rtl,fast_vs_rtl_pct,hybrid_vs_rtl_pct
+gpu_cycles,917979,917979,912198,0.6337,0.6337
+offload_wall_cycles,921007,921007,916572,0.4839,0.4839
+projection_cycles,937356,937356,933046,0.4619,0.4619
+gpu_noc_req_flits,45220,45220,46615,-2.9926,-2.9926
+gpu_noc_rsp_flits,88833,88833,91596,-3.0165,-3.0165
+gpu_noc_stall_cycles,46830,46830,45006,4.0528,4.0528
+gpu_noc_pkt_injected,89368,89368,92134,-3.0021,-3.0021
+gpu_dram_rd_reqs,32930,32930,32931,-0.003,-0.003
+gpu_dram_wr_reqs,512,512,512,0.0,0.0
+errors,0,0,0,,

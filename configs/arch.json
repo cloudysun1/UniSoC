@@ -1,0 +1,25 @@
+{
+  "id": "d70817b2d085b6b26c5b4b11a0f900ecff3b61b7dce9b46690aff58bb2fe4821",
+  "component_ids": {
+    "soc": "ec112eba201b40a445034e611048d3df48887257aee552acf19a379532a31d48",
+    "noc": "73bf2b8bd7ae2ce7716a9c0fb3ffff20a2fa3862caf8a4aa1b14684898e7af21",
+    "memory": "be58ebc5d640f502f5d5273ee977ec40bd4992eadf9f2108f5507a769aab6715",
+    "mmio": "7b391053f4a30b88c008ba1a61dd979e3e4048bebf37865ffc420f409e1b8433",
+    "cpu": "afefc6d0d4b1677c80c4f660b8e2abaa61ea5be04356747ab81bb7ce3eb9851c",
+    "vortex": "a8429bc6d0531bf26b9e30b1d89d98cb41efedd7d5d51a3a7c832c4f192578c7"
+  },
+  "combine_rcva": true,
+  "vortex_flags": "-DVX_CFG_XLEN=64 -DVX_CFG_XLEN_64 -DVX_CFG_NUM_CLUSTERS=1 -DVX_CFG_NUM_CORES=2 -DVX_CFG_NUM_WARPS=4 -DVX_CFG_NUM_THREADS=4 -DVX_CFG_DCACHE_WRITEBACK=0 -DVX_CFG_LSU_STACK_INTERLEAVE_DISABLE",
+  "cpu_config": "SocPointConfig",
+  "ddr4": {
+    "controller_div": 5,
+    "cmd_depth": 8,
+    "read_depth": 16,
+    "write_depth": 16,
+    "read_time": 64,
+    "write_time": 32,
+    "auto_precharge": true,
+    "bank_alignment": 8192,
+    "max_outstanding": 32
+  }
+}

@@ -1,0 +1,45 @@
+      0: system.cpu: Creating O3CPU object.
+      0: system.rtc: Real-time clock set to Sun Jan  1 00:00:00 2012
+      0: global: Calling activate on Thread Context 0
+      0: system.cpu: [tid:0] Calling activate thread.
+      0: system.cpu: [tid:0] Adding to active threads list
+      0: global: Calling activate on Thread Context 0
+      0: system.cpu: [tid:0] Suspending Thread Context.
+      0: system.cpu: [tid:0] Calling deactivate thread.
+      0: system.cpu: [tid:0] Removing from active threads list
+      0: system.cpu: Suspending Context
+8192000: system.cpu: [tid:0] Calling activate thread.
+8192000: system.cpu: [tid:0] Adding to active threads list
+8192000: system.cpu: 
+
+O3CPU: Ticking main, O3CPU.
+8192000: system.cpu: Scheduling next tick!
+8193000: system.cpu: 
+
+O3CPU: Ticking main, O3CPU.
+8193000: system.cpu: Scheduling next tick!
+8194000: system.cpu: 
+
+O3CPU: Ticking main, O3CPU.
+8194000: system.cpu: Scheduling next tick!
+8195000: system.cpu: 
+
+O3CPU: Ticking main, O3CPU.
+8195000: system.cpu: Scheduling next tick!
+8196000: system.cpu: 
+
+O3CPU: Ticking main, O3CPU.
+8196000: system.cpu: Thread 0: Deleting instructions from instruction list.
+8196000: system.cpu: Scheduling next tick!
+8197000: system.cpu: 
+
+O3CPU: Ticking main, O3CPU.
+8197000: system.cpu: Scheduling next tick!
+8198000: system.cpu: 
+
+O3CPU: Ticking main, O3CPU.
+8198000: system.cpu: Scheduling next tick!
+8199000: system.cpu: 
+
+O3CPU: Ticking main, O3CPU.
+8199000: system.cpu: Scheduling next tick!

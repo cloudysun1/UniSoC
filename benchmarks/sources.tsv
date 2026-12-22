@@ -1,0 +1,15 @@
+path	upstream	revision
+external/nexus-am	https://github.com/OpenXiangShan/nexus-am	1f5522a67fa5be1d93180bccbc4330681144db30
+external/riscv-tests	https://github.com/riscv-software-src/riscv-tests	d11abcf43810c3f3abcb3e033d4b7de165cd07e7
+external/embench-iot	https://github.com/embench/embench-iot	09c2ed8c3b7008c95d08b038de4a3f6dc103ed70
+external/booksim2	https://github.com/booksim/booksim2	28f43299f1706a3160ffac721ca461d74eb6e618
+external/STREAM	https://github.com/jeffhammond/STREAM	6703f7504a38a8da96b353cadafa64d3c2d7a2d3
+external/MachSuite	https://github.com/breagen/MachSuite	6236e593012cb86b0d2f08d9fb9ba0411ff989b4
+external/Hetero-Mark	https://github.com/NUCAR-DEV/Hetero-Mark	aa685e02705f4be380cba215c6df10b42262a9cd
+external/cocotbext-axi	https://github.com/alexforencich/cocotbext-axi	264319c17f0869e4d0efb15ad0e6d74e3bef453c
+external/riscv-test-env	https://github.com/riscv/riscv-test-env	6de71edb142be36319e380ce782c3d1830c65d68
+../third_party/XiangShan	https://github.com/OpenXiangShan/XiangShan.git	03e7d62e9596882d9937e88454f0f40fabbcb8a9
+builtin/xs-ready	https://github.com/OpenXiangShan/ready-to-run.git	86874aec87c2528a17bb45de431bed7d4e9ab9ce
+../third_party/XS-GEM5	https://github.com/OpenXiangShan/GEM5.git	2e18878fb693cba837b5094cd1b727b8562b6f5d
+../third_party/vortex	https://github.com/vortexgpgpu/vortex.git	441f4341d83d43814cb6ec7f54bd97fd2c4fc018
+models/Qwen3-8B	https://huggingface.co/Qwen/Qwen3-8B	b968826d9c46dd6066d109eabc6255188de91218

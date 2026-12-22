@@ -1,0 +1,13 @@
+[Vsoc_top] Preloaded CPU (1120 bytes) at 0x80000000
+Core  0's Commit SHA is: 03e7d62e95, dirty: 0
+[BENCH] 09_flush_probe start
+[METRIC] init_cycles=9105
+[METRIC] dirty_cycles=25188
+[METRIC] absent_cycles=13141
+[METRIC] reload_cycles=18388
+[METRIC] clean_cycles=22075
+[METRIC] absent2_cycles=13141
+[METRIC] total_soc_cycles=123636
+[METRIC] errors=0
+[PASS] 09_flush_probe
+[Vsoc_top] exited=1 exit_code=0 sim_cycles=129649

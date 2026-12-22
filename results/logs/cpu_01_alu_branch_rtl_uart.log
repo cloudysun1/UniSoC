@@ -1,0 +1,7 @@
+[BENCH] cpu_01_alu_branch start
+[METRIC] alu_ilp_cycles=85389
+[METRIC] alu_dep_cycles=147363
+[METRIC] branch_ctrl_cycles=571069
+[METRIC] total_soc_cycles=1132772
+[METRIC] errors=0
+[PASS] cpu_01_alu_branch (errors=0)

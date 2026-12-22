@@ -1,0 +1,8 @@
+start
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+[METRIC] boot_to_first_read_cycles=8899
+[METRIC] uart_write_cycles=8879
+[METRIC] mmio_read_cycles=7753
+[METRIC] vl=4
+[METRIC] errors=0
+[PASS] cpu_calibration

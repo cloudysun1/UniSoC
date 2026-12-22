@@ -1,0 +1,31 @@
+{
+  "extra": [],
+  "metrics": {
+    "mmio_64reads_cycles": 4526,
+    "seq_32k_wr_cycles": 4211,
+    "seq_32k_rd_cycles": 6491,
+    "dram_528_chase_cycles": 108503,
+    "total_soc_cycles": 155215,
+    "total_noc_req_flits": 1505,
+    "total_noc_rsp_flits": 4025,
+    "total_noc_stall_cycles": 5233,
+    "total_noc_pkt_injected": 2815,
+    "total_dram_rd_reqs": 1260,
+    "total_dram_wr_reqs": 48,
+    "errors": 0
+  },
+  "wall_seconds": 3.987,
+  "mode": "rtl",
+  "stats": {
+    "gem5_simTicks": 176221000,
+    "gem5_hostSeconds": 2.13,
+    "gem5_cpu_numCycles": 168030,
+    "gem5_cpu_committedInsts": 61559,
+    "gem5_noc_memReads": 1288,
+    "gem5_noc_memWrites": 48,
+    "gem5_vortex_gpuActiveCycles": 0,
+    "gem5_vortex_gpuLaunches": 0,
+    "gem5_vortex_dmaReads": 0,
+    "gem5_vortex_dmaWrites": 0
+  }
+}

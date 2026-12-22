@@ -1,0 +1,6 @@
+{
+  "third_party/litedram": ["https://github.com/enjoy-digital/litedram.git", "04a7bba07a22175eeeaec59ce6735cf8d4518d87"],
+  "third_party/litex": ["https://github.com/enjoy-digital/litex.git", "0795032fce382837c6c8b27ab08e0ea2bf26ecea"],
+  "third_party/migen": ["https://github.com/m-labs/migen.git", "e19524c963a8342952840983047557707fbe0b6a"],
+  "third_party/vortex/third_party/ramulator": ["https://github.com/CMU-SAFARI/ramulator2.git", "e62c84a6f0e06566ba6e182d308434b4532068a5"]
+}

@@ -1,0 +1,21 @@
+[BENCH] 03_hetero_concurrent start (SAXPY N=1024 + CPU 4096-line DRAM stream)
+[METRIC] solo_gpu_cycles=11270
+[METRIC] solo_wall_cycles=15461
+[METRIC] solo_noc_req_flits=2550
+[METRIC] solo_noc_rsp_flits=1734
+[METRIC] solo_noc_stall_cycles=2982
+[METRIC] solo_noc_pkt_injected=2814
+[METRIC] solo_dram_rd_reqs=285
+[METRIC] solo_dram_wr_reqs=1024
+[METRIC] concurrent_gpu_cycles=12621
+[METRIC] cpu_stream_cycles=62334
+[METRIC] concurrent_total_cycles=66273
+[METRIC] conc_noc_req_flits=13437
+[METRIC] conc_noc_rsp_flits=29400
+[METRIC] conc_noc_stall_cycles=48170
+[METRIC] conc_noc_pkt_injected=22103
+[METRIC] conc_dram_rd_reqs=9303
+[METRIC] conc_dram_wr_reqs=1704
+[METRIC] total_soc_cycles=998594
+[METRIC] errors=16
+[FAIL] 03_hetero_concurrent

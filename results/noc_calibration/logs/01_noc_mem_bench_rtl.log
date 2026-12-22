@@ -1,0 +1,19 @@
+Core  0's Commit SHA is: 03e7d62e95, dirty: 0
+[BENCH] 01_noc_mem_bench start
+[METRIC] mmio_64reads_cycles=4766
+[METRIC] seq_32k_wr_cycles=5251
+[METRIC] seq_32k_rd_cycles=6667
+[METRIC] dram_528_chase_cycles=42548
+[METRIC] total_soc_cycles=89401
+[METRIC] total_noc_req_flits=1409
+[METRIC] total_noc_rsp_flits=3767
+[METRIC] total_noc_stall_cycles=162
+[METRIC] total_noc_pkt_injected=2634
+[METRIC] total_dram_rd_reqs=1173
+[METRIC] total_dram_wr_reqs=48
+[METRIC] errors=0
+[PASS] 01_noc_mem_bench (errors=0)
+
+--- STDERR ---
+[Vsoc_top] Preloaded CPU (3152 bytes) at 0x80000000
+[Vsoc_top] exited=1 exit_code=0 sim_cycles=113181

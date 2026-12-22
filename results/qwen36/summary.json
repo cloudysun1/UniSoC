@@ -1,0 +1,174 @@
+{
+  "scope": "Host FP32 prefill with 36 sampled V rows replayed on SoC",
+  "simulated_macs": 147456,
+  "host_linear_macs": 14513864704,
+  "sample_speedup": 79.19337479907752,
+  "sampled_bits_match": true,
+  "replay_logits_match": true,
+  "host_reference": {
+    "prompt": "Hello world",
+    "tokens": [
+      9707,
+      1879
+    ],
+    "layers": 36,
+    "logits": 151936,
+    "top5": [
+      [
+        0,
+        "!",
+        21.781951904296875
+      ],
+      [
+        11,
+        ",",
+        21.195547103881836
+      ],
+      [
+        198,
+        "Ċ",
+        20.04181671142578
+      ],
+      [
+        304,
+        "Ġin",
+        19.962543487548828
+      ],
+      [
+        13,
+        ".",
+        19.563007354736328
+      ]
+    ]
+  },
+  "fast_replay": {
+    "prompt": "Hello world",
+    "tokens": [
+      9707,
+      1879
+    ],
+    "layers": 36,
+    "logits": 151936,
+    "top5": [
+      [
+        0,
+        "!",
+        21.78195571899414
+      ],
+      [
+        11,
+        ",",
+        21.195541381835938
+      ],
+      [
+        198,
+        "Ċ",
+        20.041810989379883
+      ],
+      [
+        304,
+        "Ġin",
+        19.962547302246094
+      ],
+      [
+        13,
+        ".",
+        19.563003540039062
+      ]
+    ],
+    "max_abs_logit_delta": 1.239776611328125e-05
+  },
+  "rtl_replay": {
+    "prompt": "Hello world",
+    "tokens": [
+      9707,
+      1879
+    ],
+    "layers": 36,
+    "logits": 151936,
+    "top5": [
+      [
+        0,
+        "!",
+        21.78195571899414
+      ],
+      [
+        11,
+        ",",
+        21.195541381835938
+      ],
+      [
+        198,
+        "Ċ",
+        20.041810989379883
+      ],
+      [
+        304,
+        "Ġin",
+        19.962547302246094
+      ],
+      [
+        13,
+        ".",
+        19.563003540039062
+      ]
+    ],
+    "max_abs_logit_delta": 1.239776611328125e-05
+  },
+  "sample_fast": {
+    "simulator": "gem5_cmodel",
+    "workload": "05_qwen_vtrace",
+    "returncode": 0,
+    "passed": true,
+    "wall_seconds": 14.309,
+    "metrics": {
+      "gpu_cycles": 948203,
+      "offload_wall_cycles": 951465,
+      "projection_cycles": 968348,
+      "gpu_noc_req_flits": 49823,
+      "gpu_noc_rsp_flits": 97854,
+      "gpu_noc_stall_cycles": 48682,
+      "gpu_noc_pkt_injected": 98447,
+      "gpu_dram_rd_reqs": 37049,
+      "gpu_dram_wr_reqs": 576,
+      "errors": 0,
+      "gem5_simTicks": 1068863000,
+      "gem5_hostSeconds": 12.48,
+      "gem5_cpu_numCycles": 1060672,
+      "gem5_cpu_committedInsts": 52494,
+      "gem5_noc_memReads": 37260,
+      "gem5_noc_memWrites": 612,
+      "gem5_vortex_gpuActiveCycles": 948203,
+      "gem5_vortex_gpuLaunches": 1,
+      "gem5_vortex_dmaReads": 37044,
+      "gem5_vortex_dmaWrites": 576
+    },
+    "log": "/data/sunhaotian/SoC/results/qwen36/05_qwen_vtrace_gem5.log"
+  },
+  "sample_rtl": {
+    "simulator": "verilator_rtl",
+    "workload": "05_qwen_vtrace",
+    "returncode": 0,
+    "passed": true,
+    "wall_seconds": 1133.178,
+    "metrics": {
+      "gpu_cycles": 942951,
+      "offload_wall_cycles": 947460,
+      "projection_cycles": 964588,
+      "gpu_noc_req_flits": 51284,
+      "gpu_noc_rsp_flits": 100744,
+      "gpu_noc_stall_cycles": 44405,
+      "gpu_noc_pkt_injected": 101345,
+      "gpu_dram_rd_reqs": 37047,
+      "gpu_dram_wr_reqs": 576,
+      "errors": 0,
+      "rtl_sim_cycles": 1072961,
+      "rtl_soc_cycles_reg": 1072961,
+      "rtl_mem_read_reqs": 37253,
+      "rtl_mem_write_reqs": 612,
+      "rtl_exited": true,
+      "rtl_exit_code": 0
+    },
+    "log": "/data/sunhaotian/SoC/results/qwen36/05_qwen_vtrace_rtl.log"
+  }
+}

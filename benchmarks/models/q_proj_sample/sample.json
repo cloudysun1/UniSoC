@@ -1,0 +1,8 @@
+{
+  "tensor": "model.layers.0.self_attn.q_proj.weight",
+  "rows": 32,
+  "cols": 4096,
+  "layout": "row-major",
+  "dtype": "float32 little-endian",
+  "reference": "first 32 rows, widened BF16, synthetic x, fsum then round to FP32"
+}

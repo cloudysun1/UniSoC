@@ -1,0 +1,30 @@
+{
+  "simulator": "gem5_cmodel",
+  "workload": "02_vortex_vecadd",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 3.258,
+  "metrics": {
+    "gpu_cycles": 30509,
+    "offload_wall_cycles": 32527,
+    "total_soc_cycles": 76312,
+    "gpu_noc_req_flits": 2855,
+    "gpu_noc_rsp_flits": 2570,
+    "gpu_noc_stall_cycles": 27026,
+    "gpu_noc_pkt_injected": 3614,
+    "gpu_dram_rd_reqs": 279,
+    "gpu_dram_wr_reqs": 1024,
+    "errors": 0,
+    "gem5_simTicks": 96536000,
+    "gem5_hostSeconds": 1.44,
+    "gem5_cpu_numCycles": 88345,
+    "gem5_cpu_committedInsts": 23245,
+    "gem5_noc_memReads": 589,
+    "gem5_noc_memWrites": 1217,
+    "gem5_vortex_gpuActiveCycles": 30509,
+    "gem5_vortex_gpuLaunches": 1,
+    "gem5_vortex_dmaReads": 276,
+    "gem5_vortex_dmaWrites": 1024
+  },
+  "log": "/data/sunhaotian/SoC/results/memory_calibration/hybrid/02_vortex_vecadd_gem5.log"
+}

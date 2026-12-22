@@ -1,0 +1,11 @@
+sample_metric,fast,rtl,fast_vs_rtl_pct
+gpu_cycles,948203,942951,0.557
+offload_wall_cycles,951465,947460,0.4227
+projection_cycles,968348,964588,0.3898
+gpu_noc_req_flits,49823,51284,-2.8488
+gpu_noc_rsp_flits,97854,100744,-2.8687
+gpu_noc_stall_cycles,48682,44405,9.6318
+gpu_noc_pkt_injected,98447,101345,-2.8595
+gpu_dram_rd_reqs,37049,37047,0.0054
+gpu_dram_wr_reqs,576,576,0.0
+errors,0,0,

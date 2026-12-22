@@ -1,0 +1,31 @@
+--- a/src/mem/cache/base.cc
++++ b/src/mem/cache/base.cc
+@@ -793,6 +793,28 @@
+     // the delay provided by the crossbar
+     Tick forward_time = clockEdge(forwardLatency) + pkt->headerDelay;
+ 
++    // CBO.FLUSH is serialized at the L1D. Approximate the unmodelled
++    // maintenance path from the local tag state before invalidation.
++    // The regular hierarchy still handles snoops, writeback and retries.
++    if (cacheLevel == 1 && !isReadOnly &&
++        pkt->cmd == MemCmd::CleanInvalidReq) {
++        static const auto service = [] {
++            struct Costs { unsigned absent, clean, dirty; };
++            Costs c{};
++            if (const char *s = std::getenv("XS_SOC_CMO_LATENCY")) {
++                fatal_if(std::sscanf(s, "%u,%u,%u", &c.absent, &c.clean,
++                                     &c.dirty) != 3, "Invalid CMO timings");
++            }
++            return c;
++        }();
++        if (service.absent || service.clean || service.dirty) {
++            const auto *line = tags->findBlock(pkt->getAddr(), pkt->isSecure());
++            const auto cycles = !line ? service.absent :
++                (line->isSet(CacheBlk::DirtyBit) ? service.dirty : service.clean);
++            forward_time += cycles * clockPeriod();
++        }
++    }
++
+     if (pkt->cmd == MemCmd::LockedRMWWriteReq) {
+         // For LockedRMW accesses, we mark the block inaccessible after the
+         // read (see below), to make sure no one gets in before the write.

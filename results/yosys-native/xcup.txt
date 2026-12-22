@@ -1,0 +1,50 @@
+37c8cd35fd6a35b7d09b4302aecf5b4a59d572935dca89981ae7980b3940b8df  rtl/memory/LiteDDR4.v
+Yosys 0.72+ (git sha1 d7023d2a3-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_h51a3fdd_1797356665/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]
+synth_xilinx -family xcup -top LiteDDR4 -noiopad -noclkbuf -run :map_luts;
+          opt_expr -mux_undef -noclkinv; abc -lut 6 -script +strash;dretime;if,-K,6; clean;
+          xilinx_srl -fixed -minlen 3;
+          techmap -map +/xilinx/lut_map.v -map +/xilinx/cells_map.v -D LUT_WIDTH=6;
+          xilinx_dffopt; opt_lut_ins -tech xilinx; clean;
+          hierarchy -check; stat -tech xilinx; check -assert
+   Estimated number of LCs:       2417
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     3485 LiteDDR4
+
+        +----------Count including submodules.
+        | 
+     3801 wires
+    29442 wire bits
+     1704 public wires
+    20352 public wire bits
+       45 ports
+     1996 port bits
+        - memories
+        - memory bits
+        - processes
+     3485 cells
+      307   INV
+      680   LUT2
+      627   LUT3
+      558   LUT4
+      400   LUT5
+      832   LUT6
+       81   RAM32M16
+     2370 submodules
+      192   CARRY4
+     2140   FDRE
+       38   FDSE
+
+   Estimated number of LCs:       2417
+
+11. Executing CHECK pass (checking for obvious problems).
+Checking module LiteDDR4...
+Found and reported 0 problems.
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: 55b3e85323, time: 12.91s, user: 13.26s, system: 1.31s, MEM: 174.51 MB peak
+Yosys 0.72+ (git sha1 d7023d2a3-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_h51a3fdd_1797356665/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]
+Time spent: 18% 20x read_verilog (2 sec), 15% 27x opt_clean (2 sec), ...

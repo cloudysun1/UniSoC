@@ -1,0 +1,825 @@
+diff --git a/src/arch/riscv/isa/decoder.isa b/src/arch/riscv/isa/decoder.isa
+index b2c93ac..e7ff192 100644
+--- a/src/arch/riscv/isa/decoder.isa
++++ b/src/arch/riscv/isa/decoder.isa
+@@ -588,6 +588,24 @@ decode QUADRANT {
+             }
+             0x2: decode RD {
+                 0x0: decode FUNCT12 {
++                    // CBO.FLUSH cleans and invalidates at the point of
++                    // coherency. Strict ordering bypasses store merging.
++                    0x2: CBMOp::cbo_flush({{
++                        auto pm = (PrivilegeMode)xc->readMiscReg(MISCREG_PRV);
++                        bool virt = xc->readMiscReg(MISCREG_VIRMODE);
++                        bool men = bits(xc->readMiscReg(MISCREG_MENVCFG), 6);
++                        bool sen = bits(xc->readMiscReg(MISCREG_SENVCFG), 6);
++                        bool hen = bits(xc->readMiscReg(MISCREG_HENVCFG), 6);
++                        if ((pm != PRV_M && !men) ||
++                            (!virt && pm == PRV_U && !sen)) {
++                            return std::make_shared<IllegalInstFault>(
++                                "cbo.flush disabled by envcfg", machInst);
++                        }
++                        if (virt && (!hen || (pm == PRV_U && !sen))) {
++                            return std::make_shared<HVFault>(machInst);
++                        }
++                        Mem = 0;
++                    }}, mem_flags=[CLEAN, INVALIDATE, DST_POC, STRICT_ORDER]);
+                     0x4: CBMOp::cbo_zero({{
+                         auto pm = (PrivilegeMode)xc->readMiscReg(MISCREG_PRV);
+                         bool virt = xc->readMiscReg(MISCREG_VIRMODE);
+diff --git a/src/cpu/o3/comm.hh b/src/cpu/o3/comm.hh
+index b25aa63..1b5fa10 100644
+--- a/src/cpu/o3/comm.hh
++++ b/src/cpu/o3/comm.hh
+@@ -156,12 +156,12 @@ squashCauseToStallReason(SquashCause cause)
+ /** Struct that defines the information passed from fetch to decode. */
+ struct FetchStruct
+ {
+-    int size;
++    int size = 0;
+ 
+     DynInstPtr insts[MaxWidth];
+     Fault fetchFault;
+-    InstSeqNum fetchFaultSN;
+-    bool clearFetchFault;
++    InstSeqNum fetchFaultSN = 0;
++    bool clearFetchFault = false;
+     /** Per-thread fetch stall reasons for the logical decode lanes. */
+     std::array<std::vector<StallReason>, MaxThreads> fetchStallReason;
+ };
+@@ -169,7 +169,7 @@ struct FetchStruct
+ /** Struct that defines the information passed from decode to rename. */
+ struct DecodeStruct
+ {
+-    int size;
++    int size = 0;
+ 
+     DynInstPtr insts[MaxWidth];
+     /** Per-thread fetch stall reasons for the logical decode lanes. */
+@@ -181,7 +181,7 @@ struct DecodeStruct
+ /** Struct that defines the information passed from rename to IEW. */
+ struct RenameStruct
+ {
+-    int size;
++    int size = 0;
+ 
+     DynInstPtr insts[MaxWidth];
+     /** Per-thread fetch stall reasons for the logical decode lanes. */
+@@ -195,28 +195,28 @@ struct RenameStruct
+ /** Struct that defines the information passed from IEW to commit. */
+ struct IEWStruct
+ {
+-    int size;
++    int size = 0;
+ 
+     DynInstPtr insts[MaxWidth];
+     DynInstPtr mispredictInst[MaxThreads];
+-    Addr mispredPC[MaxThreads];
+-    InstSeqNum squashedSeqNum[MaxThreads];
+-    uint64_t squashedTargetId[MaxThreads];
+-    uint64_t squashedLoopIter[MaxThreads];
++    Addr mispredPC[MaxThreads]{};
++    InstSeqNum squashedSeqNum[MaxThreads]{};
++    uint64_t squashedTargetId[MaxThreads]{};
++    uint64_t squashedLoopIter[MaxThreads]{};
+     std::unique_ptr<PCStateBase> pc[MaxThreads];
+ 
+-    bool squash[MaxThreads];
+-    bool branchMispredict[MaxThreads];
+-    bool branchTaken[MaxThreads];
+-    bool includeSquashInst[MaxThreads];
++    bool squash[MaxThreads]{};
++    bool branchMispredict[MaxThreads]{};
++    bool branchTaken[MaxThreads]{};
++    bool includeSquashInst[MaxThreads]{};
+ 
+-    bool valuePredictionError[MaxThreads];
+-    bool longLatencyFlush[MaxThreads];
++    bool valuePredictionError[MaxThreads]{};
++    bool longLatencyFlush[MaxThreads]{};
+ };
+ 
+ struct IssueStruct
+ {
+-    int size;
++    int size = 0;
+ 
+     DynInstPtr insts[MaxWidth];
+ };
+diff --git a/src/cpu/o3/issue_queue.hh b/src/cpu/o3/issue_queue.hh
+index 456bdd0..9269780 100644
+--- a/src/cpu/o3/issue_queue.hh
++++ b/src/cpu/o3/issue_queue.hh
+@@ -154,7 +154,7 @@ class IssueQue : public SimObject
+ 
+     struct IssueStream
+     {
+-        int size;
++        int size = 0;
+         DynInstPtr insts[8];
+         uint64_t attempts[8];
+         void push(const DynInstPtr& inst);
+diff --git a/src/cpu/o3/lsq.cc b/src/cpu/o3/lsq.cc
+index d59ec47..cfbd84e 100644
+--- a/src/cpu/o3/lsq.cc
++++ b/src/cpu/o3/lsq.cc
+@@ -41,6 +41,8 @@
+ 
+ #include "cpu/o3/lsq.hh"
+ 
++#include <cstdlib>
++
+ #include <algorithm>
+ #include <cassert>
+ #include <csignal>
+@@ -191,6 +193,9 @@ LSQ::StoreBuffer::setData(std::vector<StoreBufferEntry *> &data_vec)
+     int way = data_vec.size();
+     _size = 0;
+     max_size = way;
++    xsReplace = std::getenv("XS_SOC_SBUFFER") != nullptr;
++    fatal_if(xsReplace && (way < 2 || way > 64 || (way & (way - 1))),
++             "XS SBuffer requires 2..64 power-of-two slots");
+     lru_index.set_capacity(way);
+     free_list.set_capacity(way);
+     crossRef.resize(way);
+@@ -205,6 +210,7 @@ void
+ LSQ::StoreBuffer::setMaxThread(ThreadID _max_thread)
+ {
+     max_thread = _max_thread;
++    fatal_if(xsReplace && max_thread != 1, "XS SBuffer is single-hart");
+     vld_cnt_vec.resize(max_thread, 0);
+ }
+ 
+@@ -293,6 +299,18 @@ LSQ::StoreBufferEntry *
+ LSQ::StoreBuffer::getEmpty()
+ {
+     assert(!full());
++    if (xsReplace) {
++        // Prefer the parity with more empty slots; even wins ties.
++        int lowest[2] = {max_size, max_size};
++        int count[2] = {};
++        for (int i : free_list) {
++            ++count[i & 1];
++            lowest[i & 1] = std::min(lowest[i & 1], i);
++        }
++        const int index = lowest[count[1] > count[0]];
++        free_list.erase(std::find(free_list.begin(), free_list.end(), index));
++        return data_vec[index];
++    }
+     uint64_t index = free_list.back();
+     free_list.pop_back();
+     return data_vec[index];
+@@ -314,6 +332,7 @@ LSQ::StoreBuffer::insert(StoreBufferEntry *entry)
+     crossRef[index] = it;
+     data_vld[index] = true;
+     lru_index.push_front(index);
++    queueTouch(index);
+ }
+ 
+ LSQ::StoreBufferEntry *
+@@ -334,12 +353,83 @@ LSQ::StoreBuffer::update(int index)
+            lru_index.end());
+     lru_index.erase(std::find(lru_index.begin(), lru_index.end(), index));
+     lru_index.push_front(index);
++    queueTouch(index);
++}
++
++void
++LSQ::StoreBuffer::touchWay(int way)
++{
++    for (int node = (max_size + way); node > 1; node >>= 1) {
++        const uint64_t bit = uint64_t(1) << (node >> 1);
++        olderChild = (node & 1) ? olderChild & ~bit : olderChild | bit;
++    }
++}
++
++void
++LSQ::StoreBuffer::queueTouch(int way)
++{
++    if (!xsReplace)
++        return;
++    // SQ accesses reach the PLRU one edge after slot allocation.
++    if (pendingCount < 2)
++        pendingTouches[pendingCount++] = way;
++    else
++        pendingTouches[1] = way;
++}
++
++bool
++LSQ::StoreBuffer::replacementReady(unsigned threshold, bool force)
++{
++    if (!xsReplace)
++        return unsentSize() > threshold || force;
++    // do_eviction is registered. x_replace can issue for one more
++    // cycle when the threshold falls. Force lowers the watermark by 1.
++    const bool ready = evictWindow != 0;
++    if (unsentSize() + unsigned(force) > threshold || full())
++        evictWindow = 2;
++    else if (evictWindow)
++        --evictWindow;
++    return ready;
++}
++
++void
++LSQ::StoreBuffer::finishReplacement()
++{
++    for (unsigned i = 0; i < pendingCount; ++i)
++        touchWay(pendingTouches[i]);
++    pendingCount = 0;
++}
++
++int
++LSQ::StoreBuffer::selectCandidate() const
++{
++    // Restrict the PLRU walk to unsent entries. A sibling with
++    // eligible entries wins when the preferred subtree is empty.
++    uint64_t mask = 0;
++    for (int i : lru_index)
++        mask |= uint64_t(1) << i;
++    int node = 1;
++    for (int span = max_size / 2; span; span /= 2) {
++        const bool upper = mask >> span;
++        const bool lower = mask & ((uint64_t(1) << span) - 1);
++        const bool high = upper && (!lower || ((olderChild >> node) & 1));
++        node = node * 2 + high;
++        mask = (mask >> (high ? span : 0)) & ((uint64_t(1) << span) - 1);
++    }
++    return node - max_size;
+ }
+ 
+ LSQ::StoreBufferEntry *
+ LSQ::StoreBuffer::getEvict()
+ {
+     assert(lru_index.size() > 0);
++    if (xsReplace) {
++        const int index = selectCandidate();
++        lru_index.erase(std::find(lru_index.begin(), lru_index.end(), index));
++        finishReplacement();
++        touchWay(index);
++        return data_vec[index];
++    }
+     uint64_t index = lru_index.back();
+     lru_index.pop_back();
+     assert(data_vld[index]);
+@@ -389,6 +479,7 @@ LSQ::StoreBuffer::createVice(StoreBufferEntry *entry)
+     assert(!entry->vice);
+     entry->vice = vice;
+     data_vld[vice->index] = true;
++    queueTouch(vice->index);
+     assert(entry->tid < max_thread);
+     vld_cnt_vec[entry->tid]++;
+     assert(vld_cnt_vec[entry->tid] <= max_size);
+@@ -1726,6 +1817,7 @@ LSQ::processWriteback()
+     }
+ 
+     storeBufferWriteback();
++    storeBuffer.finishReplacement();
+ 
+ 
+     // Output backpressure is independent from SQ->SBuffer enqueue ready.
+@@ -1839,13 +1931,12 @@ LSQ::storeBufferWriteback()
+         can_evict = false;
+     }
+ 
++    bool any_sq_will_full = false;
++    for (ThreadID tid : *activeThreads)
++        any_sq_will_full |= thread[tid].storeBufferSQWillFull();
++    const bool ready = !enableSpMT && storeBuffer.replacementReady(
++        getSbufferEvictThreshold(), any_sq_will_full);
+     if (can_evict && storeBuffer.unsentSize() != 0) {
+-        bool any_sq_will_full = false;
+-        for (ThreadID tid : *activeThreads) {
+-            if (thread[tid].storeBufferSQWillFull()) {
+-                any_sq_will_full = true;
+-            }
+-        }
+ 
+         std::optional<StoreBufferEvictCause> cause;
+         StoreBufferEntry *entry = nullptr;
+@@ -1894,10 +1985,11 @@ LSQ::storeBufferWriteback()
+                 }
+             }
+         } else {
+-            if (!entry && storeBuffer.unsentSize() > getSbufferEvictThreshold()) {
++            if (!entry && ready && (!any_sq_will_full ||
++                                    storeBuffer.unsentSize() > getSbufferEvictThreshold())) {
+                 cause = StoreBufferEvictCause::Full;
+                 DPRINTF(StoreBuffer, "sbuffer has reached threshold\n");
+-            } else if (!entry && any_sq_will_full) {
++            } else if (!entry && ready && any_sq_will_full) {
+                 cause = StoreBufferEvictCause::SQFull;
+                 DPRINTF(StoreBuffer, "sbuffer has reached SQ threshold\n");
+             } else if (!entry && getStoreBufferInactiveCycles() >
+diff --git a/src/cpu/o3/lsq.hh b/src/cpu/o3/lsq.hh
+index 5580b1e..973ccc1 100644
+--- a/src/cpu/o3/lsq.hh
++++ b/src/cpu/o3/lsq.hh
+@@ -230,6 +230,16 @@ class LSQ
+         std::vector<mapIter> crossRef;
+         boost::circular_buffer<int> lru_index;
+         boost::circular_buffer<int> free_list;
++        // Optional single-hart XiangShan SBuffer model. Node 1 is the
++        // root. Each bit selects the older of the two child subtrees.
++        bool xsReplace = false;
++        uint64_t olderChild = 0;
++        int pendingTouches[2] = {-1, -1};
++        unsigned pendingCount = 0;
++        unsigned evictWindow = 0;
++        void touchWay(int way);
++        void queueTouch(int way);
++        int selectCandidate() const;
+         std::vector<StoreBufferEntry *> data_vec;
+         std::vector<bool> data_vld;
+         std::vector<int> vld_cnt_vec;
+@@ -242,6 +252,8 @@ class LSQ
+ 
+       public:
+         void setData(std::vector<StoreBufferEntry *> &data_vec);
++        bool replacementReady(unsigned threshold, bool force);
++        void finishReplacement();
+         void setMaxThread(ThreadID max_thread);
+         void setEnableSpMT(bool enable);
+ 	    bool full() const;
+@@ -1520,6 +1532,8 @@ class LSQ
+     std::queue<DcacheMainPipeRequest> dcacheMainPipeRefillQ;
+     DcacheMainPipeBufferedPipe dcacheMainPipe = {};
+     DcacheMainPipeSlot dcachePrefetchEntry;
++    // Tag-miss training is independent of data-bank arbitration.
++    std::function<void(PacketPtr)> dcacheTrainBlockedLoad;
+     std::function<bool()> dcachePrefetchReady;
+     std::function<DcacheMainPipeRequest()> takeDcachePrefetch;
+ 
+diff --git a/src/cpu/o3/lsq_unit.cc b/src/cpu/o3/lsq_unit.cc
+index db9d663..157c8c7 100644
+--- a/src/cpu/o3/lsq_unit.cc
++++ b/src/cpu/o3/lsq_unit.cc
+@@ -3184,6 +3184,10 @@ LSQUnit::trySendPacket(bool isLoad, PacketPtr data_pkt, bool &bank_conflict, boo
+             // Response-accounted memory systems have no read serializer hook.
+             cpu->goldenMemManager()->recordScalarRead(data_pkt);
+         }
++        if (bank_conflict && isLoad && lsq->dcacheTrainBlockedLoad &&
++            pkt->flags.isSet(Packet::FIRST_ISSUE_SCALAR_LOAD)) {
++            lsq->dcacheTrainBlockedLoad(pkt);
++        }
+         if (!bank_conflict && !dcachePort->sendTimingReq(data_pkt)) {
+             ret = false;
+             mshr_used = data_pkt->mshrArbFailed();
+diff --git a/src/cpu/timebuf.hh b/src/cpu/timebuf.hh
+index f35f568..12a8f48 100644
+--- a/src/cpu/timebuf.hh
++++ b/src/cpu/timebuf.hh
+@@ -146,7 +146,8 @@ class TimeBuffer
+         for (unsigned i = 0; i < size; i++) {
+             index[i] = ptr;
+             std::memset(ptr, 0, sizeof(T));
+-            new (ptr) T;
++            asm volatile("" : : "r"(ptr) : "memory");
++            new (ptr) T();
+             ptr += sizeof(T);
+         }
+ 
+@@ -186,7 +187,8 @@ class TimeBuffer
+             ptr -= size;
+         (reinterpret_cast<T *>(index[ptr]))->~T();
+         std::memset(index[ptr], 0, sizeof(T));
+-        new (index[ptr]) T;
++        asm volatile("" : : "r"(index[ptr]) : "memory");
++        new (index[ptr]) T();
+     }
+ 
+   protected:
+diff --git a/src/dev/SConscript b/src/dev/SConscript
+index 44a7cc9..285b134 100644
+--- a/src/dev/SConscript
++++ b/src/dev/SConscript
+@@ -51,8 +51,10 @@ if env['CONF']['TARGET_ISA'] == 'null':
+     Return()
+ 
+ SimObject('BadDevice.py', sim_objects=['BadDevice'])
++SimObject('vortex_simx/VortexSimXDevice.py', sim_objects=['VortexSimXDevice'])
+ 
+ Source('baddev.cc')
++Source('vortex_simx/vortex_simx_device.cc')
+ Source('intel_8254_timer.cc')
+ Source('mc146818.cc')
+ Source('pixelpump.cc')
+diff --git a/src/mem/SConscript b/src/mem/SConscript
+index df1d756..9e0c8cb 100644
+--- a/src/mem/SConscript
++++ b/src/mem/SConscript
+@@ -68,6 +68,8 @@ SimObject('SerialLink.py', sim_objects=['SerialLink'])
+ SimObject('MemDelay.py', sim_objects=['MemDelay', 'SimpleMemDelay'])
+ SimObject('PortTerminator.py', sim_objects=['PortTerminator'])
+ SimObject('Request.py', enums=['PrefetchSourceType'])
++SimObject('soc_noc/SocPopNet.py', sim_objects=['SocPopNet'])
++SimObject('soc_noc/SocPeriphDevice.py', sim_objects=['SocPeriphDevice'])
+ 
+ Source('abstract_mem.cc')
+ Source('addr_mapper.cc')
+@@ -103,6 +105,8 @@ Source('htm.cc')
+ Source('serial_link.cc')
+ Source('mem_delay.cc')
+ Source('port_terminator.cc')
++Source('soc_noc/soc_popnet.cc')
++Source('soc_noc/soc_periph_device.cc')
+ 
+ GTest('snoop_filter.test', 'snoop_filter.test.cc', 'snoop_filter.cc',
+       'packet.cc', 'port.cc', 'packet_queue.cc', 'protocol/atomic.cc',
+diff --git a/src/mem/cache/base.cc b/src/mem/cache/base.cc
+index 434f064..0f36c7c 100644
+--- a/src/mem/cache/base.cc
++++ b/src/mem/cache/base.cc
+@@ -45,6 +45,8 @@
+ 
+ #include "mem/cache/base.hh"
+ 
++#include <cstdlib>
++
+ #include <algorithm>
+ #include <cstdio>
+ 
+@@ -791,6 +793,28 @@ BaseCache::recvTimingReq(PacketPtr pkt)
+     // the delay provided by the crossbar
+     Tick forward_time = clockEdge(forwardLatency) + pkt->headerDelay;
+ 
++    // CBO.FLUSH is serialized at the L1D. Approximate the unmodelled
++    // maintenance path from the local tag state before invalidation.
++    // The regular hierarchy still handles snoops, writeback and retries.
++    if (cacheLevel == 1 && !isReadOnly &&
++        pkt->cmd == MemCmd::CleanInvalidReq) {
++        static const auto service = [] {
++            struct Costs { unsigned absent, clean, dirty; };
++            Costs c{};
++            if (const char *s = std::getenv("XS_SOC_CMO_LATENCY")) {
++                fatal_if(std::sscanf(s, "%u,%u,%u", &c.absent, &c.clean,
++                                     &c.dirty) != 3, "Invalid CMO timings");
++            }
++            return c;
++        }();
++        if (service.absent || service.clean || service.dirty) {
++            const auto *line = tags->findBlock(pkt->getAddr(), pkt->isSecure());
++            const auto cycles = !line ? service.absent :
++                (line->isSet(CacheBlk::DirtyBit) ? service.dirty : service.clean);
++            forward_time += cycles * clockPeriod();
++        }
++    }
++
+     if (pkt->cmd == MemCmd::LockedRMWWriteReq) {
+         // For LockedRMW accesses, we mark the block inaccessible after the
+         // read (see below), to make sure no one gets in before the write.
+@@ -1022,6 +1046,12 @@ BaseCache::registerDcacheMainPipeLSQ(o3::LSQ *lsq)
+              "%s: DCache fake mainpipe LSQ owner already set\n",
+              name().c_str());
+     dcacheMainPipeLSQ = lsq;
++    if (prefetcher && std::getenv("XS_SOC_TAG_TRAIN")) {
++        lsq->dcacheTrainBlockedLoad = [this](PacketPtr pkt) {
++            if (!probeHit(pkt))
++                prefetcher->trainBlockedLoad(pkt);
++        };
++    }
+     if (prefetcher && usesDcachePrefetchMainPipe()) {
+         lsq->setDcachePrefetchSource(
+             [this] {
+@@ -1099,8 +1129,8 @@ BaseCache::handlePrefetch(PacketPtr pkt, bool &hit)
+         }
+     }
+ 
+-    DPRINTF(HWPrefetch, "%s prefetch %#x allocated MSHR\n",
+-            main_pipe ? "MainPipe" : "Classic", addr);
++    DPRINTF(HWPrefetch, "%s prefetch %#x allocated MSHR source=%d\n",
++            main_pipe ? "MainPipe" : "Classic", addr, int(source));
+     assert(pkt->req->requestorId() < system->maxRequestors());
+     stats.cmdStats(pkt).mshrMisses[pkt->req->requestorId()]++;
+     // S2 is outside the send arbiter, so schedule the outbound request.
+@@ -1810,6 +1840,21 @@ BaseCache::getNextQueueEntry()
+             // @todo Note that we ignore the ready time of the conflict here
+         }
+ 
++        // A stash in OpenLLC can enter a free memory MSHR without
++        // waiting for all pending misses to leave the bank. Model
++        // admission separately from arbitration on the shared AXI link.
++        // Leave the selected demand in front and use the normal filters,
++        // MSHR demand reserve and conflict checks for the queued hint.
++        static const bool admitStash = std::getenv("XS_SOC_LLC_ADMISSION");
++        if (admitStash && cacheLevel == 3 && prefetcher &&
++            canPrefetch() && !isPrefetchIssueBlocked() &&
++            prefetcher->nextPrefetchReadyTime() <= curTick()) {
++            if (PacketPtr hint = prefetcher->getPacket()) {
++                bool hit = false;
++                handlePrefetch(hint, hit);
++            }
++        }
++
+         // No conflicts; issue read
+         return miss_mshr;
+     }
+@@ -3828,6 +3873,16 @@ BaseCache::CpuSidePort::tryTiming(PacketPtr pkt)
+             cache.incHitUnderBlockServed();
+             return true;
+         }
++        // The RTL trains on a first-issue D-cache miss, even if
++        // allocation fails and the instruction will subsequently replay.
++        // This probe neither allocates a miss nor acknowledges the packet.
++        static const bool firstMiss = std::getenv("XS_SOC_BLOCKED_TRAIN");
++        if (firstMiss && cache.level() == 1 && !cache.isReadOnly &&
++            cache.prefetcher && pkt->isRead() && pkt->isDemand() &&
++            pkt->flags.isSet(Packet::FIRST_ISSUE_SCALAR_LOAD) &&
++            !cache.probeHit(pkt)) {
++            cache.prefetcher->trainBlockedLoad(pkt);
++        }
+         mustSendRetry = true;
+         return false;
+     }
+diff --git a/src/mem/cache/mshr.cc b/src/mem/cache/mshr.cc
+index 8796977..bf85bb8 100644
+--- a/src/mem/cache/mshr.cc
++++ b/src/mem/cache/mshr.cc
+@@ -89,7 +89,12 @@ MSHR::TargetList::updateFlags(PacketPtr pkt, Target::Source source,
+                               bool alloc_on_fill)
+ {
+     if (source != Target::FromSnoop) {
+-        if (pkt->needsWritable()) {
++        // HardPFReq requests ownership for data prefetches. FDIP uses
++        // the same command, but a speculative instruction fetch must
++        // request a clean copy even if the D-cache owns a dirty line.
++        const bool inst_prefetch = pkt->cmd == MemCmd::HardPFReq &&
++                                   pkt->req->isInstFetch();
++        if (pkt->needsWritable() && !inst_prefetch) {
+             needsWritable = true;
+         }
+ 
+diff --git a/src/mem/cache/prefetch/base.cc b/src/mem/cache/prefetch/base.cc
+index d3ab9e4..d5fefb2 100644
+--- a/src/mem/cache/prefetch/base.cc
++++ b/src/mem/cache/prefetch/base.cc
+@@ -474,6 +474,25 @@ Base::nofityHitToDownStream(const PacketPtr &pkt)
+     DPRINTF(HWPrefetch, "Notify data read resp pkt to down stream prefetch, especially for CDP\n");
+     hintDownStream->pfHitNotify(acc, pf_source, pkt);
+ }
++void
++Base::trainBlockedLoad(PacketPtr pkt)
++{
++    if (!useTrainingBuffer() || !pkt->req->hasVaddr() ||
++        !pkt->req->hasXsMetadata() || !pkt->req->getXsMetadata().instXsMetadata ||
++        !pkt->flags.isSet(Packet::FIRST_ISSUE_SCALAR_LOAD) ||
++        !pkt->isDemand() || !isLoadRequest(pkt) || pkt->needsWritable() ||
++        pkt->req->isUncacheable() || !observeAccess(pkt, true)) {
++        return;
++    }
++    const Addr addr = pkt->req->getVaddr();
++    currentCycleLoads.emplace_back(
++        pkt, addr, true, Request::XsMetadata(PrefetchSourceType::PF_NONE, 0),
++        false, false, false, pkt->req->isFirstReqAfterSquash(),
++        getSeqNum(pkt), blockAddress(addr), true);
++    if (!cycleEvent.scheduled())
++        schedule(cycleEvent, clockEdge(Cycles(1)));
++}
++
+ void
+ Base::probeNotify(const PacketPtr &pkt, bool miss)
+ {
+@@ -550,6 +569,14 @@ Base::probeNotify(const PacketPtr &pkt, bool miss)
+                 bool isLoad = isLoadRequest(pkt);
+ 
+                 // Collect into Load or Store temporary buffer based on request type
++                // Drop replayed scalar reads before they can displace a
++                // first issue from the four-entry stream training filter.
++                static const bool firstOnly = std::getenv("XS_SOC_FILTER_FIRST");
++                if (firstOnly && isLoad && pkt->req->hasXsMetadata() &&
++                    pkt->req->getXsMetadata().instXsMetadata &&
++                    !pkt->flags.isSet(Packet::FIRST_ISSUE_SCALAR_LOAD)) {
++                    return;
++                }
+                 if (isLoad) {
+                     currentCycleLoads.emplace_back(
+                         pkt, addr, miss, xsMetadata,
+diff --git a/src/mem/cache/prefetch/base.hh b/src/mem/cache/prefetch/base.hh
+index a964c48..427b135 100644
+--- a/src/mem/cache/prefetch/base.hh
++++ b/src/mem/cache/prefetch/base.hh
+@@ -1246,6 +1246,9 @@ class Base : public ClockedObject
+      */
+     virtual void probeNotify(const PacketPtr& pkt, bool miss);
+ 
++    /** Train from a tag miss without counting an accepted cache access. */
++    void trainBlockedLoad(PacketPtr pkt);
++
+     virtual void coreDirectAddrNotify(const PacketPtr& pkt);
+ 
+     /**
+diff --git a/src/mem/cache/prefetch/sms.cc b/src/mem/cache/prefetch/sms.cc
+index 25d7010..703c404 100644
+--- a/src/mem/cache/prefetch/sms.cc
++++ b/src/mem/cache/prefetch/sms.cc
+@@ -3,6 +3,7 @@
+ #include <algorithm>
+ #include <climits>
+ #include <cstdint>
++#include <cstdlib>
+ #include <iterator>
+ #include <utility>
+ 
+@@ -183,7 +184,12 @@ XSCompositePrefetcher::calculatePrefetch(const PrefetchInfo &pfi, std::vector<Ad
+     bool is_first_64 = false;
+     if (pfi.isCacheMiss() || pfi.isPfFirstHit()) {
+         assert(!(enableActivepage && enableXsstream));
+-        if (enableXsstream) {
++        // PrefetcherWrapper and StreamBitVectorArray accept scalar loads
++        // on first issue, on a miss or a hit on a stream-prefetched line.
++        static const bool firstIssue = std::getenv("XS_SOC_FIRST_LOAD");
++        const bool streamTrain = firstIssue && pfi.isFirstIssueScalarLoad() &&
++            (pfi.isCacheMiss() || pf_source == PrefetchSourceType::SStream);
++        if (enableXsstream && (!firstIssue || streamTrain)) {
+             Xsstream->calculatePrefetch(pfi, addresses, streamlatenum);
+             stats.streamTrainCount++;
+         }
+diff --git a/src/mem/cache/prefetch/xs_stream.cc b/src/mem/cache/prefetch/xs_stream.cc
+index da92334..6d1ee59 100644
+--- a/src/mem/cache/prefetch/xs_stream.cc
++++ b/src/mem/cache/prefetch/xs_stream.cc
+@@ -29,7 +29,7 @@ bool
+ XsStreamPrefetcher::isActiveNeighbor(const STREAMEntry *entry) const
+ {
+     return entry && entry->active &&
+-           (!strictActive || entry->cnt > ACTIVETHRESHOLD);
++           (!strictActive || entry->cnt >= ACTIVETHRESHOLD);
+ }
+ 
+ void
+@@ -107,14 +107,17 @@ XsStreamPrefetcher::streamLookup(const PrefetchInfo &pfi, bool &in_active_page,
+         uint64_t region_bit_accessed = 1UL << vaddr_offset;
+         if (entry_plus)
+             entry->decrMode = true;
+-        if (has_active_neighbor || (entry->cnt > ACTIVETHRESHOLD))
+-            entry->active = true;
+-        in_active_page = entry->active;
+-        decr = entry->decrMode;
+-        if (!(entry->bitVec & region_bit_accessed)) {
++        // StreamBitVectorArray updates the activation threshold on
++        // cnt_next. A repeated training block cannot issue another vector.
++        const bool fresh = !(entry->bitVec & region_bit_accessed);
++        if (fresh) {
+             entry->bitVec |= region_bit_accessed;
+             entry->cnt += 1;
+         }
++        if (has_active_neighbor || entry->cnt >= ACTIVETHRESHOLD)
++            entry->active = true;
++        in_active_page = entry->active && fresh;
++        decr = entry->decrMode;
+         return entry;
+     }
+     Addr stream_key =
+@@ -139,7 +142,13 @@ XsStreamPrefetcher::sendPFWithFilter(const PrefetchInfo &pfi, Addr addr, std::ve
+ {
+     uint64_t region_bit = 0;
+     for (int i = 0; i < pf_degree; i++) {
+-        Addr pf_addr = addr + i * blkSize;
++        // Match L1StreamPrefetcher.scala getStreamPrefetchReqBundle.
++        // Shift the one-hot mask in the detected direction, dropping
++        // bits which fall outside the fixed-width target region.
++        const Addr delta = Addr(i) * blkSize;
++        const Addr pf_addr = entry->decrMode ? addr - delta : addr + delta;
++        if (regionAddress(pf_addr) != regionAddress(addr))
++            break;
+         region_bit |= (uint64_t(1) << regionOffset(pf_addr));
+ 
+         // Count generated prefetch
+diff --git a/src/mem/cache/xs_l2/L2CacheSlice.hh b/src/mem/cache/xs_l2/L2CacheSlice.hh
+index 365e55a..c61c17e 100644
+--- a/src/mem/cache/xs_l2/L2CacheSlice.hh
++++ b/src/mem/cache/xs_l2/L2CacheSlice.hh
+@@ -27,6 +27,21 @@ class L2CacheSlice : public CacheWrapper
+   public:
+     L2CacheSlice(const L2CacheSliceParams &p);
+ 
++    // A clean request needs a response, so the L1 MSHR path can
++    // buffer it even if the inner cache rejects it this cycle.
++    bool tryTimingClean()
++    {
++        if (pending_l1_retry)
++            return false;
++        if (requestBuffer.isFull()) {
++            panic_if(requestBuffer.empty(),
++                     "Cache maintenance requires an L2 request buffer");
++            pending_l1_retry = true;
++            return false;
++        }
++        return true;
++    }
++
+     void setCacheAccessor(BaseCache* accessor) {
+         cache_accessor = accessor;
+     }
+diff --git a/src/mem/cache/xs_l2/L2CacheWrapper.hh b/src/mem/cache/xs_l2/L2CacheWrapper.hh
+index 70f89ef..56bdbb6 100644
+--- a/src/mem/cache/xs_l2/L2CacheWrapper.hh
++++ b/src/mem/cache/xs_l2/L2CacheWrapper.hh
+@@ -114,6 +114,19 @@ class L2CacheWrapper : public ClockedObject
+         CPUSidePort(const std::string &name, L2CacheWrapper &owner);
+ 
+       protected:
++        bool tryTiming(PacketPtr pkt) override
++        {
++            // CoherentXBar must check capacity before issuing snoops.
++            // The actual transfer follows synchronously on success.
++            assert(pkt->isClean() && pkt->needsResponse());
++            const auto id = owner.getSliceId(pkt->getAddr());
++            if (owner.upper_req_blocked || owner.prefetch_blocked ||
++                !owner.slice_accessors.at(id)->tryTimingClean()) {
++                owner.upper_req_blocked = true;
++                return false;
++            }
++            return true;
++        }
+         bool recvTimingReq(PacketPtr pkt) override;
+         bool recvTimingSnoopResp(PacketPtr pkt) override;
+         void recvFunctional(PacketPtr pkt) override;
+diff --git a/src/mem/coherent_xbar.cc b/src/mem/coherent_xbar.cc
+index 4d6ff61..cd4287d 100644
+--- a/src/mem/coherent_xbar.cc
++++ b/src/mem/coherent_xbar.cc
+@@ -178,7 +178,7 @@ CoherentXBar::init()
+ }
+ 
+ bool
+-CoherentXBar::recvTimingReq(PacketPtr pkt, PortID cpu_side_port_id)
++CoherentXBar::recvTimingReq(PacketPtr pkt, PortID cpu_side_port_id, bool reserved)
+ {
+     // determine the source port based on the id
+     ResponsePort *src_port = cpuSidePorts[cpu_side_port_id];
+@@ -195,7 +195,7 @@ CoherentXBar::recvTimingReq(PacketPtr pkt, PortID cpu_side_port_id)
+ 
+     // test if the crossbar should be considered occupied for the current
+     // port, and exclude express snoops from the check
+-    if (!is_express_snoop &&
++    if (!reserved && !is_express_snoop &&
+         !reqLayers[mem_side_port_id]->tryTiming(src_port)) {
+         DPRINTF(CoherentXBar, "%s: src %s packet %s BUSY\n", __func__,
+                 src_port->name(), pkt->print());
+@@ -234,7 +234,7 @@ CoherentXBar::recvTimingReq(PacketPtr pkt, PortID cpu_side_port_id)
+     if (snoop_caches) {
+         assert(pkt->snoopDelay == 0);
+ 
+-        if (pkt->isClean() && !is_destination) {
++        if (!reserved && pkt->isClean() && !is_destination) {
+             // before snooping we need to make sure that the memory
+             // below is not busy and the cache clean request can be
+             // forwarded to it
+@@ -242,6 +242,7 @@ CoherentXBar::recvTimingReq(PacketPtr pkt, PortID cpu_side_port_id)
+                 DPRINTF(CoherentXBar, "%s: src %s packet %s RETRY (snoop)\n", __func__,
+                         src_port->name(), pkt->print());
+ 
++                pkt->headerDelay = old_header_delay;
+                 // update the layer state and schedule an idle event
+                 reqLayers[mem_side_port_id]->failedTiming(src_port,
+                                                         clockEdge(Cycles(1)));
+diff --git a/src/mem/coherent_xbar.hh b/src/mem/coherent_xbar.hh
+index efadecd..3f2b2f8 100644
+--- a/src/mem/coherent_xbar.hh
++++ b/src/mem/coherent_xbar.hh
+@@ -107,10 +107,35 @@ class CoherentXBar : public BaseXBar
+ 
+       protected:
+ 
++        // Consecutive crossbars (e.g. L2 slices -> L3) probe clean
++        // requests before issuing snoops. Reserve the request layer
++        // exactly once for the synchronous send following the probe.
++        PacketPtr cleanReservation = nullptr;
++
++        bool
++        tryTiming(PacketPtr pkt) override
++        {
++            assert(pkt->isClean() && !cleanReservation);
++            const auto dest = xbar.findPort(pkt->getAddrRange());
++            auto *layer = xbar.reqLayers[dest];
++            if (!layer->tryTiming(this))
++                return false;
++            if (!xbar.isDestination(pkt) &&
++                !xbar.memSidePorts[dest]->tryTiming(pkt)) {
++                layer->failedTiming(this, xbar.clockEdge(Cycles(1)));
++                return false;
++            }
++            cleanReservation = pkt;
++            return true;
++        }
++
+         bool
+         recvTimingReq(PacketPtr pkt) override
+         {
+-            return xbar.recvTimingReq(pkt, id);
++            const bool reserved = cleanReservation == pkt;
++            if (reserved)
++                cleanReservation = nullptr;
++            return xbar.recvTimingReq(pkt, id, reserved);
+         }
+ 
+         bool
+@@ -323,7 +348,7 @@ class CoherentXBar : public BaseXBar
+      */
+     std::unique_ptr<Packet> pendingDelete;
+ 
+-    bool recvTimingReq(PacketPtr pkt, PortID cpu_side_port_id);
++    bool recvTimingReq(PacketPtr pkt, PortID cpu_side_port_id, bool reserved);
+     bool recvTimingResp(PacketPtr pkt, PortID mem_side_port_id);
+     void recvTimingSnoopReq(PacketPtr pkt, PortID mem_side_port_id);
+     bool recvTimingSnoopResp(PacketPtr pkt, PortID cpu_side_port_id);

@@ -1,0 +1,168 @@
+diff --git a/src/arch/riscv/isa/decoder.isa b/src/arch/riscv/isa/decoder.isa
+index b2c93ac..e7ff192 100644
+--- a/src/arch/riscv/isa/decoder.isa
++++ b/src/arch/riscv/isa/decoder.isa
+@@ -588,6 +588,24 @@ decode QUADRANT {
+             }
+             0x2: decode RD {
+                 0x0: decode FUNCT12 {
++                    // CBO.FLUSH cleans and invalidates at the point of
++                    // coherency. Strict ordering bypasses store merging.
++                    0x2: CBMOp::cbo_flush({{
++                        auto pm = (PrivilegeMode)xc->readMiscReg(MISCREG_PRV);
++                        bool virt = xc->readMiscReg(MISCREG_VIRMODE);
++                        bool men = bits(xc->readMiscReg(MISCREG_MENVCFG), 6);
++                        bool sen = bits(xc->readMiscReg(MISCREG_SENVCFG), 6);
++                        bool hen = bits(xc->readMiscReg(MISCREG_HENVCFG), 6);
++                        if ((pm != PRV_M && !men) ||
++                            (!virt && pm == PRV_U && !sen)) {
++                            return std::make_shared<IllegalInstFault>(
++                                "cbo.flush disabled by envcfg", machInst);
++                        }
++                        if (virt && (!hen || (pm == PRV_U && !sen))) {
++                            return std::make_shared<HVFault>(machInst);
++                        }
++                        Mem = 0;
++                    }}, mem_flags=[CLEAN, INVALIDATE, DST_POC, STRICT_ORDER]);
+                     0x4: CBMOp::cbo_zero({{
+                         auto pm = (PrivilegeMode)xc->readMiscReg(MISCREG_PRV);
+                         bool virt = xc->readMiscReg(MISCREG_VIRMODE);
+diff --git a/src/mem/cache/xs_l2/L2CacheSlice.hh b/src/mem/cache/xs_l2/L2CacheSlice.hh
+index 365e55a..c61c17e 100644
+--- a/src/mem/cache/xs_l2/L2CacheSlice.hh
++++ b/src/mem/cache/xs_l2/L2CacheSlice.hh
+@@ -27,6 +27,21 @@ class L2CacheSlice : public CacheWrapper
+   public:
+     L2CacheSlice(const L2CacheSliceParams &p);
+ 
++    // A clean request needs a response, so the L1 MSHR path can
++    // buffer it even if the inner cache rejects it this cycle.
++    bool tryTimingClean()
++    {
++        if (pending_l1_retry)
++            return false;
++        if (requestBuffer.isFull()) {
++            panic_if(requestBuffer.empty(),
++                     "Cache maintenance requires an L2 request buffer");
++            pending_l1_retry = true;
++            return false;
++        }
++        return true;
++    }
++
+     void setCacheAccessor(BaseCache* accessor) {
+         cache_accessor = accessor;
+     }
+diff --git a/src/mem/cache/xs_l2/L2CacheWrapper.hh b/src/mem/cache/xs_l2/L2CacheWrapper.hh
+index 70f89ef..56bdbb6 100644
+--- a/src/mem/cache/xs_l2/L2CacheWrapper.hh
++++ b/src/mem/cache/xs_l2/L2CacheWrapper.hh
+@@ -114,6 +114,19 @@ class L2CacheWrapper : public ClockedObject
+         CPUSidePort(const std::string &name, L2CacheWrapper &owner);
+ 
+       protected:
++        bool tryTiming(PacketPtr pkt) override
++        {
++            // CoherentXBar must check capacity before issuing snoops.
++            // The actual transfer follows synchronously on success.
++            assert(pkt->isClean() && pkt->needsResponse());
++            const auto id = owner.getSliceId(pkt->getAddr());
++            if (owner.upper_req_blocked || owner.prefetch_blocked ||
++                !owner.slice_accessors.at(id)->tryTimingClean()) {
++                owner.upper_req_blocked = true;
++                return false;
++            }
++            return true;
++        }
+         bool recvTimingReq(PacketPtr pkt) override;
+         bool recvTimingSnoopResp(PacketPtr pkt) override;
+         void recvFunctional(PacketPtr pkt) override;
+diff --git a/src/mem/coherent_xbar.cc b/src/mem/coherent_xbar.cc
+index 4d6ff61..cd4287d 100644
+--- a/src/mem/coherent_xbar.cc
++++ b/src/mem/coherent_xbar.cc
+@@ -178,7 +178,7 @@ CoherentXBar::init()
+ }
+ 
+ bool
+-CoherentXBar::recvTimingReq(PacketPtr pkt, PortID cpu_side_port_id)
++CoherentXBar::recvTimingReq(PacketPtr pkt, PortID cpu_side_port_id, bool reserved)
+ {
+     // determine the source port based on the id
+     ResponsePort *src_port = cpuSidePorts[cpu_side_port_id];
+@@ -195,7 +195,7 @@ CoherentXBar::recvTimingReq(PacketPtr pkt, PortID cpu_side_port_id)
+ 
+     // test if the crossbar should be considered occupied for the current
+     // port, and exclude express snoops from the check
+-    if (!is_express_snoop &&
++    if (!reserved && !is_express_snoop &&
+         !reqLayers[mem_side_port_id]->tryTiming(src_port)) {
+         DPRINTF(CoherentXBar, "%s: src %s packet %s BUSY\n", __func__,
+                 src_port->name(), pkt->print());
+@@ -234,7 +234,7 @@ CoherentXBar::recvTimingReq(PacketPtr pkt, PortID cpu_side_port_id)
+     if (snoop_caches) {
+         assert(pkt->snoopDelay == 0);
+ 
+-        if (pkt->isClean() && !is_destination) {
++        if (!reserved && pkt->isClean() && !is_destination) {
+             // before snooping we need to make sure that the memory
+             // below is not busy and the cache clean request can be
+             // forwarded to it
+@@ -242,6 +242,7 @@ CoherentXBar::recvTimingReq(PacketPtr pkt, PortID cpu_side_port_id)
+                 DPRINTF(CoherentXBar, "%s: src %s packet %s RETRY (snoop)\n", __func__,
+                         src_port->name(), pkt->print());
+ 
++                pkt->headerDelay = old_header_delay;
+                 // update the layer state and schedule an idle event
+                 reqLayers[mem_side_port_id]->failedTiming(src_port,
+                                                         clockEdge(Cycles(1)));
+diff --git a/src/mem/coherent_xbar.hh b/src/mem/coherent_xbar.hh
+index efadecd..3f2b2f8 100644
+--- a/src/mem/coherent_xbar.hh
++++ b/src/mem/coherent_xbar.hh
+@@ -107,10 +107,35 @@ class CoherentXBar : public BaseXBar
+ 
+       protected:
+ 
++        // Consecutive crossbars (e.g. L2 slices -> L3) probe clean
++        // requests before issuing snoops. Reserve the request layer
++        // exactly once for the synchronous send following the probe.
++        PacketPtr cleanReservation = nullptr;
++
++        bool
++        tryTiming(PacketPtr pkt) override
++        {
++            assert(pkt->isClean() && !cleanReservation);
++            const auto dest = xbar.findPort(pkt->getAddrRange());
++            auto *layer = xbar.reqLayers[dest];
++            if (!layer->tryTiming(this))
++                return false;
++            if (!xbar.isDestination(pkt) &&
++                !xbar.memSidePorts[dest]->tryTiming(pkt)) {
++                layer->failedTiming(this, xbar.clockEdge(Cycles(1)));
++                return false;
++            }
++            cleanReservation = pkt;
++            return true;
++        }
++
+         bool
+         recvTimingReq(PacketPtr pkt) override
+         {
+-            return xbar.recvTimingReq(pkt, id);
++            const bool reserved = cleanReservation == pkt;
++            if (reserved)
++                cleanReservation = nullptr;
++            return xbar.recvTimingReq(pkt, id, reserved);
+         }
+ 
+         bool
+@@ -323,7 +348,7 @@ class CoherentXBar : public BaseXBar
+      */
+     std::unique_ptr<Packet> pendingDelete;
+ 
+-    bool recvTimingReq(PacketPtr pkt, PortID cpu_side_port_id);
++    bool recvTimingReq(PacketPtr pkt, PortID cpu_side_port_id, bool reserved);
+     bool recvTimingResp(PacketPtr pkt, PortID mem_side_port_id);
+     void recvTimingSnoopReq(PacketPtr pkt, PortID mem_side_port_id);
+     bool recvTimingSnoopResp(PacketPtr pkt, PortID cpu_side_port_id);

@@ -1,0 +1,11 @@
+make: Entering directory '/data/sunhaotian/SoC/benchmarks/xs-preview/apps/mem_test/mem_test_bw'
+# Building mem_test_bw [riscv64-xs] with AM_HOME {/data/sunhaotian/SoC/benchmarks/xs-preview}
++ CC mem_test_bw.c
+# Building lib-klib [riscv64-xs]
+# Building lib-am [riscv64-xs]
++ AS src/nemu/common/mainargs.S
++ AR -> build/am-riscv64-xs.a
+# Creating binary image [riscv64-xs]
++ LD -> build/mem_test_bw-riscv64-xs.elf
++ OBJCOPY -> build/mem_test_bw-riscv64-xs.bin
+make: Leaving directory '/data/sunhaotian/SoC/benchmarks/xs-preview/apps/mem_test/mem_test_bw'

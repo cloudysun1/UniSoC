@@ -1,0 +1,8 @@
+[Vsoc_top] Preloaded CPU (864 bytes) at 0x80000000
+Core  0's Commit SHA is: 03e7d62e95, dirty: 0
+[METRIC] snapshot_32_cycles=2338
+[METRIC] snapshot_64_cycles=4587
+[METRIC] total_soc_cycles=17101
+[METRIC] errors=0
+[PASS] 15_snapshot_probe
+[Vsoc_top] exited=1 exit_code=0 sim_cycles=28631

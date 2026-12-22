@@ -1,0 +1,229 @@
+{
+  "cpu_01_alu_branch": {
+    "cmodel": {
+      "simulator": "gem5_cmodel",
+      "workload": "cpu_01_alu_branch",
+      "returncode": 0,
+      "passed": true,
+      "wall_seconds": 40.871,
+      "metrics": {
+        "alu_ilp_cycles": 81780,
+        "alu_dep_cycles": 147468,
+        "branch_ctrl_cycles": 564181,
+        "total_soc_cycles": 1103161,
+        "errors": 0,
+        "gem5_simTicks": 1106464000,
+        "gem5_hostSeconds": 38.99,
+        "gem5_cpu_numCycles": 1106465,
+        "gem5_cpu_committedInsts": 1826364,
+        "gem5_cpu_ipc": 1.65063,
+        "gem5_dcache_hits": 299,
+        "gem5_dcache_misses": 35,
+        "gem5_l3_misses": 25
+      },
+      "log": "/data/sunhaotian/SoC/results/logs/cpu_01_alu_branch_gem5.log"
+    },
+    "rtl": {
+      "simulator": "verilator_rtl",
+      "workload": "cpu_01_alu_branch",
+      "returncode": 0,
+      "passed": true,
+      "wall_seconds": 981.738,
+      "metrics": {
+        "alu_ilp_cycles": 85389,
+        "alu_dep_cycles": 147363,
+        "branch_ctrl_cycles": 571069,
+        "total_soc_cycles": 1132772,
+        "errors": 0,
+        "rtl_sim_cycles": 1138931,
+        "rtl_soc_cycles_reg": 1138931,
+        "rtl_mem_read_reqs": 28,
+        "rtl_mem_write_reqs": 0,
+        "rtl_exited": true,
+        "rtl_exit_code": 0
+      },
+      "log": "/data/sunhaotian/SoC/results/logs/cpu_01_alu_branch_rtl.log"
+    }
+  },
+  "cpu_02_fp_compute": {
+    "cmodel": {
+      "simulator": "gem5_cmodel",
+      "workload": "cpu_02_fp_compute",
+      "returncode": 0,
+      "passed": true,
+      "wall_seconds": 12.216,
+      "metrics": {
+        "fpu_dgemm_cycles": 15026,
+        "total_soc_cycles": 107879,
+        "errors": 0,
+        "gem5_simTicks": 111145000,
+        "gem5_hostSeconds": 9.22,
+        "gem5_cpu_numCycles": 111146,
+        "gem5_cpu_committedInsts": 527054,
+        "gem5_cpu_ipc": 4.741997,
+        "gem5_dcache_hits": 56577,
+        "gem5_dcache_misses": 321,
+        "gem5_l3_misses": 22
+      },
+      "log": "/data/sunhaotian/SoC/results/logs/cpu_02_fp_compute_gem5.log"
+    },
+    "rtl": {
+      "simulator": "verilator_rtl",
+      "workload": "cpu_02_fp_compute",
+      "returncode": 0,
+      "passed": true,
+      "wall_seconds": 107.147,
+      "metrics": {
+        "fpu_dgemm_cycles": 15811,
+        "total_soc_cycles": 123533,
+        "errors": 0,
+        "rtl_sim_cycles": 129634,
+        "rtl_soc_cycles_reg": 129634,
+        "rtl_mem_read_reqs": 23,
+        "rtl_mem_write_reqs": 0,
+        "rtl_exited": true,
+        "rtl_exit_code": 0
+      },
+      "log": "/data/sunhaotian/SoC/results/logs/cpu_02_fp_compute_rtl.log"
+    }
+  },
+  "cpu_03_cache_hierarchy": {
+    "cmodel": {
+      "simulator": "gem5_cmodel",
+      "workload": "cpu_03_cache_hierarchy",
+      "returncode": 0,
+      "passed": true,
+      "wall_seconds": 5.943,
+      "metrics": {
+        "l1d_hit_cycles": 16405,
+        "l2_hit_cycles": 20486,
+        "l3_hit_cycles": 41866,
+        "dram_miss_cycles": 29310,
+        "total_soc_cycles": 137193,
+        "errors": 0,
+        "gem5_simTicks": 140661000,
+        "gem5_hostSeconds": 2.08,
+        "gem5_cpu_numCycles": 140662,
+        "gem5_cpu_committedInsts": 41739,
+        "gem5_cpu_ipc": 0.296733,
+        "gem5_dcache_hits": 5861,
+        "gem5_dcache_misses": 4303,
+        "gem5_l3_hits": 2204,
+        "gem5_l3_misses": 908
+      },
+      "log": "/data/sunhaotian/SoC/results/logs/cpu_03_cache_hierarchy_gem5.log"
+    },
+    "rtl": {
+      "simulator": "verilator_rtl",
+      "workload": "cpu_03_cache_hierarchy",
+      "returncode": 0,
+      "passed": true,
+      "wall_seconds": 132.738,
+      "metrics": {
+        "l1d_hit_cycles": 16213,
+        "l2_hit_cycles": 23914,
+        "l3_hit_cycles": 33050,
+        "dram_miss_cycles": 33874,
+        "total_soc_cycles": 157249,
+        "errors": 0,
+        "rtl_sim_cycles": 163710,
+        "rtl_soc_cycles_reg": 163710,
+        "rtl_mem_read_reqs": 1098,
+        "rtl_mem_write_reqs": 55,
+        "rtl_exited": true,
+        "rtl_exit_code": 0
+      },
+      "log": "/data/sunhaotian/SoC/results/logs/cpu_03_cache_hierarchy_rtl.log"
+    }
+  },
+  "cpu_04_stream_prefetch": {
+    "cmodel": {
+      "simulator": "gem5_cmodel",
+      "workload": "cpu_04_stream_prefetch",
+      "returncode": 0,
+      "passed": true,
+      "wall_seconds": 12.512,
+      "metrics": {
+        "stream_cold_init_cycles": 34786,
+        "stream_copy_256k_cycles": 33007,
+        "stream_triad_256k_cycles": 60745,
+        "total_soc_cycles": 139567,
+        "errors": 0,
+        "gem5_simTicks": 143018000,
+        "gem5_hostSeconds": 10.6,
+        "gem5_cpu_numCycles": 143019,
+        "gem5_cpu_committedInsts": 729663,
+        "gem5_cpu_ipc": 5.101861,
+        "gem5_dcache_hits": 98516,
+        "gem5_dcache_misses": 18129,
+        "gem5_l3_misses": 32
+      },
+      "log": "/data/sunhaotian/SoC/results/logs/cpu_04_stream_prefetch_gem5.log"
+    },
+    "rtl": {
+      "simulator": "verilator_rtl",
+      "workload": "cpu_04_stream_prefetch",
+      "returncode": 0,
+      "passed": true,
+      "wall_seconds": 139.429,
+      "metrics": {
+        "stream_cold_init_cycles": 40637,
+        "stream_copy_256k_cycles": 32985,
+        "stream_triad_256k_cycles": 63244,
+        "total_soc_cycles": 159858,
+        "errors": 0,
+        "rtl_sim_cycles": 166308,
+        "rtl_soc_cycles_reg": 166308,
+        "rtl_mem_read_reqs": 9846,
+        "rtl_mem_write_reqs": 0,
+        "rtl_exited": true,
+        "rtl_exit_code": 0
+      },
+      "log": "/data/sunhaotian/SoC/results/logs/cpu_04_stream_prefetch_rtl.log"
+    }
+  },
+  "cpu_05_qsort_bsearch": {
+    "cmodel": {
+      "simulator": "gem5_cmodel",
+      "workload": "cpu_05_qsort_bsearch",
+      "returncode": 0,
+      "passed": true,
+      "wall_seconds": 47.356,
+      "metrics": {
+        "qsort_4k_cycles": 600094,
+        "bsearch_2k_cycles": 293190,
+        "total_soc_cycles": 931318,
+        "errors": 0,
+        "gem5_simTicks": 934695000,
+        "gem5_hostSeconds": 44.52,
+        "gem5_cpu_numCycles": 934696,
+        "gem5_cpu_committedInsts": 880024,
+        "gem5_cpu_ipc": 0.941508,
+        "gem5_dcache_hits": 135941,
+        "gem5_dcache_misses": 334,
+        "gem5_l3_misses": 29
+      },
+      "log": "/data/sunhaotian/SoC/results/logs/cpu_05_qsort_bsearch_gem5.log"
+    },
+    "rtl": {
+      "simulator": "verilator_rtl",
+      "workload": "cpu_05_qsort_bsearch",
+      "returncode": 0,
+      "passed": true,
+      "wall_seconds": 815.205,
+      "metrics": {
+        "qsort_4k_cycles": 643123,
+        "bsearch_2k_cycles": 304146,
+        "total_soc_cycles": 997281,
+        "errors": 0,
+        "rtl_sim_cycles": 1003581,
+        "rtl_soc_cycles_reg": 1003581,
+        "rtl_mem_read_reqs": 45,
+        "rtl_mem_write_reqs": 0,
+        "rtl_exited": true,
+        "rtl_exit_code": 0
+      },
+      "log": "/data/sunhaotian/SoC/results/logs/cpu_05_qsort_bsearch_rtl.log"
+    }
+  }
+}

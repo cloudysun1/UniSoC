@@ -1,0 +1,16 @@
+make: Entering directory '/data/sunhaotian/SoC/benchmarks/xs-preview/apps/mem_test/mem_test_latency'
+# Building build-mem_test_latency-32 [riscv64-xs] with AM_HOME {/data/sunhaotian/SoC/benchmarks/xs-preview}
++ CC build-mem_test_latency-32.c
+# Building lib-klib [riscv64-xs]
+In file included from /data/sunhaotian/SoC/benchmarks/xs-preview/apps/mem_test/mem_test_latency/build-mem_test_latency-32.c:2:
+/data/sunhaotian/SoC/benchmarks/xs-preview/apps/mem_test/mem_test_latency/include/mem_test_latency.h: In function 'full_cache_warmup_i':
+/data/sunhaotian/SoC/benchmarks/xs-preview/apps/mem_test/mem_test_latency/include/mem_test_latency.h:23:14: warning: variable 'num' set but not used [-Wunused-but-set-variable=]
+   23 |     uint64_t num = 0;
+      |              ^~~
+# Building lib-am [riscv64-xs]
++ AS src/nemu/common/mainargs.S
++ AR -> build/am-riscv64-xs.a
+# Creating binary image [riscv64-xs]
++ LD -> build/build-mem_test_latency-32-riscv64-xs.elf
++ OBJCOPY -> build/build-mem_test_latency-32-riscv64-xs.bin
+make: Leaving directory '/data/sunhaotian/SoC/benchmarks/xs-preview/apps/mem_test/mem_test_latency'

@@ -1,0 +1,7 @@
+[BENCH] cpu_04_stream_prefetch start (256KB x 3 arrays)
+[METRIC] stream_cold_init_cycles=40637
+[METRIC] stream_copy_256k_cycles=32985
+[METRIC] stream_triad_256k_cycles=63244
+[METRIC] total_soc_cycles=159858
+[METRIC] errors=0
+[PASS] cpu_04_stream_prefetch (errors=0)

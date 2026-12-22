@@ -1,0 +1,11 @@
+{
+  "cpu_clock_hz": 1000000000,
+  "vortex_compute_cores": 2,
+  "register_file_bytes_per_core": 8192,
+  "gpu_shared_l2_bytes": 0,
+  "link_bandwidth_bps": 396000000000,
+  "terminal_data_Bps": 32000000000,
+  "memory_kind": "ddr4",
+  "address_window_bytes": 536870912,
+  "peak_bandwidth_Bps": 12800000000
+}

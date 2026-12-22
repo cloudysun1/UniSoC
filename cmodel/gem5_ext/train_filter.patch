@@ -1,0 +1,17 @@
+--- a/src/mem/cache/prefetch/base.cc
++++ b/src/mem/cache/prefetch/base.cc
+@@ -569,6 +569,14 @@
+                 bool isLoad = isLoadRequest(pkt);
+ 
+                 // Collect into Load or Store temporary buffer based on request type
++                // Drop replayed scalar reads before they can displace a
++                // first issue from the four-entry stream training filter.
++                static const bool firstOnly = std::getenv("XS_SOC_FILTER_FIRST");
++                if (firstOnly && isLoad && pkt->req->hasXsMetadata() &&
++                    pkt->req->getXsMetadata().instXsMetadata &&
++                    !pkt->flags.isSet(Packet::FIRST_ISSUE_SCALAR_LOAD)) {
++                    return;
++                }
+                 if (isLoad) {
+                     currentCycleLoads.emplace_back(
+                         pkt, addr, miss, xsMetadata,

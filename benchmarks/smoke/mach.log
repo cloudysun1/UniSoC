@@ -1,0 +1,5 @@
+make: Entering directory '/data/sunhaotian/SoC/benchmarks/smoke/mach/gemm/blocked'
+cc -O3 -Wall -Wno-unused-label -I../../common -o gemm gemm.c local_support.c ../../common/support.c ../../common/harness.c
+./gemm input.data check.data
+Success.
+make: Leaving directory '/data/sunhaotian/SoC/benchmarks/smoke/mach/gemm/blocked'

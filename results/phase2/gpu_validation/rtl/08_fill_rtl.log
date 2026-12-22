@@ -1,0 +1,16 @@
+[Vsoc_top] Preloaded CPU (3024 bytes) at 0x80000000
+[Vsoc_top] Preloaded GPU (400 bytes) at 0x81000000
+Core  0's Commit SHA is: 03e7d62e95, dirty: 0
+[BENCH] 08_fill start (N=1024)
+[METRIC] gpu_cycles=11512
+[METRIC] offload_wall_cycles=15860
+[METRIC] total_soc_cycles=78165
+[METRIC] gpu_noc_req_flits=2307
+[METRIC] gpu_noc_rsp_flits=1455
+[METRIC] gpu_noc_stall_cycles=182
+[METRIC] gpu_noc_pkt_injected=2501
+[METRIC] gpu_dram_rd_reqs=24
+[METRIC] gpu_dram_wr_reqs=1024
+[METRIC] errors=0
+[PASS] 08_fill (errors=0)
+[Vsoc_top] exited=1 exit_code=0 sim_cycles=100235

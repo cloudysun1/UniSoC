@@ -1,0 +1,26 @@
+{
+  "simulator": "verilator_rtl",
+  "workload": "02_vortex_vecadd",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 433.396,
+  "metrics": {
+    "gpu_cycles": 9136,
+    "offload_wall_cycles": 13255,
+    "total_soc_cycles": 520938,
+    "gpu_noc_req_flits": 2526,
+    "gpu_noc_rsp_flits": 1916,
+    "gpu_noc_stall_cycles": 3081,
+    "gpu_noc_pkt_injected": 2954,
+    "gpu_dram_rd_reqs": 285,
+    "gpu_dram_wr_reqs": 1024,
+    "errors": 0,
+    "rtl_sim_cycles": 543975,
+    "rtl_soc_cycles_reg": 543975,
+    "rtl_mem_read_reqs": 69984,
+    "rtl_mem_write_reqs": 10002,
+    "rtl_exited": true,
+    "rtl_exit_code": 0
+  },
+  "log": "/data/sunhaotian/SoC/results/noc_calibration/logs/02_vortex_vecadd_rtl.log"
+}

@@ -1,0 +1,42 @@
+{
+  "topology": "mesh",
+  "rows": 2,
+  "cols": 2,
+  "routing": "xy_dor",
+  "virtual_networks": 2,
+  "flit_data_bits": 256,
+  "flit_data_bytes": 32,
+  "router_fifo_depth": 2,
+  "router_pipe_latency": 2,
+  "virtual_channels": 2,
+  "terminal_payload_bits": 396,
+  "router_payload_bits": 396,
+  "combine_rcva": "auto",
+  "link_flits_per_cycle": 1,
+  "nodes": {
+    "xs_cpu": {
+      "x": 0,
+      "y": 0,
+      "id": 0,
+      "role": "XiangShan Host CPU Complex"
+    },
+    "vortex_gpu": {
+      "x": 1,
+      "y": 0,
+      "id": 1,
+      "role": "Vortex GPGPU Complex (Master + MMIO)"
+    },
+    "periph_hub": {
+      "x": 0,
+      "y": 1,
+      "id": 2,
+      "role": "UART / SimCtrl / NoC Telemetry Hub"
+    },
+    "dram_ctrl": {
+      "x": 1,
+      "y": 1,
+      "id": 3,
+      "role": "Shared Main Memory Controller"
+    }
+  }
+}

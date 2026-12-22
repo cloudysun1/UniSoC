@@ -1,0 +1,6 @@
+[BENCH] cpu_05_qsort_bsearch start (N=4096)
+[METRIC] qsort_4k_cycles=643123
+[METRIC] bsearch_2k_cycles=304146
+[METRIC] total_soc_cycles=997281
+[METRIC] errors=0
+[PASS] cpu_05_qsort_bsearch (errors=0)

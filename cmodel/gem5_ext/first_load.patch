@@ -1,0 +1,141 @@
+diff --git a/src/cpu/o3/lsq.hh b/src/cpu/o3/lsq.hh
+index 5580b1e..526243b 100644
+--- a/src/cpu/o3/lsq.hh
++++ b/src/cpu/o3/lsq.hh
+@@ -1520,6 +1520,8 @@ class LSQ
+     std::queue<DcacheMainPipeRequest> dcacheMainPipeRefillQ;
+     DcacheMainPipeBufferedPipe dcacheMainPipe = {};
+     DcacheMainPipeSlot dcachePrefetchEntry;
++    // Tag-miss training is independent of data-bank arbitration.
++    std::function<void(PacketPtr)> dcacheTrainBlockedLoad;
+     std::function<bool()> dcachePrefetchReady;
+     std::function<DcacheMainPipeRequest()> takeDcachePrefetch;
+ 
+diff --git a/src/cpu/o3/lsq_unit.cc b/src/cpu/o3/lsq_unit.cc
+index db9d663..157c8c7 100644
+--- a/src/cpu/o3/lsq_unit.cc
++++ b/src/cpu/o3/lsq_unit.cc
+@@ -3184,6 +3184,10 @@ LSQUnit::trySendPacket(bool isLoad, PacketPtr data_pkt, bool &bank_conflict, boo
+             // Response-accounted memory systems have no read serializer hook.
+             cpu->goldenMemManager()->recordScalarRead(data_pkt);
+         }
++        if (bank_conflict && isLoad && lsq->dcacheTrainBlockedLoad &&
++            pkt->flags.isSet(Packet::FIRST_ISSUE_SCALAR_LOAD)) {
++            lsq->dcacheTrainBlockedLoad(pkt);
++        }
+         if (!bank_conflict && !dcachePort->sendTimingReq(data_pkt)) {
+             ret = false;
+             mshr_used = data_pkt->mshrArbFailed();
+diff --git a/src/mem/cache/prefetch/base.cc b/src/mem/cache/prefetch/base.cc
+index d3ab9e4..dac10ac 100644
+--- a/src/mem/cache/prefetch/base.cc
++++ b/src/mem/cache/prefetch/base.cc
+@@ -474,6 +474,25 @@ Base::nofityHitToDownStream(const PacketPtr &pkt)
+     DPRINTF(HWPrefetch, "Notify data read resp pkt to down stream prefetch, especially for CDP\n");
+     hintDownStream->pfHitNotify(acc, pf_source, pkt);
+ }
++void
++Base::trainBlockedLoad(PacketPtr pkt)
++{
++    if (!useTrainingBuffer() || !pkt->req->hasVaddr() ||
++        !pkt->req->hasXsMetadata() || !pkt->req->getXsMetadata().instXsMetadata ||
++        !pkt->flags.isSet(Packet::FIRST_ISSUE_SCALAR_LOAD) ||
++        !pkt->isDemand() || !isLoadRequest(pkt) || pkt->needsWritable() ||
++        pkt->req->isUncacheable() || !observeAccess(pkt, true)) {
++        return;
++    }
++    const Addr addr = pkt->req->getVaddr();
++    currentCycleLoads.emplace_back(
++        pkt, addr, true, Request::XsMetadata(PrefetchSourceType::PF_NONE, 0),
++        false, false, false, pkt->req->isFirstReqAfterSquash(),
++        getSeqNum(pkt), blockAddress(addr), true);
++    if (!cycleEvent.scheduled())
++        schedule(cycleEvent, clockEdge(Cycles(1)));
++}
++
+ void
+ Base::probeNotify(const PacketPtr &pkt, bool miss)
+ {
+diff --git a/src/mem/cache/prefetch/base.hh b/src/mem/cache/prefetch/base.hh
+index a964c48..427b135 100644
+--- a/src/mem/cache/prefetch/base.hh
++++ b/src/mem/cache/prefetch/base.hh
+@@ -1246,6 +1246,9 @@ class Base : public ClockedObject
+      */
+     virtual void probeNotify(const PacketPtr& pkt, bool miss);
+ 
++    /** Train from a tag miss without counting an accepted cache access. */
++    void trainBlockedLoad(PacketPtr pkt);
++
+     virtual void coreDirectAddrNotify(const PacketPtr& pkt);
+ 
+     /**
+diff --git a/src/mem/cache/prefetch/sms.cc b/src/mem/cache/prefetch/sms.cc
+index 25d7010..703c404 100644
+--- a/src/mem/cache/prefetch/sms.cc
++++ b/src/mem/cache/prefetch/sms.cc
+@@ -3,6 +3,7 @@
+ #include <algorithm>
+ #include <climits>
+ #include <cstdint>
++#include <cstdlib>
+ #include <iterator>
+ #include <utility>
+ 
+@@ -183,7 +184,12 @@ XSCompositePrefetcher::calculatePrefetch(const PrefetchInfo &pfi, std::vector<Ad
+     bool is_first_64 = false;
+     if (pfi.isCacheMiss() || pfi.isPfFirstHit()) {
+         assert(!(enableActivepage && enableXsstream));
+-        if (enableXsstream) {
++        // PrefetcherWrapper and StreamBitVectorArray accept scalar loads
++        // on first issue, on a miss or a hit on a stream-prefetched line.
++        static const bool firstIssue = std::getenv("XS_SOC_FIRST_LOAD");
++        const bool streamTrain = firstIssue && pfi.isFirstIssueScalarLoad() &&
++            (pfi.isCacheMiss() || pf_source == PrefetchSourceType::SStream);
++        if (enableXsstream && (!firstIssue || streamTrain)) {
+             Xsstream->calculatePrefetch(pfi, addresses, streamlatenum);
+             stats.streamTrainCount++;
+         }
+--- a/src/mem/cache/base.cc
++++ b/src/mem/cache/base.cc
+@@ -1024,6 +1024,12 @@
+              "%s: DCache fake mainpipe LSQ owner already set\n",
+              name().c_str());
+     dcacheMainPipeLSQ = lsq;
++    if (prefetcher && std::getenv("XS_SOC_TAG_TRAIN")) {
++        lsq->dcacheTrainBlockedLoad = [this](PacketPtr pkt) {
++            if (!probeHit(pkt))
++                prefetcher->trainBlockedLoad(pkt);
++        };
++    }
+     if (prefetcher && usesDcachePrefetchMainPipe()) {
+         lsq->setDcachePrefetchSource(
+             [this] {
+@@ -1101,8 +1107,8 @@
+         }
+     }
+ 
+-    DPRINTF(HWPrefetch, "%s prefetch %#x allocated MSHR\n",
+-            main_pipe ? "MainPipe" : "Classic", addr);
++    DPRINTF(HWPrefetch, "%s prefetch %#x allocated MSHR source=%d\n",
++            main_pipe ? "MainPipe" : "Classic", addr, int(source));
+     assert(pkt->req->requestorId() < system->maxRequestors());
+     stats.cmdStats(pkt).mshrMisses[pkt->req->requestorId()]++;
+     // S2 is outside the send arbiter, so schedule the outbound request.
+@@ -3845,6 +3851,16 @@
+             cache.incHitUnderBlockServed();
+             return true;
+         }
++        // The RTL trains on a first-issue D-cache miss, even if
++        // allocation fails and the instruction will subsequently replay.
++        // This probe neither allocates a miss nor acknowledges the packet.
++        static const bool firstMiss = std::getenv("XS_SOC_BLOCKED_TRAIN");
++        if (firstMiss && cache.level() == 1 && !cache.isReadOnly &&
++            cache.prefetcher && pkt->isRead() && pkt->isDemand() &&
++            pkt->flags.isSet(Packet::FIRST_ISSUE_SCALAR_LOAD) &&
++            !cache.probeHit(pkt)) {
++            cache.prefetcher->trainBlockedLoad(pkt);
++        }
+         mustSendRetry = true;
+         return false;
+     }

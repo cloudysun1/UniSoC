@@ -1,0 +1,51 @@
+diff --git a/src/mem/cache/prefetch/xs_stream.cc b/src/mem/cache/prefetch/xs_stream.cc
+index da92334..6d1ee59 100644
+--- a/src/mem/cache/prefetch/xs_stream.cc
++++ b/src/mem/cache/prefetch/xs_stream.cc
+@@ -29,7 +29,7 @@ bool
+ XsStreamPrefetcher::isActiveNeighbor(const STREAMEntry *entry) const
+ {
+     return entry && entry->active &&
+-           (!strictActive || entry->cnt > ACTIVETHRESHOLD);
++           (!strictActive || entry->cnt >= ACTIVETHRESHOLD);
+ }
+ 
+ void
+@@ -107,14 +107,17 @@ XsStreamPrefetcher::streamLookup(const PrefetchInfo &pfi, bool &in_active_page,
+         uint64_t region_bit_accessed = 1UL << vaddr_offset;
+         if (entry_plus)
+             entry->decrMode = true;
+-        if (has_active_neighbor || (entry->cnt > ACTIVETHRESHOLD))
+-            entry->active = true;
+-        in_active_page = entry->active;
+-        decr = entry->decrMode;
+-        if (!(entry->bitVec & region_bit_accessed)) {
++        // StreamBitVectorArray updates the activation threshold on
++        // cnt_next. A repeated training block cannot issue another vector.
++        const bool fresh = !(entry->bitVec & region_bit_accessed);
++        if (fresh) {
+             entry->bitVec |= region_bit_accessed;
+             entry->cnt += 1;
+         }
++        if (has_active_neighbor || entry->cnt >= ACTIVETHRESHOLD)
++            entry->active = true;
++        in_active_page = entry->active && fresh;
++        decr = entry->decrMode;
+         return entry;
+     }
+     Addr stream_key =
+@@ -139,7 +142,13 @@ XsStreamPrefetcher::sendPFWithFilter(const PrefetchInfo &pfi, Addr addr, std::ve
+ {
+     uint64_t region_bit = 0;
+     for (int i = 0; i < pf_degree; i++) {
+-        Addr pf_addr = addr + i * blkSize;
++        // Match L1StreamPrefetcher.scala getStreamPrefetchReqBundle.
++        // Shift the one-hot mask in the detected direction, dropping
++        // bits which fall outside the fixed-width target region.
++        const Addr delta = Addr(i) * blkSize;
++        const Addr pf_addr = entry->decrMode ? addr - delta : addr + delta;
++        if (regionAddress(pf_addr) != regionAddress(addr))
++            break;
+         region_bit |= (uint64_t(1) << regionOffset(pf_addr));
+ 
+         // Count generated prefetch

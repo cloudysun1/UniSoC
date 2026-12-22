@@ -1,0 +1,25 @@
+{
+  "extra": [
+    "--disable-mmio-service"
+  ],
+  "metrics": {
+    "snapshot_32_cycles": 1809,
+    "snapshot_64_cycles": 3573,
+    "total_soc_cycles": 15280,
+    "errors": 0
+  },
+  "wall_seconds": 2.056,
+  "mode": "fast",
+  "stats": {
+    "gem5_simTicks": 25356000,
+    "gem5_hostSeconds": 0.29,
+    "gem5_cpu_numCycles": 17165,
+    "gem5_cpu_committedInsts": 1411,
+    "gem5_noc_memReads": 42,
+    "gem5_noc_memWrites": 0,
+    "gem5_vortex_gpuActiveCycles": 0,
+    "gem5_vortex_gpuLaunches": 0,
+    "gem5_vortex_dmaReads": 0,
+    "gem5_vortex_dmaWrites": 0
+  }
+}

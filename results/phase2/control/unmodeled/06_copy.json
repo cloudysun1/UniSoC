@@ -1,0 +1,31 @@
+{
+  "extra": [
+    "--disable-cmo-service"
+  ],
+  "metrics": {
+    "gpu_cycles": 21724,
+    "offload_wall_cycles": 24784,
+    "total_soc_cycles": 68513,
+    "gpu_noc_req_flits": 2531,
+    "gpu_noc_rsp_flits": 1922,
+    "gpu_noc_stall_cycles": 12163,
+    "gpu_noc_pkt_injected": 2966,
+    "gpu_dram_rd_reqs": 151,
+    "gpu_dram_wr_reqs": 1024,
+    "errors": 0
+  },
+  "wall_seconds": 3.03,
+  "mode": "fast",
+  "stats": {
+    "gem5_simTicks": 88092000,
+    "gem5_hostSeconds": 1.2,
+    "gem5_cpu_numCycles": 79901,
+    "gem5_cpu_committedInsts": 22585,
+    "gem5_noc_memReads": 524,
+    "gem5_noc_memWrites": 1217,
+    "gem5_vortex_gpuActiveCycles": 21724,
+    "gem5_vortex_gpuLaunches": 1,
+    "gem5_vortex_dmaReads": 148,
+    "gem5_vortex_dmaWrites": 1024
+  }
+}

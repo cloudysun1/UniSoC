@@ -1,0 +1,35 @@
+diff --git a/src/mem/cache/base.cc b/src/mem/cache/base.cc
+index 434f064..7438974 100644
+--- a/src/mem/cache/base.cc
++++ b/src/mem/cache/base.cc
+@@ -45,6 +45,8 @@
+ 
+ #include "mem/cache/base.hh"
+ 
++#include <cstdlib>
++
+ #include <algorithm>
+ #include <cstdio>
+ 
+@@ -1810,6 +1812,21 @@ BaseCache::getNextQueueEntry()
+             // @todo Note that we ignore the ready time of the conflict here
+         }
+ 
++        // A stash in OpenLLC can enter a free memory MSHR without
++        // waiting for all pending misses to leave the bank. Model
++        // admission separately from arbitration on the shared AXI link.
++        // Leave the selected demand in front and use the normal filters,
++        // MSHR demand reserve and conflict checks for the queued hint.
++        static const bool admitStash = std::getenv("XS_SOC_LLC_ADMISSION");
++        if (admitStash && cacheLevel == 3 && prefetcher &&
++            canPrefetch() && !isPrefetchIssueBlocked() &&
++            prefetcher->nextPrefetchReadyTime() <= curTick()) {
++            if (PacketPtr hint = prefetcher->getPacket()) {
++                bool hit = false;
++                handlePrefetch(hint, hit);
++            }
++        }
++
+         // No conflicts; issue read
+         return miss_mshr;
+     }

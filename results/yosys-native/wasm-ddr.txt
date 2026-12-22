@@ -1,0 +1,40 @@
+
+4. Executing CHECK pass (checking for obvious problems).
+Checking module LiteDDR4...
+Found and reported 0 problems.
+
+5. Printing statistics.
+
+=== LiteDDR4 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    33673 wires
+    68045 wire bits
+     2416 public wires
+    35010 public wire bits
+       45 ports
+     1996 port bits
+    48734 cells
+      568   $_ANDNOT_
+     9950   $_AND_
+    13957   $_DFFE_PP_
+       47   $_DFF_P_
+     4684   $_MUX_
+    10305   $_NAND_
+     1529   $_NOR_
+      681   $_NOT_
+     3516   $_ORNOT_
+     1543   $_OR_
+       96   $_SDFFE_PP0N_
+      640   $_SDFFE_PP0P_
+       26   $_SDFF_PN0_
+       48   $_SDFF_PP0_
+       38   $_SDFF_PP1_
+      557   $_XNOR_
+      549   $_XOR_
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: bcb073cd32, time: 37.12s, user: 37.17s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 73% 1x abc (27 sec), 5% 52x opt_expr (2 sec), ...

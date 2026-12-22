@@ -1,0 +1,3 @@
+141741000: global: Write from writebacks of size 64 on address 0x82003440 C
+180261000: global: Write from vortex_gpu of size 8 on address 0x82003440 data 0x6110000060f C
+379853000: global: Read from cpu.dcache.prefetcher of size 64 on address 0x82003440 C

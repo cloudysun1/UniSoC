@@ -1,0 +1,1 @@
+../../third_party/XS-GEM5/configs/example/garnet_synth_traffic.py

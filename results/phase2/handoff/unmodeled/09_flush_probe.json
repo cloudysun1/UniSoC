@@ -1,0 +1,29 @@
+{
+  "extra": [
+    "--disable-cmo-service"
+  ],
+  "metrics": {
+    "init_cycles": 7733,
+    "dirty_cycles": 8741,
+    "absent_cycles": 7970,
+    "reload_cycles": 20884,
+    "clean_cycles": 7991,
+    "absent2_cycles": 7970,
+    "total_soc_cycles": 81915,
+    "errors": 0
+  },
+  "wall_seconds": 2.714,
+  "mode": "fast",
+  "stats": {
+    "gem5_simTicks": 87084000,
+    "gem5_hostSeconds": 0.86,
+    "gem5_cpu_numCycles": 78893,
+    "gem5_cpu_committedInsts": 7726,
+    "gem5_noc_memReads": 1120,
+    "gem5_noc_memWrites": 256,
+    "gem5_vortex_gpuActiveCycles": 0,
+    "gem5_vortex_gpuLaunches": 0,
+    "gem5_vortex_dmaReads": 0,
+    "gem5_vortex_dmaWrites": 0
+  }
+}

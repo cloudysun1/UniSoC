@@ -1,0 +1,31 @@
+# Local tools, model downloads, and build output
+/tools/
+/out/
+/third_party/*
+/benchmarks/archives/
+/benchmarks/external/
+/benchmarks/models/Qwen3-8B/
+/benchmarks/peripheral/out/
+/benchmarks/smoke/xs/
+/benchmarks/smoke/stream
+/sw/build/
+/rtl/sim/obj_dir/
+/rtl/sim_cpu/obj_dir/
+/.vscode/
+/.agents/
+/.codex/
+/.aws/
+**/__pycache__/
+*.pyc
+*.o
+*.a
+*.so
+*.elf
+*.bin
+*.dump
+*.d
+*.vcd
+*.fst
+*.safetensors
+# PopNet's license restricts redistribution of upstream source and modifications.
+/cmodel/popnet/embedded.patch

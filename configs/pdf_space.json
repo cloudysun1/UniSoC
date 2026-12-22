@@ -1,0 +1,59 @@
+{
+  "source": "DSE_tool_772-1127(1).pdf tables 2-1, 4-1, 6-3",
+  "axes": {
+    "cpu.num_cores": [2, 4, 8, 16],
+    "cpu.clock_hz": [500000000, 1000000000],
+    "cpu.l1i_size": ["32kB", "64kB"],
+    "cpu.l1i_assoc": [4, 8],
+    "cpu.l1d_size": ["32kB", "64kB"],
+    "cpu.l1d_assoc": [4, 8],
+    "cpu.l2_size": ["512kB", "1MB", "2MB", "4MB"],
+    "cpu.l2_assoc": [4, 8, 16],
+    "cpu.l3_size": ["2MB", "4MB", "8MB", "16MB", "32MB", "64MB"],
+    "cpu.l3_assoc": [8, 16],
+    "vortex.num_cores": [1, 2, 4, 8, 14, 18, 20, 23, 28, 32],
+    "vortex.l2_enable": [0, 1],
+    "vortex.l2_size": ["256kB", "384kB", "512kB", "1MB", "1536kB", "2MB", "3MB", "4MB", "6MB", "8MB"],
+    "vortex.l2_assoc": [4, 8, 12, 16, 24, 32],
+    "vortex.register_file_bytes": [8192, 16384, 32768],
+    "noc.topology": ["mesh", "torus", "crossbar", "line"],
+    "noc.routing": ["xy_dor", "yx_dor", "xy_dateline", "direct"],
+    "noc.rows": [1, 2, 3, 4],
+    "noc.cols": [1, 2, 3, 4, 5, 6, 7, 8],
+    "noc.router_payload_bits": [64, 128, 256, 396, 512, 1024, 2048, 4096],
+    "noc.link_bandwidth_bps": [128000000000, 256000000000, 396000000000, 512000000000, 1024000000000, 2048000000000, 4096000000000],
+    "noc.router_fifo_depth": [1, 2, 4, 8, 12, 16],
+    "noc.virtual_channels": [2, 3, 4, 6, 8],
+    "memory.kind": ["ddr4", "lpddr5"],
+    "memory.dram_size": [536870912, 1073741824, 2147483648],
+    "memory.peak_bandwidth_Bps": [12800000000, 16000000000, 25600000000, 51200000000, 64000000000]
+  },
+  "applications": {
+    "dinov3": {
+      "base": {"noc.topology":"mesh", "noc.rows":2, "noc.cols":2, "noc.virtual_channels":3, "noc.router_fifo_depth":12, "memory.dram_size":2147483648, "memory.peak_bandwidth_Bps":12800000000, "vortex.l2_assoc":12},
+      "pool_MiB":128,
+      "manual":{"cpu.num_cores":8, "cpu.l3_size":"2MB", "vortex.num_cores":23, "vortex.l2_size":"384kB", "noc.router_payload_bits":256},
+      "q":{"cpu.num_cores":16, "cpu.l3_size":"4MB", "vortex.num_cores":28, "vortex.l2_size":"1536kB", "noc.router_payload_bits":2048},
+      "ppo":{"cpu.num_cores":16, "cpu.l3_size":"4MB", "vortex.num_cores":28, "vortex.l2_size":"3MB", "noc.router_payload_bits":2048}
+    },
+    "olmoearth": {
+      "base":{"cpu.l3_size":"8MB", "vortex.num_cores":14, "vortex.l2_size":"3MB", "vortex.l2_assoc":12, "noc.topology":"mesh", "noc.rows":2, "noc.cols":2, "noc.virtual_channels":3, "noc.router_fifo_depth":12, "memory.dram_size":1073741824, "memory.peak_bandwidth_Bps":12800000000},
+      "manual":{"cpu.num_cores":1, "noc.router_payload_bits":4096},
+      "q":{"cpu.num_cores":4, "noc.router_payload_bits":2048},
+      "ppo":{"cpu.num_cores":4, "noc.router_payload_bits":1024}
+    },
+    "qwen3": {
+      "base":{"cpu.l1i_size":"64kB", "cpu.l1d_size":"64kB", "cpu.l2_size":"512kB", "vortex.l2_assoc":8, "noc.flit_words":128, "noc.link_bandwidth_bps":128000000000, "memory.dram_size":536870912, "memory.peak_bandwidth_Bps":64000000000},
+      "manual":{"cpu.num_cores":4, "cpu.l3_size":"4MB", "vortex.num_cores":18, "vortex.l2_size":"1MB"},
+      "q":{"cpu.num_cores":2, "cpu.l3_size":"2MB", "vortex.num_cores":20, "vortex.l2_size":"2MB"},
+      "ppo":{"cpu.num_cores":2, "cpu.l3_size":"2MB", "vortex.num_cores":18, "vortex.l2_size":"1MB"}
+    },
+    "remote_sensing": {
+      "base":{"vortex.l2_size":"6MB", "vortex.l2_assoc":32, "noc.topology":"mesh", "noc.rows":2, "noc.cols":2, "noc.router_payload_bits":256, "noc.virtual_channels":3, "noc.router_fifo_depth":12, "noc.link_bandwidth_bps":256000000000, "memory.dram_size":536870912, "memory.peak_bandwidth_Bps":12800000000},
+      "pool_MiB":128,
+      "manual":{"cpu.num_cores":2, "cpu.l3_size":"8MB", "vortex.num_cores":28},
+      "q":{"cpu.num_cores":16, "cpu.l3_size":"16MB", "vortex.num_cores":14},
+      "ppo":{"cpu.num_cores":16, "cpu.l3_size":"16MB", "vortex.num_cores":14}
+    }
+  }
+}

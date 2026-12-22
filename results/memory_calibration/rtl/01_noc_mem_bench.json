@@ -1,0 +1,28 @@
+{
+  "simulator": "verilator_rtl",
+  "workload": "01_noc_mem_bench",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 150.562,
+  "metrics": {
+    "mmio_64reads_cycles": 4755,
+    "seq_32k_wr_cycles": 5367,
+    "seq_32k_rd_cycles": 6667,
+    "dram_528_chase_cycles": 98360,
+    "total_soc_cycles": 156359,
+    "total_noc_req_flits": 1442,
+    "total_noc_rsp_flits": 3845,
+    "total_noc_stall_cycles": 5432,
+    "total_noc_pkt_injected": 2693,
+    "total_dram_rd_reqs": 1199,
+    "total_dram_wr_reqs": 48,
+    "errors": 0,
+    "rtl_sim_cycles": 180244,
+    "rtl_soc_cycles_reg": 180244,
+    "rtl_mem_read_reqs": 1235,
+    "rtl_mem_write_reqs": 48,
+    "rtl_exited": true,
+    "rtl_exit_code": 0
+  },
+  "log": "/data/sunhaotian/SoC/results/memory_calibration/rtl/01_noc_mem_bench_rtl.log"
+}

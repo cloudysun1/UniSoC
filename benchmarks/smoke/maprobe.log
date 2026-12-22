@@ -1,0 +1,46 @@
+make: Entering directory '/data/sunhaotian/SoC/benchmarks/xs-preview/apps/maprobe'
+# Building maprobe [riscv64-xs] with AM_HOME {/data/sunhaotian/SoC/benchmarks/xs-preview}
++ CC common.c
++ CC bitutils.c
++ CC resultmat.c
++ CC latency-test.c
++ CC bandwidth-test.c
++ CC replacement-test.c
++ CC main.c
+# Building lib-klib [riscv64-xs]
+# Building lib-am [riscv64-xs]
++ CC src/cpp.c
++ CC src/stdlib.c
++ CC src/noop/isa/riscv/trm.c
++ AS src/nemu/common/mainargs.S
++ CC src/noop/isa/riscv/perf.c
++ CC src/int64.c
++ CC src/noop/common/uartlite.c
++ CC src/printf.c
++ CC src/noop/common/serial-16550.c
++ CC src/io.c
++ CC src/nemu/isa/riscv/cte.c
++ AS src/nemu/isa/riscv/trap.S
++ CC src/string.c
++ CC src/nemu/isa/riscv/cte64.c
++ AS src/nemu/isa/riscv/mtime.S
++ CC src/atomic.c
++ CC src/nemu/isa/riscv/vme.c
++ CC src/xs/common/ioe.c
++ CC src/noop/common/input.c
++ CC src/noop/common/timer.c
++ CC src/noop/isa/riscv/instr.c
++ CC src/xs/isa/riscv/mpe.c
++ CC src/xs/isa/riscv/clint.c
++ CC src/xs/isa/riscv/pmp.c
++ CC src/xs/isa/riscv/plic.c
++ CC src/xs/isa/riscv/pma.c
++ AR -> build/klib-riscv64-xs.a
++ CC src/xs/isa/riscv/cache.c
++ AS src/nemu/isa/riscv/boot/start.S
++ AR -> build/am-riscv64-xs.a
+# Creating binary image [riscv64-xs]
++ LD -> build/maprobe-riscv64-xs.elf
+/data/sunhaotian/SoC/tools/conda-env/bin/riscv64-conda-linux-gnu-ld: warning: /data/sunhaotian/SoC/benchmarks/xs-preview/apps/maprobe/build/maprobe-riscv64-xs.elf has a LOAD segment with RWX permissions
++ OBJCOPY -> build/maprobe-riscv64-xs.bin
+make: Leaving directory '/data/sunhaotian/SoC/benchmarks/xs-preview/apps/maprobe'

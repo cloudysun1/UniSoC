@@ -1,0 +1,25 @@
+{
+  "extra": [],
+  "metrics": {
+    "launch_a_cycles": 30705,
+    "launch_b_cycles": 30730,
+    "launch_c_cycles": 30700,
+    "launch_d_cycles": 30739,
+    "total_soc_cycles": 360374,
+    "errors": 0
+  },
+  "wall_seconds": 5.927,
+  "mode": "fast",
+  "stats": {
+    "gem5_simTicks": 374506000,
+    "gem5_hostSeconds": 4.17,
+    "gem5_cpu_numCycles": 366315,
+    "gem5_cpu_committedInsts": 74329,
+    "gem5_noc_memReads": 1597,
+    "gem5_noc_memWrites": 4612,
+    "gem5_vortex_gpuActiveCycles": 122874,
+    "gem5_vortex_gpuLaunches": 4,
+    "gem5_vortex_dmaReads": 1104,
+    "gem5_vortex_dmaWrites": 4096
+  }
+}

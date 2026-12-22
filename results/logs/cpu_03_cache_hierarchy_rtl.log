@@ -1,0 +1,13 @@
+Core  0's Commit SHA is: 03e7d62e95, dirty: 0
+[BENCH] cpu_03_cache_hierarchy start (KmhV3 L1D/L2/L3/DRAM ladder)
+[METRIC] l1d_hit_cycles=16213
+[METRIC] l2_hit_cycles=23914
+[METRIC] l3_hit_cycles=33050
+[METRIC] dram_miss_cycles=33874
+[METRIC] total_soc_cycles=157249
+[METRIC] errors=0
+[PASS] cpu_03_cache_hierarchy (errors=0)
+
+--- STDERR ---
+[Vcpu_only_top] Preloaded CPU (1392 bytes) at 0x80000000
+[Vcpu_only_top] exited=1 exit_code=0 sim_cycles=163710

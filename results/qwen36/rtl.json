@@ -1,0 +1,26 @@
+{
+  "simulator": "verilator_rtl",
+  "workload": "05_qwen_vtrace",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 1133.178,
+  "metrics": {
+    "gpu_cycles": 942951,
+    "offload_wall_cycles": 947460,
+    "projection_cycles": 964588,
+    "gpu_noc_req_flits": 51284,
+    "gpu_noc_rsp_flits": 100744,
+    "gpu_noc_stall_cycles": 44405,
+    "gpu_noc_pkt_injected": 101345,
+    "gpu_dram_rd_reqs": 37047,
+    "gpu_dram_wr_reqs": 576,
+    "errors": 0,
+    "rtl_sim_cycles": 1072961,
+    "rtl_soc_cycles_reg": 1072961,
+    "rtl_mem_read_reqs": 37253,
+    "rtl_mem_write_reqs": 612,
+    "rtl_exited": true,
+    "rtl_exit_code": 0
+  },
+  "log": "/data/sunhaotian/SoC/results/qwen36/05_qwen_vtrace_rtl.log"
+}

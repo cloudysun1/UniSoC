@@ -1,0 +1,217 @@
+--- a/src/cpu/o3/lsq.hh
++++ b/src/cpu/o3/lsq.hh
+@@ -230,6 +230,16 @@
+         std::vector<mapIter> crossRef;
+         boost::circular_buffer<int> lru_index;
+         boost::circular_buffer<int> free_list;
++        // Optional single-hart XiangShan SBuffer model. Node 1 is the
++        // root. Each bit selects the older of the two child subtrees.
++        bool xsReplace = false;
++        uint64_t olderChild = 0;
++        int pendingTouches[2] = {-1, -1};
++        unsigned pendingCount = 0;
++        unsigned evictWindow = 0;
++        void touchWay(int way);
++        void queueTouch(int way);
++        int selectCandidate() const;
+         std::vector<StoreBufferEntry *> data_vec;
+         std::vector<bool> data_vld;
+         std::vector<int> vld_cnt_vec;
+@@ -242,6 +252,8 @@
+ 
+       public:
+         void setData(std::vector<StoreBufferEntry *> &data_vec);
++        bool replacementReady(unsigned threshold, bool force);
++        void finishReplacement();
+         void setMaxThread(ThreadID max_thread);
+         void setEnableSpMT(bool enable);
+ 	    bool full() const;
+--- a/src/cpu/o3/lsq.cc
++++ b/src/cpu/o3/lsq.cc
+@@ -41,6 +41,8 @@
+ 
+ #include "cpu/o3/lsq.hh"
+ 
++#include <cstdlib>
++
+ #include <algorithm>
+ #include <cassert>
+ #include <csignal>
+@@ -191,6 +193,9 @@
+     int way = data_vec.size();
+     _size = 0;
+     max_size = way;
++    xsReplace = std::getenv("XS_SOC_SBUFFER") != nullptr;
++    fatal_if(xsReplace && (way < 2 || way > 64 || (way & (way - 1))),
++             "XS SBuffer requires 2..64 power-of-two slots");
+     lru_index.set_capacity(way);
+     free_list.set_capacity(way);
+     crossRef.resize(way);
+@@ -205,6 +210,7 @@
+ LSQ::StoreBuffer::setMaxThread(ThreadID _max_thread)
+ {
+     max_thread = _max_thread;
++    fatal_if(xsReplace && max_thread != 1, "XS SBuffer is single-hart");
+     vld_cnt_vec.resize(max_thread, 0);
+ }
+ 
+@@ -293,6 +299,18 @@
+ LSQ::StoreBuffer::getEmpty()
+ {
+     assert(!full());
++    if (xsReplace) {
++        // Prefer the parity with more empty slots; even wins ties.
++        int lowest[2] = {max_size, max_size};
++        int count[2] = {};
++        for (int i : free_list) {
++            ++count[i & 1];
++            lowest[i & 1] = std::min(lowest[i & 1], i);
++        }
++        const int index = lowest[count[1] > count[0]];
++        free_list.erase(std::find(free_list.begin(), free_list.end(), index));
++        return data_vec[index];
++    }
+     uint64_t index = free_list.back();
+     free_list.pop_back();
+     return data_vec[index];
+@@ -314,6 +332,7 @@
+     crossRef[index] = it;
+     data_vld[index] = true;
+     lru_index.push_front(index);
++    queueTouch(index);
+ }
+ 
+ LSQ::StoreBufferEntry *
+@@ -334,12 +353,83 @@
+            lru_index.end());
+     lru_index.erase(std::find(lru_index.begin(), lru_index.end(), index));
+     lru_index.push_front(index);
++    queueTouch(index);
++}
++
++void
++LSQ::StoreBuffer::touchWay(int way)
++{
++    for (int node = (max_size + way); node > 1; node >>= 1) {
++        const uint64_t bit = uint64_t(1) << (node >> 1);
++        olderChild = (node & 1) ? olderChild & ~bit : olderChild | bit;
++    }
++}
++
++void
++LSQ::StoreBuffer::queueTouch(int way)
++{
++    if (!xsReplace)
++        return;
++    // SQ accesses reach the PLRU one edge after slot allocation.
++    if (pendingCount < 2)
++        pendingTouches[pendingCount++] = way;
++    else
++        pendingTouches[1] = way;
++}
++
++bool
++LSQ::StoreBuffer::replacementReady(unsigned threshold, bool force)
++{
++    if (!xsReplace)
++        return unsentSize() > threshold || force;
++    // do_eviction is registered. x_replace can issue for one more
++    // cycle when the threshold falls. Force lowers the watermark by 1.
++    const bool ready = evictWindow != 0;
++    if (unsentSize() + unsigned(force) > threshold || full())
++        evictWindow = 2;
++    else if (evictWindow)
++        --evictWindow;
++    return ready;
++}
++
++void
++LSQ::StoreBuffer::finishReplacement()
++{
++    for (unsigned i = 0; i < pendingCount; ++i)
++        touchWay(pendingTouches[i]);
++    pendingCount = 0;
++}
++
++int
++LSQ::StoreBuffer::selectCandidate() const
++{
++    // Restrict the PLRU walk to unsent entries. A sibling with
++    // eligible entries wins when the preferred subtree is empty.
++    uint64_t mask = 0;
++    for (int i : lru_index)
++        mask |= uint64_t(1) << i;
++    int node = 1;
++    for (int span = max_size / 2; span; span /= 2) {
++        const bool upper = mask >> span;
++        const bool lower = mask & ((uint64_t(1) << span) - 1);
++        const bool high = upper && (!lower || ((olderChild >> node) & 1));
++        node = node * 2 + high;
++        mask = (mask >> (high ? span : 0)) & ((uint64_t(1) << span) - 1);
++    }
++    return node - max_size;
+ }
+ 
+ LSQ::StoreBufferEntry *
+ LSQ::StoreBuffer::getEvict()
+ {
+     assert(lru_index.size() > 0);
++    if (xsReplace) {
++        const int index = selectCandidate();
++        lru_index.erase(std::find(lru_index.begin(), lru_index.end(), index));
++        finishReplacement();
++        touchWay(index);
++        return data_vec[index];
++    }
+     uint64_t index = lru_index.back();
+     lru_index.pop_back();
+     assert(data_vld[index]);
+@@ -389,6 +479,7 @@
+     assert(!entry->vice);
+     entry->vice = vice;
+     data_vld[vice->index] = true;
++    queueTouch(vice->index);
+     assert(entry->tid < max_thread);
+     vld_cnt_vec[entry->tid]++;
+     assert(vld_cnt_vec[entry->tid] <= max_size);
+@@ -1726,6 +1817,7 @@
+     }
+ 
+     storeBufferWriteback();
++    storeBuffer.finishReplacement();
+ 
+ 
+     // Output backpressure is independent from SQ->SBuffer enqueue ready.
+@@ -1839,13 +1931,12 @@
+         can_evict = false;
+     }
+ 
++    bool any_sq_will_full = false;
++    for (ThreadID tid : *activeThreads)
++        any_sq_will_full |= thread[tid].storeBufferSQWillFull();
++    const bool ready = !enableSpMT && storeBuffer.replacementReady(
++        getSbufferEvictThreshold(), any_sq_will_full);
+     if (can_evict && storeBuffer.unsentSize() != 0) {
+-        bool any_sq_will_full = false;
+-        for (ThreadID tid : *activeThreads) {
+-            if (thread[tid].storeBufferSQWillFull()) {
+-                any_sq_will_full = true;
+-            }
+-        }
+ 
+         std::optional<StoreBufferEvictCause> cause;
+         StoreBufferEntry *entry = nullptr;
+@@ -1894,10 +1985,11 @@
+                 }
+             }
+         } else {
+-            if (!entry && storeBuffer.unsentSize() > getSbufferEvictThreshold()) {
++            if (!entry && ready && (!any_sq_will_full ||
++                                    storeBuffer.unsentSize() > getSbufferEvictThreshold())) {
+                 cause = StoreBufferEvictCause::Full;
+                 DPRINTF(StoreBuffer, "sbuffer has reached threshold\n");
+-            } else if (!entry && any_sq_will_full) {
++            } else if (!entry && ready && any_sq_will_full) {
+                 cause = StoreBufferEvictCause::SQFull;
+                 DPRINTF(StoreBuffer, "sbuffer has reached SQ threshold\n");
+             } else if (!entry && getStoreBufferInactiveCycles() >

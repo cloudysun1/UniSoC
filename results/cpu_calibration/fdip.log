@@ -1,0 +1,6 @@
+40704000: system.cpu.icache: createMissPacket: created ReadCleanReq [80000540:8000057f] IF from HardPFReq [80000540:8000057f] IF
+40704000: system.cpu.dcache: handleSnoop: snoop hit for ReadCleanReq [80000540:8000057f] IF, old state is state: e (M) writable: 1 readable: 1 dirty: 1 prefetched: 0 | tag: 0x80000 secure: 0 valid: 1 | set: 0x95 way: 0
+40710000: system.cpu.icache: recvTimingResp: Handling response ReadResp [80000540:8000057f] IF
+138839000: system.cpu.icache: createMissPacket: created ReadCleanReq [80000540:8000057f] IF from HardPFReq [80000540:8000057f] IF
+138839000: system.cpu.dcache: handleSnoop: snoop hit for ReadCleanReq [80000540:8000057f] IF, old state is state: e (M) writable: 1 readable: 1 dirty: 1 prefetched: 0 | tag: 0x80000 secure: 0 valid: 1 | set: 0x95 way: 0
+138843000: system.cpu.icache: recvTimingResp: Handling response ReadResp [80000540:8000057f] IF
