@@ -1,0 +1,41 @@
+{
+  "simulator": "gem5_cmodel",
+  "ddr_egress": "legacy",
+  "workload": "read_copy",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 3.387,
+  "metrics": {
+    "cpu_cycles": 95378,
+    "roi_cycles": 98571,
+    "gpu_cycles": 83497,
+    "errors": 0,
+    "gem5_simTicks": 116530000,
+    "gem5_hostSeconds": 1.55,
+    "gem5_cpu_numCycles": 114483,
+    "gem5_cpu_committedInsts": 8043,
+    "gem5_noc_memReads": 1568,
+    "gem5_noc_memWrites": 512,
+    "gem5_vortex_gpuActiveCycles": 83497,
+    "gem5_vortex_gpuLaunches": 1,
+    "gem5_vortex_dmaReads": 154,
+    "gem5_vortex_dmaWrites": 512
+  },
+  "log": "/data/sunhaotian/SoC/results/confidence/c1g2r1/fast/read_copy_gem5.log",
+  "signature": {
+    "stamp": {
+      "id": "33ece3de6dd3aa9a04f2b2d34494ac46fcd2b57b0decfd6f421caff6c73824cb",
+      "fast": "6188bbfcd110b4253fdb1be4c4fa722c7c2933846b5d813c904f101edf0d1fdb",
+      "rtl": "314ee72f901493f260d0e9c905f2b78e392579127486777975b60a494597b39d",
+      "egress": "legacy"
+    },
+    "workload": {
+      "name": "read_copy",
+      "family": "concurrent",
+      "cpu": "bca244aa254ede671773dca92adbd11cb2e6b40190fa5cdf6c3ed3f3592be9ae",
+      "gpu": "1b0e7dc16533de3f34db0ae69d458b190dfd192295b45408525a83159aacaf9c",
+      "metric": "roi_cycles"
+    },
+    "engine": "fast"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "simulator": "gem5_cmodel",
+  "ddr_egress": "legacy",
+  "workload": "conv",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 2.748,
+  "metrics": {
+    "roi_cycles": 21589,
+    "gpu_cycles": 18865,
+    "errors": 0,
+    "gem5_simTicks": 36917000,
+    "gem5_hostSeconds": 0.69,
+    "gem5_cpu_numCycles": 32822,
+    "gem5_cpu_committedInsts": 6962,
+    "gem5_noc_memReads": 355,
+    "gem5_noc_memWrites": 512,
+    "gem5_vortex_gpuActiveCycles": 18865,
+    "gem5_vortex_gpuLaunches": 1,
+    "gem5_vortex_dmaReads": 142,
+    "gem5_vortex_dmaWrites": 512
+  },
+  "log": "/data/sunhaotian/SoC/results/confidence/c2g3r1/fast/conv_gem5.log",
+  "signature": {
+    "stamp": {
+      "id": "03af43ff92266e029f55135a0e941e81eb0e5f9368b5d0e20c38103537122342",
+      "fast": "adeea52fdb88d3fd9f12d5e624ba5772fc955a2a18af525d203c701abff79bb9",
+      "rtl": "081c4310c7072779238287d0112b8d608adb7ab27b070ecab51c2b3084e3523c",
+      "egress": "legacy"
+    },
+    "workload": {
+      "name": "conv",
+      "family": "GPU compute",
+      "cpu": "a9954e4ff74968c9c3f3140ce63ab7348510cc9a8d8ed3be519b1f44074a3412",
+      "gpu": "aa468b04a6e518e7658ffa2f8bd00f5629c3baf5d2ae4c483fcf0014ec5bd4a9",
+      "metric": "roi_cycles"
+    },
+    "engine": "fast"
+  }
+}

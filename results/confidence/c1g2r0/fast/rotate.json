@@ -1,0 +1,40 @@
+{
+  "simulator": "gem5_cmodel",
+  "ddr_egress": "legacy",
+  "workload": "rotate",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 3.799,
+  "metrics": {
+    "roi_cycles": 14112,
+    "gpu_cycles": 11100,
+    "errors": 0,
+    "gem5_simTicks": 25406000,
+    "gem5_hostSeconds": 0.85,
+    "gem5_cpu_numCycles": 23359,
+    "gem5_cpu_committedInsts": 4071,
+    "gem5_noc_memReads": 174,
+    "gem5_noc_memWrites": 256,
+    "gem5_vortex_gpuActiveCycles": 11100,
+    "gem5_vortex_gpuLaunches": 1,
+    "gem5_vortex_dmaReads": 64,
+    "gem5_vortex_dmaWrites": 256
+  },
+  "log": "/data/sunhaotian/SoC/results/confidence/c1g2r0/fast/rotate_gem5.log",
+  "signature": {
+    "stamp": {
+      "id": "25322e0024c4e38d1e1e3b8007641662bf96d9d98d420d2c17239280a3d23ce9",
+      "fast": "d25885c3c6b0744295d632b1b8a38fb520b13a99d7199af6d5f3d7b8f5dd2a69",
+      "rtl": "e1df9832ad82e5228b7d34ff54208aa8b3e39b18ccaec33bd76133776363de0b",
+      "egress": "legacy"
+    },
+    "workload": {
+      "name": "rotate",
+      "family": "GPU compute",
+      "cpu": "831624dd059a6c0a609631daa39ccf46e49d1ca909747379e44de5de45741ca0",
+      "gpu": "1f302e18cc1ac3488f62f0363dc4dcbe074175a23b82786a3b2433d0df24ab33",
+      "metric": "roi_cycles"
+    },
+    "engine": "fast"
+  }
+}

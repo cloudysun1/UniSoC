@@ -1,0 +1,25 @@
+{
+  "simulator": "verilator_rtl",
+  "workload": "stride",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 231.215,
+  "metrics": {
+    "cpu_cycles": 38042,
+    "gpu_cycles": 38033,
+    "roi_cycles": 40817,
+    "errors": 0,
+    "rtl_sim_cycles": 88940,
+    "rtl_soc_cycles_reg": 88940,
+    "rtl_mem_read_reqs": 509,
+    "rtl_mem_write_reqs": 408,
+    "rtl_exited": true,
+    "rtl_exit_code": 0
+  },
+  "log": "/data/sunhaotian/SoC/results/interface/gpu4/rtl/stride_rtl.log",
+  "arch_id": "ab64027abfde6d84ffe3d6f03c94a87d3ac38e1c612f81d1acbb63b527ce6613",
+  "firmware": {
+    "cpu_bin": "ebb7b5254dd69606d3976b7b551bd97907b8128cd09cb2423b5ed2b6013d9026",
+    "gpu_bin": "346c11f6626ddf0679e9bd7141d7c3f5cd0cfedf06d5aad21d73fb2be5c9ab6a"
+  }
+}

@@ -48,7 +48,7 @@ int main(void) {
 
   noc_snapshot_t solo0, solo1;
   soc_noc_read_snapshot(&solo0);
-  uint64_t solo_t0 = soc_rdcycle();
+  uint64_t solo_t0 = soc_io_rdcycle();
 
   vx_launch_kernel(SOC_GPU_KERNEL_BASE, SOC_GPU_KERNEL_ENTRY,
                    SOC_SHARED_ARG_BASE, 64U, 16U);
@@ -64,7 +64,7 @@ int main(void) {
     }
   }
 
-  uint64_t solo_t1 = soc_rdcycle();
+  uint64_t solo_t1 = soc_io_rdcycle();
   soc_noc_read_snapshot(&solo1);
   soc_l3_flush_shared();
 
@@ -81,7 +81,7 @@ int main(void) {
 
   noc_snapshot_t conc0, conc1;
   soc_noc_read_snapshot(&conc0);
-  uint64_t conc_t0 = soc_rdcycle();
+  uint64_t conc_t0 = soc_io_rdcycle();
 
   vx_launch_kernel(SOC_GPU_KERNEL_BASE, SOC_GPU_KERNEL_ENTRY,
                    SOC_SHARED_ARG_BASE, 64U, 16U);
@@ -98,7 +98,7 @@ int main(void) {
   uint64_t cpu_s1 = soc_rdcycle();
 
   uint64_t conc_gpu_cycles = vx_wait_done();
-  uint64_t conc_t1 = soc_rdcycle();
+  uint64_t conc_t1 = soc_io_rdcycle();
   soc_noc_read_snapshot(&conc1);
   soc_l3_flush_shared();
 

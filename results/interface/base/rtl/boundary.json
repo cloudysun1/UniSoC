@@ -1,0 +1,30 @@
+{
+  "simulator": "verilator_rtl",
+  "workload": "boundary",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 74.545,
+  "metrics": {
+    "raw8": 56,
+    "drain8": 545,
+    "sync8": 649,
+    "done8": 39,
+    "raw18": 181,
+    "drain18": 1133,
+    "sync18": 1312,
+    "done18": 39,
+    "errors": 0,
+    "rtl_sim_cycles": 29006,
+    "rtl_soc_cycles_reg": 29006,
+    "rtl_mem_read_reqs": 44,
+    "rtl_mem_write_reqs": 0,
+    "rtl_exited": true,
+    "rtl_exit_code": 0
+  },
+  "log": "/data/sunhaotian/SoC/results/interface/base/rtl/boundary_rtl.log",
+  "arch_id": "d70817b2d085b6b26c5b4b11a0f900ecff3b61b7dce9b46690aff58bb2fe4821",
+  "firmware": {
+    "cpu_bin": "90c460fa89b447407d4757486aceac393ce345b744efe90c4dd024eb50c9000d",
+    "gpu_bin": "346c11f6626ddf0679e9bd7141d7c3f5cd0cfedf06d5aad21d73fb2be5c9ab6a"
+  }
+}

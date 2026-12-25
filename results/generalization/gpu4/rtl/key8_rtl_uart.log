@@ -1,0 +1,20 @@
+[BENCH] key8 8x4096 FP32
+[QROW] 3198946326
+[QROW] 1035868386
+[QROW] 3218162569
+[QROW] 3213817642
+[QROW] 3189221058
+[QROW] 3216902365
+[QROW] 1060228512
+[QROW] 1036579548
+[METRIC] gpu_cycles=157035
+[METRIC] offload_wall_cycles=161376
+[METRIC] projection_cycles=176424
+[METRIC] gpu_noc_req_flits=10793
+[METRIC] gpu_noc_rsp_flits=21106
+[METRIC] gpu_noc_stall_cycles=102764
+[METRIC] gpu_noc_pkt_injected=21259
+[METRIC] gpu_dram_rd_reqs=8291
+[METRIC] gpu_dram_wr_reqs=128
+[METRIC] errors=0
+[PASS] key8

@@ -1,0 +1,40 @@
+{
+  "simulator": "gem5_cmodel",
+  "ddr_egress": "legacy",
+  "workload": "matmul",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 2.592,
+  "metrics": {
+    "roi_cycles": 16164,
+    "gpu_cycles": 13031,
+    "errors": 0,
+    "gem5_simTicks": 27637000,
+    "gem5_hostSeconds": 0.54,
+    "gem5_cpu_numCycles": 25590,
+    "gem5_cpu_committedInsts": 4116,
+    "gem5_noc_memReads": 309,
+    "gem5_noc_memWrites": 256,
+    "gem5_vortex_gpuActiveCycles": 13031,
+    "gem5_vortex_gpuLaunches": 1,
+    "gem5_vortex_dmaReads": 200,
+    "gem5_vortex_dmaWrites": 256
+  },
+  "log": "/data/sunhaotian/SoC/results/confidence/c1g2r1/fast/matmul_gem5.log",
+  "signature": {
+    "stamp": {
+      "id": "33ece3de6dd3aa9a04f2b2d34494ac46fcd2b57b0decfd6f421caff6c73824cb",
+      "fast": "6188bbfcd110b4253fdb1be4c4fa722c7c2933846b5d813c904f101edf0d1fdb",
+      "rtl": "314ee72f901493f260d0e9c905f2b78e392579127486777975b60a494597b39d",
+      "egress": "legacy"
+    },
+    "workload": {
+      "name": "matmul",
+      "family": "GPU compute",
+      "cpu": "61f8aab2dc009c60701872a23cb8d88486399fe61c32b77f0e204c7b78756f1a",
+      "gpu": "ec78299a1b84bdcbb361eb8c4674736ea18f2feb3c2cab08cdcc94202b31c33e",
+      "metric": "roi_cycles"
+    },
+    "engine": "fast"
+  }
+}

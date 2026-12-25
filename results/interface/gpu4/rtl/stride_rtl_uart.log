@@ -1,0 +1,5 @@
+[METRIC] cpu_cycles=38042
+[METRIC] gpu_cycles=38033
+[METRIC] roi_cycles=40817
+[METRIC] errors=0
+[PASS] stride

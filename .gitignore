@@ -29,3 +29,7 @@
 *.safetensors
 # PopNet's license restricts redistribution of upstream source and modifications.
 /cmodel/popnet/embedded.patch
+
+# Keep paired results and firmware logs, omit bulky per-run gem5 dumps.
+/results/generalization/**/*_m5out/
+/results/interface/**/*_m5out/

@@ -1,0 +1,6 @@
+[METRIC] cold_cycles=122421
+[METRIC] warm_cycles=7707
+[METRIC] roi_cycles=130128
+[METRIC] total_soc_cycles=135176
+[METRIC] errors=0
+[PASS] chase

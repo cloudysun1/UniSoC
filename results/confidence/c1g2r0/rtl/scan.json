@@ -1,0 +1,35 @@
+{
+  "simulator": "verilator_rtl",
+  "workload": "scan",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 509.769,
+  "metrics": {
+    "roi_cycles": 16142,
+    "check": 129091875,
+    "errors": 0,
+    "rtl_sim_cycles": 27044,
+    "rtl_soc_cycles_reg": 27044,
+    "rtl_mem_read_reqs": 739,
+    "rtl_mem_write_reqs": 0,
+    "rtl_exited": true,
+    "rtl_exit_code": 0
+  },
+  "log": "/data/sunhaotian/SoC/results/confidence/c1g2r0/rtl/scan_rtl.log",
+  "signature": {
+    "stamp": {
+      "id": "25322e0024c4e38d1e1e3b8007641662bf96d9d98d420d2c17239280a3d23ce9",
+      "fast": "d25885c3c6b0744295d632b1b8a38fb520b13a99d7199af6d5f3d7b8f5dd2a69",
+      "rtl": "e1df9832ad82e5228b7d34ff54208aa8b3e39b18ccaec33bd76133776363de0b",
+      "egress": "legacy"
+    },
+    "workload": {
+      "name": "scan",
+      "family": "CPU memory",
+      "cpu": "496a411fb02e6abbb0232746b0caa37909bce3afe2115156accb81f410e8c144",
+      "gpu": null,
+      "metric": "roi_cycles"
+    },
+    "engine": "rtl"
+  }
+}

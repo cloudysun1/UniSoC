@@ -1,0 +1,170 @@
+[
+  {
+    "name": "integer",
+    "family": "CPU compute",
+    "cpu": "36a15c9a03d3650b6e0ae8e24eec4ec32daf4bfeae614c597e5f161095e72bbf",
+    "gpu": null,
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "divide",
+    "family": "CPU compute",
+    "cpu": "63378f494511148d9da235bb395482cca7c71141dc032270f7201a0a8b3e92dd",
+    "gpu": null,
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "branch",
+    "family": "CPU compute",
+    "cpu": "ee858daac4f26c2eafb48be901cf1da42e0d30b972d96c3ba5179992f158e2b8",
+    "gpu": null,
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "dot",
+    "family": "CPU compute",
+    "cpu": "e7994af27ab0e9673d6ab5e11a690e3bf0f43eaaef7c3c2df6e5e9c6ab305e36",
+    "gpu": null,
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "cold",
+    "family": "CPU memory",
+    "cpu": "27ebcc2a13956c7171a3366dfcbb32fd7f4163545741e072bdf070b2bce6671a",
+    "gpu": null,
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "hot",
+    "family": "CPU memory",
+    "cpu": "cb46d4fe7b0a55020a2267d73ba80f096a63d853b0357dad0bc5c171589b698d",
+    "gpu": null,
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "scan",
+    "family": "CPU memory",
+    "cpu": "496a411fb02e6abbb0232746b0caa37909bce3afe2115156accb81f410e8c144",
+    "gpu": null,
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "store",
+    "family": "CPU memory",
+    "cpu": "970189d554f342164ae1c98fa07623992c5a88cb52d841a8b0a530c70932871c",
+    "gpu": null,
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "copy",
+    "family": "GPU data",
+    "cpu": "05b05faf0a651e8bef14827e05bb597c7307267153bd9e6cf9290ec4ec0e6d4c",
+    "gpu": "1b0e7dc16533de3f34db0ae69d458b190dfd192295b45408525a83159aacaf9c",
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "transpose",
+    "family": "GPU data",
+    "cpu": "141404b4a28dec54531a04646a29e5449e1df7554ea40dafbd0846fe35c45dac",
+    "gpu": "cb8209d8800217a49c0f4016b9115e65d61e8b8dd0927e1d6e74d8776f06f270",
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "gather",
+    "family": "GPU data",
+    "cpu": "3c58edbb7b96336e998e7370165cfd435e059680d2bae93365dfe9edd8ddda9f",
+    "gpu": "f2d60e6149521a910da2ef2498c350bfbbd9ed49150e41852e3f4b1ec2f20f9b",
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "triad",
+    "family": "GPU data",
+    "cpu": "6371b0ce97076f807cc2a762dbedd5b0a7f36324ccc5a2437334830b40c917a1",
+    "gpu": "9821c1029fb4e9fd0e77918af3bf6dea1f30fa56da86c76e502610c7564de67a",
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "fma",
+    "family": "GPU compute",
+    "cpu": "7a24cca8ccf46c153f42301fa355c0f0df8308f83657981b1d0ab047f5fe577e",
+    "gpu": "4f5de528e7a6ed86a77a5aa3ac0e6da05cff032641e13188d3050ac3404eaa17",
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "matmul",
+    "family": "GPU compute",
+    "cpu": "61f8aab2dc009c60701872a23cb8d88486399fe61c32b77f0e204c7b78756f1a",
+    "gpu": "ec78299a1b84bdcbb361eb8c4674736ea18f2feb3c2cab08cdcc94202b31c33e",
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "conv",
+    "family": "GPU compute",
+    "cpu": "a9954e4ff74968c9c3f3140ce63ab7348510cc9a8d8ed3be519b1f44074a3412",
+    "gpu": "aa468b04a6e518e7658ffa2f8bd00f5629c3baf5d2ae4c483fcf0014ec5bd4a9",
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "rotate",
+    "family": "GPU compute",
+    "cpu": "831624dd059a6c0a609631daa39ccf46e49d1ca909747379e44de5de45741ca0",
+    "gpu": "1f302e18cc1ac3488f62f0363dc4dcbe074175a23b82786a3b2433d0df24ab33",
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "read_copy",
+    "family": "concurrent",
+    "cpu": "bca244aa254ede671773dca92adbd11cb2e6b40190fa5cdf6c3ed3f3592be9ae",
+    "gpu": "1b0e7dc16533de3f34db0ae69d458b190dfd192295b45408525a83159aacaf9c",
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "write_gather",
+    "family": "concurrent",
+    "cpu": "1bd5a427d31a4f4a43cb4079fa16ba3bc957014668ce9b1f7c6b7f74e7973e9a",
+    "gpu": "f2d60e6149521a910da2ef2498c350bfbbd9ed49150e41852e3f4b1ec2f20f9b",
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "rw_triad",
+    "family": "concurrent",
+    "cpu": "8213cba0867b922d033dda820ebd9aa9e2820b39b7b93c576b2c0ed6352f8300",
+    "gpu": "9821c1029fb4e9fd0e77918af3bf6dea1f30fa56da86c76e502610c7564de67a",
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "walk_matmul",
+    "family": "concurrent",
+    "cpu": "8f295024ea1035e9572a472fc5c82d2448d3f0f81b8d46258a96cb16f7dbd52a",
+    "gpu": "ec78299a1b84bdcbb361eb8c4674736ea18f2feb3c2cab08cdcc94202b31c33e",
+    "metric": "roi_cycles"
+  },
+  {
+    "name": "q03",
+    "family": "Qwen slice",
+    "cpu": "cd200c744028077838615d421b9706ccfd78125393da0144ebe40d9233a26b21",
+    "gpu": "26711ba7364f210c43833300412b7ce00ef147dba8c48c97267e523e1ac2f679",
+    "metric": "projection_cycles"
+  },
+  {
+    "name": "k14",
+    "family": "Qwen slice",
+    "cpu": "9792654e282f34eb43374670e484b855815b22b5652e47158732b3012df4d0e1",
+    "gpu": "c22c5d8bc0b460f78b31c58a9662a34e97e00ac7d8764ec4784cb87f5e296fec",
+    "metric": "projection_cycles"
+  },
+  {
+    "name": "v23",
+    "family": "Qwen slice",
+    "cpu": "7f3113ffec00bb1a172c5fd0a965ab5b857c7e31011d7b3c660a12ec32578486",
+    "gpu": "43397e3ac168473ad47d996da652d7e0e1da879a204fbe7da59d1bb632038285",
+    "metric": "projection_cycles"
+  },
+  {
+    "name": "q31",
+    "family": "Qwen slice",
+    "cpu": "c36a7bfafcca7cea950e05c76936c39d2f03dcfef347454dbebf7a52599e551e",
+    "gpu": "1314c169d50223716853848ef118267362c498fc8e59afc94a51dca1b4b4dd84",
+    "metric": "projection_cycles"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "simulator": "verilator_rtl",
+  "workload": "matmul",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 406.092,
+  "metrics": {
+    "roi_cycles": 15399,
+    "gpu_cycles": 12196,
+    "errors": 0,
+    "rtl_sim_cycles": 33343,
+    "rtl_soc_cycles_reg": 33343,
+    "rtl_mem_read_reqs": 296,
+    "rtl_mem_write_reqs": 256,
+    "rtl_exited": true,
+    "rtl_exit_code": 0
+  },
+  "log": "/data/sunhaotian/SoC/results/confidence/c0g2r0/rtl/matmul_rtl.log",
+  "signature": {
+    "stamp": {
+      "id": "316084683e3982c8b6cf9516e73033e76889efd61a0c3da681d3c093e5462c96",
+      "fast": "653df8004d1cdd863a5920931e194cd887ac5b00e7945c8946a85c4f9715c49f",
+      "rtl": "1624930e395a198051b0ec9cdd39b749625d8fa5f661ede2c7a02858148f2f8e",
+      "egress": "legacy"
+    },
+    "workload": {
+      "name": "matmul",
+      "family": "GPU compute",
+      "cpu": "61f8aab2dc009c60701872a23cb8d88486399fe61c32b77f0e204c7b78756f1a",
+      "gpu": "ec78299a1b84bdcbb361eb8c4674736ea18f2feb3c2cab08cdcc94202b31c33e",
+      "metric": "roi_cycles"
+    },
+    "engine": "rtl"
+  }
+}

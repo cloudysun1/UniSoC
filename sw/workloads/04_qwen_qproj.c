@@ -12,10 +12,10 @@ int main(void) {
     soc_l3_flush_shared();
     noc_snapshot_t s0, s1;
     soc_noc_read_snapshot(&s0);
-    uint64_t start = soc_rdcycle();
+    uint64_t start = soc_io_rdcycle();
     vx_launch_kernel(SOC_GPU_KERNEL_BASE, SOC_GPU_KERNEL_ENTRY, SOC_SHARED_ARG_BASE, QROWS, 16);
     uint64_t gpu = vx_wait_done();
-    uint64_t done = soc_rdcycle();
+    uint64_t done = soc_io_rdcycle();
     soc_noc_read_snapshot(&s1);
     soc_l3_flush_shared();
     float outputs[QROWS];

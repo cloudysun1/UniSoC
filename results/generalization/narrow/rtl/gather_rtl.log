@@ -1,0 +1,17 @@
+Core  0's Commit SHA is: 03e7d62e95, dirty: 0
+[METRIC] gpu_cycles=28836
+[METRIC] roi_cycles=33366
+[METRIC] total_soc_cycles=107027
+[METRIC] gpu_noc_req_flits=2903
+[METRIC] gpu_noc_rsp_flits=2640
+[METRIC] gpu_noc_stall_cycles=16302
+[METRIC] gpu_noc_pkt_injected=3689
+[METRIC] gpu_dram_rd_reqs=405
+[METRIC] gpu_dram_wr_reqs=1024
+[METRIC] errors=0
+[PASS] gather
+
+--- STDERR ---
+[Vsoc_top] Preloaded CPU (2448 bytes) at 0x80000000
+[Vsoc_top] Preloaded GPU (432 bytes) at 0x81000000
+[Vsoc_top] exited=1 exit_code=0 sim_cycles=134284

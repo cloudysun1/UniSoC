@@ -1,0 +1,18 @@
+Core  0's Commit SHA is: 03e7d62e95, dirty: 0
+[BENCH] 02_vortex_vecadd start (N=1024)
+[METRIC] gpu_cycles=24869
+[METRIC] offload_wall_cycles=29255
+[METRIC] total_soc_cycles=92024
+[METRIC] gpu_noc_req_flits=2744
+[METRIC] gpu_noc_rsp_flits=2327
+[METRIC] gpu_noc_stall_cycles=12635
+[METRIC] gpu_noc_pkt_injected=3373
+[METRIC] gpu_dram_rd_reqs=278
+[METRIC] gpu_dram_wr_reqs=1024
+[METRIC] errors=0
+[PASS] 02_vortex_vecadd (errors=0)
+
+--- STDERR ---
+[Vsoc_top] Preloaded CPU (3056 bytes) at 0x80000000
+[Vsoc_top] Preloaded GPU (416 bytes) at 0x81000000
+[Vsoc_top] exited=1 exit_code=0 sim_cycles=115076

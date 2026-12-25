@@ -1,0 +1,10 @@
+[METRIC] raw8=56
+[METRIC] drain8=545
+[METRIC] sync8=649
+[METRIC] done8=39
+[METRIC] raw18=181
+[METRIC] drain18=1133
+[METRIC] sync18=1312
+[METRIC] done18=39
+[METRIC] errors=0
+[PASS] boundary

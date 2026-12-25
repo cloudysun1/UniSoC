@@ -1,0 +1,138 @@
+Global frequency set at 1000000000000 ticks per second
+Dispatch Grouping: No_OpClass IntDiv VectorConfig 
+Dispatch Grouping: IntAlu 
+Dispatch Grouping: IntBr 
+Dispatch Grouping: IntJp 
+Dispatch Grouping: IntMult 
+Dispatch Grouping: Int2Fp 
+Dispatch Grouping: StoreData 
+Dispatch Grouping: FloatAdd FloatMult FloatMultAcc FloatMisc 
+Dispatch Grouping: FloatDiv FloatSqrt 
+Dispatch Grouping: FloatCmp FloatCvt FloatMv 
+Dispatch Grouping: IprAccess InstPrefetch 
+Dispatch Grouping: MemRead FloatMemRead VectorUnitStrideLoad VectorSegUnitStrideLoad VectorUnitStrideMaskLoad VectorSegUnitStrideMaskLoad VectorStridedLoad VectorSegStridedLoad VectorIndexedLoad VectorSegIndexedLoad VectorUnitStrideFaultOnlyFirstLoad VectorWholeRegisterLoad 
+Dispatch Grouping: MemWrite FloatMemWrite MemAtomic VectorUnitStrideStore VectorSegUnitStrideStore VectorUnitStrideMaskStore VectorStridedStore VectorIndexedStore VectorWholeRegisterStore 
+Dispatch Grouping: VectorIntegerArith VectorIntegerReduce VectorIntegerExtension 
+Dispatch Grouping: VectorFloatArith VectorFloatReduce 
+Dispatch Grouping: VectorFloatConvert VectorMisc 
+      0: system.rtc: Real-time clock set to Sun Jan  1 00:00:00 2012
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version [DEVELOP-FOR-22.1]
+gem5 compiled Dec 21 2026 16:25:09
+gem5 started Dec 23 2026 18:32:38
+gem5 executing on SERVER-213, pid 63
+command line: /data/sunhaotian/SoC/third_party/XS-GEM5/build/RISCV/gem5.opt -d /data/sunhaotian/SoC/results/interface/cpu128/after/gemm_m5out /data/sunhaotian/SoC/cmodel/configs/xs_vortex_soc.py --cpu-bin /data/sunhaotian/SoC/out/generalization/fw/gemm.bin --max-cycles 1800000 --arch-dir /data/sunhaotian/SoC/out/interface/cpu128 --gpu-bin /data/sunhaotian/SoC/out/generalization/fw/gemm_kernel.bin
+
+info: Standard input is not a terminal, disabling listeners.
+[<m5.params.AddrRange object at 0x7deaef119570>]
+Checkpoint mode: Using standard FS mode with normal MMU translation
+Simulating single core without RVV, demanding GCPT restorer size of 0x700.
+Using raw bbl /data/sunhaotian/SoC/out/generalization/fw/gemm.bin
+Attach 1 decoders to thread with addr: <orphan System>.cpu.decoder
+Create threads for test sys cpu (XiangshanCore)
+create_prefetcher at l2: PrefetcherForwarder
+create_prefetcher at l2: PrefetcherForwarder
+create_prefetcher at l2: PrefetcherForwarder
+create_prefetcher at l2: PrefetcherForwarder
+create_prefetcher at l2_wrapper: L2CompositeWithWorkerPrefetcher
+create_prefetcher at l3: WorkerPrefetcher
+create_prefetcher at l1i: FDIPPrefetcher
+create_prefetcher at l1d: XSCompositePrefetcher
+Finish memory system configuration
+Disable regfile arbitration
+Registering probe listeners for BaseO3CPU system.cpu
+Registering probe listeners for Prefetcher system.cpu.dcache.prefetcher
+system.cpu.dcache.prefetcher addTLB system.cpu.mmu.dtb
+system.cpu.dcache.prefetcher addHintDownStream system.l2_wrappers.prefetcher
+Registering probe listeners for Prefetcher system.cpu.dcache.prefetcher.berti
+Registering probe listeners for Prefetcher system.cpu.dcache.prefetcher.bop_large
+Registering probe listeners for Prefetcher system.cpu.dcache.prefetcher.bop_learned
+Registering probe listeners for Prefetcher system.cpu.dcache.prefetcher.bop_small
+Registering probe listeners for Prefetcher system.cpu.dcache.prefetcher.cmc
+Registering probe listeners for Prefetcher system.cpu.dcache.prefetcher.ipcp
+Registering probe listeners for Prefetcher system.cpu.dcache.prefetcher.lldp
+Registering probe listeners for Prefetcher system.cpu.dcache.prefetcher.opt
+Registering probe listeners for Prefetcher system.cpu.dcache.prefetcher.spp
+Registering probe listeners for Prefetcher system.cpu.dcache.prefetcher.sstride
+Registering probe listeners for Prefetcher system.cpu.dcache.prefetcher.xsstream
+Registering probe listeners for Prefetcher system.cpu.icache.prefetcher
+system.cpu.icache.prefetcher addTLB system.cpu.mmu.itb
+Registering inner cache accessors for L2CacheWrapper system.l2_wrappers
+Registering probe listeners for Prefetcher system.l2_wrappers.prefetcher
+system.l2_wrappers.prefetcher addTLB system.cpu.mmu.dtb
+system.l2_wrappers.prefetcher addHintDownStream system.l3.prefetcher
+Registering probe listeners for Prefetcher system.l2_wrappers.prefetcher.bop_large
+Registering probe listeners for Prefetcher system.l2_wrappers.prefetcher.bop_small
+Registering probe listeners for Prefetcher system.l2_wrappers.prefetcher.cdp
+Registering probe listeners for Prefetcher system.l2_wrappers.prefetcher.cmc
+Registering probe listeners for Prefetcher system.l2_wrappers.prefetcher.despacito_stream
+Registering probe listeners for Prefetcher system.l2_wrappers.prefetcher.lldp
+Registering inner cache accessor for L2CacheSlice system.l2_wrappers.slices0
+Registering probe listeners for Prefetcher system.l2_wrappers.slices0.inner_cache.prefetcher
+system.l2_wrappers.slices0.inner_cache.prefetcher addTLB system.cpu.mmu.dtb
+Registering inner cache accessor for L2CacheSlice system.l2_wrappers.slices1
+Registering probe listeners for Prefetcher system.l2_wrappers.slices1.inner_cache.prefetcher
+system.l2_wrappers.slices1.inner_cache.prefetcher addTLB system.cpu.mmu.dtb
+Registering inner cache accessor for L2CacheSlice system.l2_wrappers.slices2
+Registering probe listeners for Prefetcher system.l2_wrappers.slices2.inner_cache.prefetcher
+system.l2_wrappers.slices2.inner_cache.prefetcher addTLB system.cpu.mmu.dtb
+Registering inner cache accessor for L2CacheSlice system.l2_wrappers.slices3
+Registering probe listeners for Prefetcher system.l2_wrappers.slices3.inner_cache.prefetcher
+system.l2_wrappers.slices3.inner_cache.prefetcher addTLB system.cpu.mmu.dtb
+Registering probe listeners for Prefetcher system.l3.prefetcher
+[XS-Vortex-SoC] Starting simulation (max_cycles=1800000)
+[METRIC] gpu_cycles=20284
+[METRIC] roi_cycles=23307
+[METRIC] total_soc_cycles=100068
+[METRIC] gpu_noc_req_flits=1039
+[METRIC] gpu_noc_rsp_flits=1239
+[METRIC] gpu_noc_stall_cycles=1835
+[METRIC] gpu_noc_pkt_injected=1518
+[METRIC] gpu_dram_rd_reqs=210
+[METRIC] gpu_dram_wr_reqs=256
+[METRIC] errors=0
+[PASS] gemm
+[GEM5_EXIT] cause='SoC SIM_EXIT' code=0 ticks=122242000 cycles=122242
+
+--- STDERR ---
+warn: rounding error > tolerance
+    29.103830 rounded to 29
+warn: rounding error > tolerance
+    29.103830 rounded to 29
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+warn: rounding error > tolerance
+    29.103830 rounded to 29
+build/RISCV/arch/riscv/bare_metal/fs_workload.cc:61: info: No bootload provided, because using XS GCPT, reset to 0x80000000
+build/RISCV/base/statistics.hh:281: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+build/RISCV/base/statistics.hh:281: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+build/RISCV/cpu/pred/btb/btb_tage.cc:145: warn: BTBTAGE: Bank simulation works better with updateOnRead=true
+build/RISCV/base/stats/storage.hh:279: warn: Bucket size (20) does not divide range [1:64] into equal-sized buckets. Rounding up.
+build/RISCV/cpu/o3/issue_queue.cc:1947: warn: No config for opClass: IprAccess
+build/RISCV/cpu/o3/issue_queue.cc:1947: warn: No config for opClass: InstPrefetch
+build/RISCV/cpu/base.cc:256: warn: Difftest is disabled
+build/RISCV/base/stats/storage.hh:279: warn: Bucket size (16) does not divide range [1:128] into equal-sized buckets. Rounding up.
+build/RISCV/base/stats/storage.hh:279: warn: Bucket size (5) does not divide range [11:100] into equal-sized buckets. Rounding up.
+build/RISCV/base/stats/storage.hh:279: warn: Bucket size (10) does not divide range [1:100] into equal-sized buckets. Rounding up.
+build/RISCV/base/stats/storage.hh:279: warn: Bucket size (10) does not divide range [1:100] into equal-sized buckets. Rounding up.
+build/RISCV/base/stats/storage.hh:279: warn: Bucket size (8) does not divide range [1:128] into equal-sized buckets. Rounding up.
+build/RISCV/base/stats/storage.hh:279: warn: Bucket size (4) does not divide range [1:64] into equal-sized buckets. Rounding up.
+build/RISCV/base/stats/storage.hh:279: warn: Bucket size (20) does not divide range [1:500] into equal-sized buckets. Rounding up.
+build/RISCV/base/stats/storage.hh:279: warn: Bucket size (20) does not divide range [1:500] into equal-sized buckets. Rounding up.
+build/RISCV/base/stats/storage.hh:279: warn: Bucket size (5) does not divide range [1:160] into equal-sized buckets. Rounding up.
+build/RISCV/base/stats/storage.hh:279: warn: Bucket size (10) does not divide range [1:100] into equal-sized buckets. Rounding up.
+build/RISCV/base/stats/storage.hh:279: warn: Bucket size (8) does not divide range [1:160] into equal-sized buckets. Rounding up.
+build/RISCV/base/stats/storage.hh:279: warn: Bucket size (6) does not divide range [1:256] into equal-sized buckets. Rounding up.
+build/RISCV/cpu/o3/cpu.cc:284: warn: Setting isa ptr of cpu to 0x57d60ea54ea0
+build/RISCV/mem/cache/replacement_policies/tree_plru_rp.cc:108: warn: Number of leaves must be non-zero and a power of 2
+build/RISCV/mem/cache/prefetch/associative_set_impl.hh:45: warn: The number of entries of an AssociativeSet<> must be a power of 2
+build/RISCV/mem/cache/prefetch/associative_set_impl.hh:47: warn: The associativity of an AssociativeSet<> must be a power of 2
+build/RISCV/mem/soc_noc/soc_popnet.cc:48: info: Embedded PopNet: 2x2, XY, 2 VCs, depth 8, 396 bits, combineRCVA=1
+build/RISCV/base/remote_gdb.cc:381: warn: Sockets disabled, not accepting gdb connections
+build/RISCV/mem/soc_noc/soc_popnet.cc:128: info: DDR4 controller: /data/sunhaotian/SoC/out/interface/cpu128/out/memory/base/libddr_fast.so, signature=246bdecd7b9bf767812ff136b16af5ccc053021cfcd1f8d1a0ec0ed9e250af2d
+build/RISCV/dev/vortex_simx/vortex_simx_device.cc:142: info: VortexSimXDevice: preloaded CPU binary '/data/sunhaotian/SoC/out/generalization/fw/gemm.bin' (2576 bytes) at 0x80000000
+build/RISCV/dev/vortex_simx/vortex_simx_device.cc:142: info: VortexSimXDevice: preloaded GPU binary '/data/sunhaotian/SoC/out/generalization/fw/gemm_kernel.bin' (448 bytes) at 0x81000000
+build/RISCV/sim/simulate.cc:194: info: Entering event queue @ 0.  Starting simulation...
+build/RISCV/sim/power_state.cc:105: warn: PowerState: Already in the requested power state, request ignored
+build/RISCV/cpu/o3/issue_queue.cc:559: warn: Tt's should not happen on classic cache, it may be wrong delay of load wake or missed loadcancel in lsq

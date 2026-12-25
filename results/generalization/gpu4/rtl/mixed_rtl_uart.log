@@ -1,0 +1,12 @@
+[METRIC] gpu_cycles=121423
+[METRIC] roi_cycles=144859
+[METRIC] total_soc_cycles=220078
+[METRIC] cpu_stream_cycles=140612
+[METRIC] gpu_noc_req_flits=4376
+[METRIC] gpu_noc_rsp_flits=7147
+[METRIC] gpu_noc_stall_cycles=257242
+[METRIC] gpu_noc_pkt_injected=6630
+[METRIC] gpu_dram_rd_reqs=2244
+[METRIC] gpu_dram_wr_reqs=1024
+[METRIC] errors=0
+[PASS] mixed

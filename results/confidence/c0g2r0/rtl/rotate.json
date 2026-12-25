@@ -1,0 +1,35 @@
+{
+  "simulator": "verilator_rtl",
+  "workload": "rotate",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 379.256,
+  "metrics": {
+    "roi_cycles": 14018,
+    "gpu_cycles": 10821,
+    "errors": 0,
+    "rtl_sim_cycles": 32566,
+    "rtl_soc_cycles_reg": 32566,
+    "rtl_mem_read_reqs": 181,
+    "rtl_mem_write_reqs": 256,
+    "rtl_exited": true,
+    "rtl_exit_code": 0
+  },
+  "log": "/data/sunhaotian/SoC/results/confidence/c0g2r0/rtl/rotate_rtl.log",
+  "signature": {
+    "stamp": {
+      "id": "316084683e3982c8b6cf9516e73033e76889efd61a0c3da681d3c093e5462c96",
+      "fast": "653df8004d1cdd863a5920931e194cd887ac5b00e7945c8946a85c4f9715c49f",
+      "rtl": "1624930e395a198051b0ec9cdd39b749625d8fa5f661ede2c7a02858148f2f8e",
+      "egress": "legacy"
+    },
+    "workload": {
+      "name": "rotate",
+      "family": "GPU compute",
+      "cpu": "831624dd059a6c0a609631daa39ccf46e49d1ca909747379e44de5de45741ca0",
+      "gpu": "1f302e18cc1ac3488f62f0363dc4dcbe074175a23b82786a3b2433d0df24ab33",
+      "metric": "roi_cycles"
+    },
+    "engine": "rtl"
+  }
+}

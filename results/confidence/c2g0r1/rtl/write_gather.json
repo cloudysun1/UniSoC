@@ -1,0 +1,36 @@
+{
+  "simulator": "verilator_rtl",
+  "workload": "write_gather",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 865.464,
+  "metrics": {
+    "cpu_cycles": 16944,
+    "roi_cycles": 31622,
+    "gpu_cycles": 28559,
+    "errors": 0,
+    "rtl_sim_cycles": 50217,
+    "rtl_soc_cycles_reg": 50217,
+    "rtl_mem_read_reqs": 462,
+    "rtl_mem_write_reqs": 512,
+    "rtl_exited": true,
+    "rtl_exit_code": 0
+  },
+  "log": "/data/sunhaotian/SoC/results/confidence/c2g0r1/rtl/write_gather_rtl.log",
+  "signature": {
+    "stamp": {
+      "id": "8e9391d759179889b1e13e24abf356075514fdf579d439d5a859f9b6df35cabd",
+      "fast": "a9c72da59c4e0362663243be5268e7df06ee1dc419daa40a8443e1de8117945c",
+      "rtl": "3e9a7c43a5953c1ce1b3e9661a4fd7f8b500c4e9c23b3e5028048e8284a7ee02",
+      "egress": "legacy"
+    },
+    "workload": {
+      "name": "write_gather",
+      "family": "concurrent",
+      "cpu": "1bd5a427d31a4f4a43cb4079fa16ba3bc957014668ce9b1f7c6b7f74e7973e9a",
+      "gpu": "f2d60e6149521a910da2ef2498c350bfbbd9ed49150e41852e3f4b1ec2f20f9b",
+      "metric": "roi_cycles"
+    },
+    "engine": "rtl"
+  }
+}

@@ -1,0 +1,26 @@
+Core  0's Commit SHA is: 03e7d62e95, dirty: 0
+[BENCH] key8 8x4096 FP32
+[QROW] 3198946326
+[QROW] 1035868386
+[QROW] 3218162569
+[QROW] 3213817642
+[QROW] 3189221058
+[QROW] 3216902365
+[QROW] 1060228512
+[QROW] 1036579548
+[METRIC] gpu_cycles=233310
+[METRIC] offload_wall_cycles=237805
+[METRIC] projection_cycles=252992
+[METRIC] gpu_noc_req_flits=11586
+[METRIC] gpu_noc_rsp_flits=22701
+[METRIC] gpu_noc_stall_cycles=28964
+[METRIC] gpu_noc_pkt_injected=22851
+[METRIC] gpu_dram_rd_reqs=8262
+[METRIC] gpu_dram_wr_reqs=128
+[METRIC] errors=0
+[PASS] key8
+
+--- STDERR ---
+[Vsoc_top] Preloaded CPU (2792 bytes) at 0x80000000
+[Vsoc_top] Preloaded GPU (148256 bytes) at 0x81000000
+[Vsoc_top] exited=1 exit_code=0 sim_cycles=318870

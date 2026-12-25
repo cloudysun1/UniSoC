@@ -1,0 +1,11 @@
+[METRIC] gpu_cycles=26937
+[METRIC] roi_cycles=30058
+[METRIC] total_soc_cycles=99203
+[METRIC] gpu_noc_req_flits=2906
+[METRIC] gpu_noc_rsp_flits=2638
+[METRIC] gpu_noc_stall_cycles=14583
+[METRIC] gpu_noc_pkt_injected=3690
+[METRIC] gpu_dram_rd_reqs=403
+[METRIC] gpu_dram_wr_reqs=1024
+[METRIC] errors=0
+[PASS] gather

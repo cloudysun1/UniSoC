@@ -1,0 +1,24 @@
+{
+  "id": "04a2aa01fcf61380f07b6a04c9b2c20ca0397bb56eedd6f16fc29e8349e5e780",
+  "files": {
+    "configs/arch.mk": "85f5bcd8d9cb19b7e3d0b1fcc071c67c34e8c648b02a4f9917c4c153528ad896",
+    "configs/resolved.json": "746d4c984521d0ed3440b6c2240fa44a32acba73caccab8bc5f7c2d9d3e24926",
+    "rtl/memory/config.json": "a0e43734f826b911e0bc730b982941994f16bfc993026fc35a545b442d4f0c6c",
+    "sw/include/soc_mmap.h": "ee45fa2cfb470798d87611b67053be4ae4345bbe6210df2319e733d568820b90",
+    "sw/build/01_noc_mem_bench.bin": "d4aaabe8a4dd4af16c4795b2de83b4b4f16ec27af2bc95994f65a7f5126d7ba7",
+    "sw/build/02_vortex_vecadd.bin": "ad2d24e5c980d00b19e14f2c04b155ace7158ce42ff3c81282a1bd639cf86db5",
+    "sw/build/vecadd_kernel.bin": "cf45811956640244bcbc294c5a080f1279381bc0f664ae6d68a217197f9d6b03",
+    "sw/build/03_hetero_concurrent.bin": "477a0cae8898b233212531cfa388a695236f612904793d0305144aa6a3627c6d",
+    "sw/build/saxpy_kernel.bin": "3c2c114fdf567c9237dbfd76d53bc6912b6b95f8ee13862e2ad3b34327324e41",
+    "rtl/sim/obj_dir/Vsoc_top": "8bd8ed10054a37e32b4e5616677b778da7762918d9c5a88258d48bf52af18d54",
+    "rtl/sim/obj_dir/Vsoc_top__verFiles.dat": "a5645193bb44c45f71d45271f8b0830f34ef4491786aac3ca8d536dc41f09391",
+    "rtl/constellation/Constellation.sv": "f7ef86637ec41bb02ff7ab34a607937b98c50aa35143ca6436859d5737ab8d09",
+    "rtl/memory/LiteDDR4.v": "006b50a21546957b3f5827f371c1e53901d7344863cd4ab11f598a4fe83eba32",
+    "rtl/memory/ddr_params.svh": "5e94b36771d3c16c90236bb54e58c103390cb24945d1f85a71ee9dfde8ce6381",
+    "rtl/include/soc_arch_pkg.sv": "1b5916576faa9c810576b1c4dfd3fcde8af2cb39c174769cdc1eab1bac7dc8bf",
+    "out/xs/SocPointConfig.scala": "9ec71cade0842195583dfc5e57cf2809af6e8ca33ba26e026cfcee644063e14e"
+  },
+  "shared": {
+    "third_party/XiangShan/build/rtl/XSTop.sv": "826fbc61f771913b2d3acb7d3bc8ed274a7fd37fbed67e8e356b5ff85ce840fa"
+  }
+}

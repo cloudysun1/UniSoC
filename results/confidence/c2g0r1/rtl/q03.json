@@ -1,0 +1,46 @@
+{
+  "simulator": "verilator_rtl",
+  "workload": "q03",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 1499.166,
+  "metrics": {
+    "gpu_cycles": 94455,
+    "offload_wall_cycles": 97597,
+    "projection_cycles": 112277,
+    "gpu_noc_req_flits": 3417,
+    "gpu_noc_rsp_flits": 6674,
+    "gpu_noc_stall_cycles": 6410,
+    "gpu_noc_pkt_injected": 6724,
+    "gpu_dram_rd_reqs": 2077,
+    "gpu_dram_wr_reqs": 32,
+    "errors": 0,
+    "rtl_sim_cycles": 165106,
+    "rtl_soc_cycles_reg": 165106,
+    "rtl_mem_read_reqs": 2148,
+    "rtl_mem_write_reqs": 34,
+    "rtl_exited": true,
+    "rtl_exit_code": 0
+  },
+  "log": "/data/sunhaotian/SoC/results/confidence/c2g0r1/rtl/q03_rtl.log",
+  "signature": {
+    "stamp": {
+      "id": "8e9391d759179889b1e13e24abf356075514fdf579d439d5a859f9b6df35cabd",
+      "fast": "a9c72da59c4e0362663243be5268e7df06ee1dc419daa40a8443e1de8117945c",
+      "rtl": "3e9a7c43a5953c1ce1b3e9661a4fd7f8b500c4e9c23b3e5028048e8284a7ee02",
+      "egress": "legacy"
+    },
+    "workload": {
+      "name": "q03",
+      "family": "Qwen slice",
+      "cpu": "cd200c744028077838615d421b9706ccfd78125393da0144ebe40d9233a26b21",
+      "gpu": "26711ba7364f210c43833300412b7ce00ef147dba8c48c97267e523e1ac2f679",
+      "metric": "projection_cycles"
+    },
+    "engine": "rtl"
+  },
+  "outputs": [
+    "1039552521",
+    "3183730463"
+  ]
+}

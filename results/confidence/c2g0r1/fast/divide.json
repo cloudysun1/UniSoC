@@ -1,0 +1,40 @@
+{
+  "simulator": "gem5_cmodel",
+  "ddr_egress": "legacy",
+  "workload": "divide",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 2.248,
+  "metrics": {
+    "roi_cycles": 23446,
+    "check": 2289817566,
+    "errors": 0,
+    "gem5_simTicks": 34529000,
+    "gem5_hostSeconds": 0.45,
+    "gem5_cpu_numCycles": 30434,
+    "gem5_cpu_committedInsts": 12970,
+    "gem5_noc_memReads": 27,
+    "gem5_noc_memWrites": 0,
+    "gem5_vortex_gpuActiveCycles": 0,
+    "gem5_vortex_gpuLaunches": 0,
+    "gem5_vortex_dmaReads": 0,
+    "gem5_vortex_dmaWrites": 0
+  },
+  "log": "/data/sunhaotian/SoC/results/confidence/c2g0r1/fast/divide_gem5.log",
+  "signature": {
+    "stamp": {
+      "id": "8e9391d759179889b1e13e24abf356075514fdf579d439d5a859f9b6df35cabd",
+      "fast": "a9c72da59c4e0362663243be5268e7df06ee1dc419daa40a8443e1de8117945c",
+      "rtl": "3e9a7c43a5953c1ce1b3e9661a4fd7f8b500c4e9c23b3e5028048e8284a7ee02",
+      "egress": "legacy"
+    },
+    "workload": {
+      "name": "divide",
+      "family": "CPU compute",
+      "cpu": "63378f494511148d9da235bb395482cca7c71141dc032270f7201a0a8b3e92dd",
+      "gpu": null,
+      "metric": "roi_cycles"
+    },
+    "engine": "fast"
+  }
+}

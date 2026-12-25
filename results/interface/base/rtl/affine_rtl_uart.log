@@ -1,0 +1,4 @@
+[METRIC] gpu_cycles=3672
+[METRIC] roi_cycles=6520
+[METRIC] errors=0
+[PASS] affine

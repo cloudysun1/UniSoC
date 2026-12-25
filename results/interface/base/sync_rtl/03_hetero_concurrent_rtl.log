@@ -1,0 +1,27 @@
+Core  0's Commit SHA is: 03e7d62e95, dirty: 0
+[BENCH] 03_hetero_concurrent start (SAXPY N=1024 + CPU 4096-line DRAM stream)
+[METRIC] solo_gpu_cycles=30712
+[METRIC] solo_wall_cycles=33785
+[METRIC] solo_noc_req_flits=2501
+[METRIC] solo_noc_rsp_flits=1818
+[METRIC] solo_noc_stall_cycles=14123
+[METRIC] solo_noc_pkt_injected=2875
+[METRIC] solo_dram_rd_reqs=279
+[METRIC] solo_dram_wr_reqs=1024
+[METRIC] concurrent_gpu_cycles=88638
+[METRIC] cpu_stream_cycles=329005
+[METRIC] concurrent_total_cycles=331862
+[METRIC] conc_noc_req_flits=11523
+[METRIC] conc_noc_rsp_flits=29032
+[METRIC] conc_noc_stall_cycles=404147
+[METRIC] conc_noc_pkt_injected=20948
+[METRIC] conc_dram_rd_reqs=9407
+[METRIC] conc_dram_wr_reqs=1024
+[METRIC] total_soc_cycles=522337
+[METRIC] errors=0
+[PASS] 03_hetero_concurrent (errors=0)
+
+--- STDERR ---
+[Vsoc_top] Preloaded CPU (3728 bytes) at 0x80000000
+[Vsoc_top] Preloaded GPU (416 bytes) at 0x81000000
+[Vsoc_top] exited=1 exit_code=0 sim_cycles=529747

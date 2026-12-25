@@ -1,0 +1,8 @@
+{
+  "sim_cycles": 153308,
+  "soc_cycles_reg": 153308,
+  "mem_read_reqs": 1039,
+  "mem_write_reqs": 1216,
+  "exited": true,
+  "exit_code": 0
+}

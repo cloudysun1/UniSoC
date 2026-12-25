@@ -1,0 +1,8 @@
+workload,model_best,rtl_best,chosen,top1_regret_pct,top1_tie_worst_pct,top3,top3_regret_pct,same,reversed,tied,gap_over_2,correct_over_2
+02_vortex_vecadd,cpu128,base/xy2,cpu128,0.8104780794747191,0.8104780794747191,cpu128/base/xy2,0.0,13,5,3,15,13
+03_hetero_concurrent,cpu128,base/xy2,cpu128,0.31184072135463925,0.31184072135463925,cpu128/gpu4/base,0.0,15,5,1,17,14
+chase,proof,cpu128,proof,0.5719232077163294,0.5719232077163294,proof/base/xy2,0.013911645593100985,6,9,6,5,5
+gemm,gpu4,gpu4,gpu4,0.0,0.0,gpu4/base/xy2,0.0,18,0,3,15,15
+gather,base/xy2/yx8,base/xy2,base,0.0,0.048416771569681494,base/xy2/yx8,0.0,17,1,3,18,17
+mixed,cpu128,cpu128,cpu128,0.0,0.0,cpu128/narrow/base,0.0,20,0,1,15,15
+key8,gpu4,gpu4,gpu4,0.0,0.0,gpu4/cpu128/base,0.0,18,0,3,11,11

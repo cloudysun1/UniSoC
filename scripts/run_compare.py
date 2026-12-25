@@ -122,6 +122,7 @@ def run_gem5(wl: dict, max_cycles_override: int | None, point=None) -> dict:
     metrics.update(parse_gem5_stats(m5out / "stats.txt"))
     return {
         "simulator": "gem5_cmodel",
+        "ddr_egress": os.getenv("SOC_DDR_EGRESS", "legacy"),
         "workload": name,
         "returncode": proc.returncode,
         "passed": passed,

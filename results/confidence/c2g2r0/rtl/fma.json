@@ -1,0 +1,35 @@
+{
+  "simulator": "verilator_rtl",
+  "workload": "fma",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 474.792,
+  "metrics": {
+    "roi_cycles": 10166,
+    "gpu_cycles": 7186,
+    "errors": 0,
+    "rtl_sim_cycles": 22721,
+    "rtl_soc_cycles_reg": 22721,
+    "rtl_mem_read_reqs": 162,
+    "rtl_mem_write_reqs": 128,
+    "rtl_exited": true,
+    "rtl_exit_code": 0
+  },
+  "log": "/data/sunhaotian/SoC/results/confidence/c2g2r0/rtl/fma_rtl.log",
+  "signature": {
+    "stamp": {
+      "id": "d012700797f83b1a5b09fefa384d84d1526cac4c6fc339b3758306ad5d8ea413",
+      "fast": "09e1c21c601dbcc3d44b09de8b54f72d6aa6fb82b6aa74f264d8df480df85dbe",
+      "rtl": "5656317f7fc709bee1db6bb57907b54b90a2b67dfb7dbf7fe9162208f0dfef06",
+      "egress": "legacy"
+    },
+    "workload": {
+      "name": "fma",
+      "family": "GPU compute",
+      "cpu": "7a24cca8ccf46c153f42301fa355c0f0df8308f83657981b1d0ab047f5fe577e",
+      "gpu": "4f5de528e7a6ed86a77a5aa3ac0e6da05cff032641e13188d3050ac3404eaa17",
+      "metric": "roi_cycles"
+    },
+    "engine": "rtl"
+  }
+}

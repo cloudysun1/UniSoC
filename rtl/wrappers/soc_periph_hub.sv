@@ -52,12 +52,19 @@ module soc_periph_hub
   input  logic [63:0]         stat_mem_read_reqs,
   input  logic [63:0]         stat_mem_write_reqs,
 
+`ifdef SYNTHESIS
+  output logic        uart_tx_valid,
+  output logic [7:0]  uart_tx_data,
+  input  logic        uart_tx_ready,
+`endif
   // Simulation control outputs
   output logic [63:0]         soc_cycle_cnt,
   output logic                sim_exit_req,
   output logic [31:0]         sim_exit_code
 );
+`ifndef SYNTHESIS
   import "DPI-C" function void dpi_uart_putc(input byte ch);
+`endif
 
   // Global SoC cycle counter
   always_ff @(posedge clk or negedge rst_n) begin
@@ -72,7 +79,17 @@ module soc_periph_hub
   logic [AXI_ID_W-1:0]  wr_id_r;
 
   assign s_axi_awready = (wr_state == WR_IDLE);
+`ifdef SYNTHESIS
+  // The sink can stall only writes to the TX byte. Backpressure propagates
+  // to the AXI master, which keeps WDATA and WSTRB stable until acceptance.
+  wire tx_byte = (wr_addr_r >= UART_BASE && wr_addr_r < UART_END) &&
+                 (wr_addr_r[11:3] == 0) && s_axi_wstrb[4];
+  assign uart_tx_data  = s_axi_wdata[39:32];
+  assign uart_tx_valid = (wr_state == WR_DATA) && s_axi_wvalid && tx_byte;
+  assign s_axi_wready  = (wr_state == WR_DATA) && (!tx_byte || uart_tx_ready);
+`else
   assign s_axi_wready  = (wr_state == WR_DATA);
+`endif
   assign s_axi_bvalid  = (wr_state == WR_RESP);
   assign s_axi_bid     = wr_id_r;
   assign s_axi_bresp   = 2'b00;
@@ -94,14 +111,16 @@ module soc_periph_hub
           end
         end
         WR_DATA: begin
-          if (s_axi_wvalid) begin
+          if (s_axi_wvalid && s_axi_wready) begin
             automatic logic [63:0] wval64 = s_axi_wdata[(wr_addr_r[4:3] * 64) +: 64];
             automatic logic [7:0]  wstrb8 = s_axi_wstrb[(wr_addr_r[4:3] * 8) +: 8];
             if (wr_addr_r >= UART_BASE && wr_addr_r < UART_END) begin
               automatic logic [11:0] off = wr_addr_r[11:0];
               if (off[11:3] == 9'd0 && wstrb8[4]) begin
                 // UART TX at +0x004
+`ifndef SYNTHESIS
                 dpi_uart_putc(wval64[39:32]);
+`endif
               end else if ((off & 12'hFF8) == SIM_EXIT_OFF) begin
                 // SIM_EXIT at +0xFF0
                 if (wval64[0]) begin

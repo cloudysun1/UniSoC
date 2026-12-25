@@ -6,6 +6,8 @@
 #include "mess_event.h"
 #include <array>
 #include <algorithm>
+#include <cstdlib>
+#include <cstring>
 #include <memory>
 #include <stdexcept>
 
@@ -330,8 +332,14 @@ class Embedded final : public PopNetwork {
     }
     void externalEgress(unsigned dest) override {
         if (dest>=terminals || inflight) throw logic_error("Invalid external egress");
-        // Serialized converters have their own final-flit staging.
-        external[dest] = ratio==1;
+        // gem5's AXI queue owns the EgressUnit slot. EgressWidthWidget
+        // buffers only the prefix: the last fragment is combinational.
+        // Keep the original serialized endpoint by default until more
+        // independent SoC workloads validate the shared-slot integration.
+        const char *mode = std::getenv("SOC_DDR_EGRESS");
+        if (mode && std::strcmp(mode,"legacy") && std::strcmp(mode,"shared"))
+            throw std::invalid_argument("SOC_DDR_EGRESS must be legacy or shared");
+        external[dest] = ratio==1 || (mode && !std::strcmp(mode,"shared"));
     }
     bool active() const override {
         if (inflight) return true;
@@ -363,7 +371,10 @@ class Embedded final : public PopNetwork {
             wire.in[i]=staging[i];
             wire.in[i].head &= txIndex[i]==0;
             wire.in[i].tail &= txIndex[i]+1==ratio;
-            wire.ready[i]=rxIndex[i]+1<ratio || cycle.ready[i];
+            // If the previous terminal flit is still waiting for AXI,
+            // its last fragment still occupies the physical output. Do
+            // not accept the next prefix until the external slot drains.
+            wire.ready[i]=(!external[i] && rxIndex[i]+1<ratio) || cycle.ready[i];
         }
         stepFabric(wire);
         for (int i=0; i<terminals; ++i) {

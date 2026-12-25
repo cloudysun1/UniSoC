@@ -9,6 +9,12 @@ module soc_top
 (
   input  logic        clk,
   input  logic        rst_n,
+`ifdef SYNTHESIS
+  `include "soc_dfi_ports.svh"
+  output logic        uart_tx_valid,
+  output logic [7:0]  uart_tx_data,
+  input  logic        uart_tx_ready,
+`endif
   output logic        sim_exit_valid,
   output logic [31:0] sim_exit_code,
   output logic [63:0] soc_cycles,
@@ -347,6 +353,9 @@ module soc_top
   soc_periph_hub #(
     .AXI_ID_W(SLV_ID_W)
   ) u_periph_hub (
+`ifdef SYNTHESIS
+    .uart_tx_valid, .uart_tx_data, .uart_tx_ready,
+`endif
     .clk                (clk),
     .rst_n              (rst_n),
     .s_axi_awvalid      (periph_awvalid),
@@ -389,7 +398,12 @@ module soc_top
     .sim_exit_code      (sim_exit_code)
   );
 
-  `ifdef SOC_LEGACY_RAM
+`ifdef SYNTHESIS
+  soc_ddr4_hw #(.AXI_ID_W(SLV_ID_W)) u_ddr4 (
+    .dfi_ce, .dfi_address, .dfi_bank, .dfi_cas_n, .dfi_ras_n, .dfi_we_n,
+    .dfi_cs_n, .dfi_cke, .dfi_odt, .dfi_reset_n, .dfi_wrdata,
+    .dfi_wrdata_en, .dfi_wrdata_mask, .dfi_rddata_en, .dfi_rddata,
+`elsif SOC_LEGACY_RAM
   soc_axi_ram #(
     .AXI_ID_W   (SLV_ID_W),
     .LATENCY_CYC(DRAM_LATENCY),

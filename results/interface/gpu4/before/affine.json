@@ -1,0 +1,28 @@
+{
+  "simulator": "gem5_cmodel",
+  "workload": "affine",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 2.546,
+  "metrics": {
+    "gpu_cycles": 4178,
+    "roi_cycles": 6892,
+    "errors": 0,
+    "gem5_simTicks": 49494000,
+    "gem5_hostSeconds": 0.58,
+    "gem5_cpu_numCycles": 41303,
+    "gem5_cpu_committedInsts": 4942,
+    "gem5_noc_memReads": 120,
+    "gem5_noc_memWrites": 204,
+    "gem5_vortex_gpuActiveCycles": 4178,
+    "gem5_vortex_gpuLaunches": 1,
+    "gem5_vortex_dmaReads": 56,
+    "gem5_vortex_dmaWrites": 192
+  },
+  "log": "/data/sunhaotian/SoC/results/interface/gpu4/before/affine_gem5.log",
+  "arch_id": "ab64027abfde6d84ffe3d6f03c94a87d3ac38e1c612f81d1acbb63b527ce6613",
+  "firmware": {
+    "cpu_bin": "9d9a6cc9575a54a363251400e90c24677a235904c74932e668aeb819f5918186",
+    "gpu_bin": "346c11f6626ddf0679e9bd7141d7c3f5cd0cfedf06d5aad21d73fb2be5c9ab6a"
+  }
+}

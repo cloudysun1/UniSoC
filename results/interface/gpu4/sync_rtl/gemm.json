@@ -1,0 +1,31 @@
+{
+  "simulator": "verilator_rtl",
+  "workload": "gemm",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 420.463,
+  "metrics": {
+    "gpu_cycles": 14029,
+    "roi_cycles": 17159,
+    "total_soc_cycles": 100723,
+    "gpu_noc_req_flits": 1126,
+    "gpu_noc_rsp_flits": 1418,
+    "gpu_noc_stall_cycles": 2475,
+    "gpu_noc_pkt_injected": 1694,
+    "gpu_dram_rd_reqs": 355,
+    "gpu_dram_wr_reqs": 256,
+    "errors": 0,
+    "rtl_sim_cycles": 126108,
+    "rtl_soc_cycles_reg": 126108,
+    "rtl_mem_read_reqs": 493,
+    "rtl_mem_write_reqs": 336,
+    "rtl_exited": true,
+    "rtl_exit_code": 0
+  },
+  "log": "/data/sunhaotian/SoC/results/interface/gpu4/sync_rtl/gemm_rtl.log",
+  "arch_id": "ab64027abfde6d84ffe3d6f03c94a87d3ac38e1c612f81d1acbb63b527ce6613",
+  "firmware": {
+    "cpu_bin": "413ca6f53cde7464569deb48853c77c2119e98433aa952b055684f6b4e9954f1",
+    "gpu_bin": "fbf3930d4f9632d54e343755261bd657fa4db117dc0d2f3d757418d44b1928cf"
+  }
+}

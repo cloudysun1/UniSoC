@@ -1,0 +1,37 @@
+{
+  "simulator": "gem5_cmodel",
+  "workload": "mixed",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 5.772,
+  "metrics": {
+    "gpu_cycles": 145591,
+    "roi_cycles": 152936,
+    "total_soc_cycles": 229927,
+    "cpu_stream_cycles": 149946,
+    "gpu_noc_req_flits": 3993,
+    "gpu_noc_rsp_flits": 6382,
+    "gpu_noc_stall_cycles": 288946,
+    "gpu_noc_pkt_injected": 5890,
+    "gpu_dram_rd_reqs": 1877,
+    "gpu_dram_wr_reqs": 1024,
+    "errors": 0,
+    "gem5_simTicks": 258200000,
+    "gem5_hostSeconds": 3.94,
+    "gem5_cpu_numCycles": 250009,
+    "gem5_cpu_committedInsts": 164706,
+    "gem5_noc_memReads": 2537,
+    "gem5_noc_memWrites": 1216,
+    "gem5_vortex_gpuActiveCycles": 145591,
+    "gem5_vortex_gpuLaunches": 1,
+    "gem5_vortex_dmaReads": 336,
+    "gem5_vortex_dmaWrites": 1024
+  },
+  "log": "/data/sunhaotian/SoC/results/interface/yx8/after/mixed_gem5.log",
+  "popnet_sha": "d913fe699c4e54e23d443af7d7abe9361b980834b0269a6a22844cbbd955b643",
+  "arch_id": "e78d89430cc237ba4400c6a13d4a87f4a0147270e4e85e854f880cc38ad93280",
+  "firmware": {
+    "cpu_bin": "5ee087f178645fbab6a1cd505480cb99a583cfaeac400670dd618f78f618e4c7",
+    "gpu_bin": "5cfa5fedc617b63645c12c9c01f4fed5042b80f836260351bf5226c08cbd6d04"
+  }
+}

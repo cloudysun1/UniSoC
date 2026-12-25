@@ -74,6 +74,14 @@ static inline uint64_t soc_rdcycle(void) {
   return c;
 }
 
+/* On these two CPU implementations a fence drains preceding MMIO before
+ * sampling the offload window. Keep raw rdcycle for instruction probes. */
+static inline uint64_t soc_io_rdcycle(void) {
+  uint64_t c;
+  __asm__ volatile("fence iorw, iorw\n\trdcycle %0" : "=r"(c) :: "memory");
+  return c;
+}
+
 static inline uint64_t soc_periph_cycles(void) {
   return mmio_read64(SOC_UART_BASE + SOC_CYCLE_COUNT_OFF);
 }

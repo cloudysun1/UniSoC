@@ -1,0 +1,250 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SoC · 跨架构与负载验证</title>
+<style>
+body{font:15px/1.6 system-ui,sans-serif;background:#f3f6f8;color:#13283c;margin:4vw auto;padding:0 20px;max-width:1110px}
+h1{font-size:clamp(24px,4vw,36px);letter-spacing:.02em;margin:.2em 0}
+small,p{color:#455b70}small{letter-spacing:.1em}b{color:#005f68}
+section{background:white;padding:20px;border-radius:16px;margin:24px 0;overflow:auto}
+table{width:100%;text-align:right;font-variant-numeric:tabular-nums;border-spacing:4px;white-space:nowrap}
+td,th{padding:.65em;border-radius:5px}th:first-child{text-align:left}th{font-weight:530}
+td{background:#f3f6f8}td:hover{outline:2px solid #283f55}
+label{display:inline-block;padding:5px 14px;border-radius:18px;cursor:pointer;background:#e9eff4;margin:0 6px 8px 0}
+input{position:absolute;opacity:0}input:checked+label{background:#173752;color:white}
+input:focus-visible+label{outline:3px solid #38858b}
+article{display:none}#m0:checked~.m0,#m1:checked~.m1,#m2:checked~.m2{display:block}
+a{color:#006065}h2{font-size:19px;margin:.25em 0}
+</style><body><small>SoC &nbsp; / &nbsp; XS-GEM5 · SimX · PopNet &nbsp; / &nbsp; Verilator</small>
+<h1>跨架构与负载验证</h1>
+目标阶段 MAPE &nbsp; <b>4.49%</b>　新配置 × 新负载 &nbsp; <b>4.85%</b>　共 56 组验证通过
+<section>
+<input type=radio name=mode id=m0 checked><label for=m0>周期误差</label>
+<input type=radio name=mode id=m1 ><label for=m1>CModel 周期</label>
+<input type=radio name=mode id=m2 ><label for=m2>RTL 周期</label>
+<article class=m0><p>蓝色表示低估，橙色表示高估。颜色深度在 ±15% 饱和。悬停查看配对周期。</p><table><tr><th>负载</th><th>base</th><th>xy2</th><th>yx8</th><th>proof</th><th>cpu128</th><th>gpu4</th><th>narrow</th><th>ddr250</th></tr>
+<tr><th>VecAdd</th>
+<td style="background:rgba(41,147,214,0.178)" title="CModel 27,896 · RTL 29,242 · -4.60%">-4.60%</td>
+<td style="background:rgba(41,147,214,0.178)" title="CModel 27,896 · RTL 29,242 · -4.60%">-4.60%</td>
+<td style="background:rgba(41,147,214,0.180)" title="CModel 27,896 · RTL 29,255 · -4.65%">-4.65%</td>
+<td style="background:rgba(41,147,214,0.133)" title="CModel 30,962 · RTL 32,064 · -3.44%">-3.44%</td>
+<td style="background:rgba(41,147,214,0.216)" title="CModel 27,830 · RTL 29,479 · -5.59%">-5.59%</td>
+<td style="background:rgba(41,147,214,0.126)" title="CModel 32,564 · RTL 33,665 · -3.27%">-3.27%</td>
+<td style="background:rgba(41,147,214,0.580)" title="CModel 29,197 · RTL 34,830 · -16.17%">-16.17%</td>
+<td style="background:rgba(41,147,214,0.180)" title="CModel 24,430 · RTL 25,622 · -4.65%">-4.65%</td>
+</tr>
+<tr><th>Stream+SAXPY</th>
+<td style="background:rgba(41,147,214,0.036)" title="CModel 322,160 · RTL 325,166 · -0.92%">-0.92%</td>
+<td style="background:rgba(41,147,214,0.036)" title="CModel 322,160 · RTL 325,166 · -0.92%">-0.92%</td>
+<td style="background:rgba(41,147,214,0.215)" title="CModel 363,521 · RTL 384,900 · -5.55%">-5.55%</td>
+<td style="background:rgba(41,147,214,0.092)" title="CModel 365,245 · RTL 374,136 · -2.38%">-2.38%</td>
+<td style="background:rgba(41,147,214,0.100)" title="CModel 317,735 · RTL 326,180 · -2.59%">-2.59%</td>
+<td style="background:rgba(41,147,214,0.153)" title="CModel 321,369 · RTL 334,646 · -3.97%">-3.97%</td>
+<td style="background:rgba(41,147,214,0.090)" title="CModel 326,910 · RTL 334,688 · -2.32%">-2.32%</td>
+<td style="background:rgba(41,147,214,0.237)" title="CModel 266,888 · RTL 284,344 · -6.14%">-6.14%</td>
+</tr>
+<tr><th>Chase</th>
+<td style="background:rgba(245,147,47,0.137)" title="CModel 133,975 · RTL 129,406 · +3.53%">+3.53%</td>
+<td style="background:rgba(245,147,47,0.137)" title="CModel 133,975 · RTL 129,406 · +3.53%">+3.53%</td>
+<td style="background:rgba(245,147,47,0.137)" title="CModel 133,975 · RTL 129,406 · +3.53%">+3.53%</td>
+<td style="background:rgba(245,147,47,0.113)" title="CModel 133,915 · RTL 130,128 · +2.91%">+2.91%</td>
+<td style="background:rgba(245,147,47,0.142)" title="CModel 134,150 · RTL 129,388 · +3.68%">+3.68%</td>
+<td style="background:rgba(245,147,47,0.137)" title="CModel 133,975 · RTL 129,406 · +3.53%">+3.53%</td>
+<td style="background:rgba(245,147,47,0.052)" title="CModel 134,455 · RTL 132,680 · +1.34%">+1.34%</td>
+<td style="background:rgba(41,147,214,0.033)" title="CModel 119,674 · RTL 120,696 · -0.85%">-0.85%</td>
+</tr>
+<tr><th>GEMM</th>
+<td style="background:rgba(41,147,214,0.226)" title="CModel 22,894 · RTL 24,312 · -5.83%">-5.83%</td>
+<td style="background:rgba(41,147,214,0.226)" title="CModel 22,894 · RTL 24,312 · -5.83%">-5.83%</td>
+<td style="background:rgba(41,147,214,0.226)" title="CModel 22,894 · RTL 24,312 · -5.83%">-5.83%</td>
+<td style="background:rgba(41,147,214,0.108)" title="CModel 38,638 · RTL 39,745 · -2.79%">-2.79%</td>
+<td style="background:rgba(41,147,214,0.203)" title="CModel 23,307 · RTL 24,599 · -5.25%">-5.25%</td>
+<td style="background:rgba(41,147,214,0.434)" title="CModel 16,306 · RTL 18,369 · -11.23%">-11.23%</td>
+<td style="background:rgba(41,147,214,0.096)" title="CModel 24,740 · RTL 25,370 · -2.48%">-2.48%</td>
+<td style="background:rgba(41,147,214,0.200)" title="CModel 22,060 · RTL 23,261 · -5.16%">-5.16%</td>
+</tr>
+<tr><th>Gather</th>
+<td style="background:rgba(41,147,214,0.254)" title="CModel 28,948 · RTL 30,981 · -6.56%">-6.56%</td>
+<td style="background:rgba(41,147,214,0.254)" title="CModel 28,948 · RTL 30,981 · -6.56%">-6.56%</td>
+<td style="background:rgba(41,147,214,0.255)" title="CModel 28,948 · RTL 30,996 · -6.61%">-6.61%</td>
+<td style="background:rgba(41,147,214,0.183)" title="CModel 34,742 · RTL 36,471 · -4.74%">-4.74%</td>
+<td style="background:rgba(41,147,214,0.218)" title="CModel 29,839 · RTL 31,626 · -5.65%">-5.65%</td>
+<td style="background:rgba(245,147,47,0.089)" title="CModel 54,830 · RTL 53,603 · +2.29%">+2.29%</td>
+<td style="background:rgba(41,147,214,0.483)" title="CModel 29,199 · RTL 33,366 · -12.49%">-12.49%</td>
+<td style="background:rgba(41,147,214,0.255)" title="CModel 24,011 · RTL 25,707 · -6.60%">-6.60%</td>
+</tr>
+<tr><th>Mixed</th>
+<td style="background:rgba(41,147,214,0.389)" title="CModel 120,944 · RTL 134,479 · -10.06%">-10.06%</td>
+<td style="background:rgba(41,147,214,0.389)" title="CModel 120,944 · RTL 134,479 · -10.06%">-10.06%</td>
+<td style="background:rgba(41,147,214,0.136)" title="CModel 152,936 · RTL 158,519 · -3.52%">-3.52%</td>
+<td style="background:rgba(41,147,214,0.027)" title="CModel 152,659 · RTL 153,746 · -0.71%">-0.71%</td>
+<td style="background:rgba(41,147,214,0.425)" title="CModel 118,666 · RTL 133,309 · -10.98%">-10.98%</td>
+<td style="background:rgba(41,147,214,0.218)" title="CModel 136,679 · RTL 144,859 · -5.65%">-5.65%</td>
+<td style="background:rgba(41,147,214,0.392)" title="CModel 120,189 · RTL 133,762 · -10.15%">-10.15%</td>
+<td style="background:rgba(41,147,214,0.317)" title="CModel 105,922 · RTL 115,378 · -8.20%">-8.20%</td>
+</tr>
+<tr><th>K8</th>
+<td style="background:rgba(245,147,47,0.001)" title="CModel 248,207 · RTL 248,148 · +0.02%">+0.02%</td>
+<td style="background:rgba(245,147,47,0.001)" title="CModel 248,207 · RTL 248,148 · +0.02%">+0.02%</td>
+<td style="background:rgba(245,147,47,0.001)" title="CModel 248,207 · RTL 248,163 · +0.02%">+0.02%</td>
+<td style="background:rgba(41,147,214,0.010)" title="CModel 443,242 · RTL 444,421 · -0.27%">-0.27%</td>
+<td style="background:rgba(41,147,214,0.005)" title="CModel 247,747 · RTL 248,068 · -0.13%">-0.13%</td>
+<td style="background:rgba(41,147,214,0.005)" title="CModel 176,177 · RTL 176,424 · -0.14%">-0.14%</td>
+<td style="background:rgba(41,147,214,0.011)" title="CModel 252,297 · RTL 252,992 · -0.27%">-0.27%</td>
+<td style="background:rgba(41,147,214,0.036)" title="CModel 223,877 · RTL 225,958 · -0.92%">-0.92%</td>
+</tr>
+</table></article>
+<article class=m1><p>绿色标出各负载的最少周期，含并列。悬停查看配对周期。</p><table><tr><th>负载</th><th>base</th><th>xy2</th><th>yx8</th><th>proof</th><th>cpu128</th><th>gpu4</th><th>narrow</th><th>ddr250</th></tr>
+<tr><th>VecAdd</th>
+<td style="background:#f3f6f8" title="CModel 27,896 · RTL 29,242 · -4.60%">27,896</td>
+<td style="background:#f3f6f8" title="CModel 27,896 · RTL 29,242 · -4.60%">27,896</td>
+<td style="background:#f3f6f8" title="CModel 27,896 · RTL 29,255 · -4.65%">27,896</td>
+<td style="background:#f3f6f8" title="CModel 30,962 · RTL 32,064 · -3.44%">30,962</td>
+<td style="background:#f3f6f8" title="CModel 27,830 · RTL 29,479 · -5.59%">27,830</td>
+<td style="background:#f3f6f8" title="CModel 32,564 · RTL 33,665 · -3.27%">32,564</td>
+<td style="background:#f3f6f8" title="CModel 29,197 · RTL 34,830 · -16.17%">29,197</td>
+<td style="background:#ade6d4" title="CModel 24,430 · RTL 25,622 · -4.65%">24,430</td>
+</tr>
+<tr><th>Stream+SAXPY</th>
+<td style="background:#f3f6f8" title="CModel 322,160 · RTL 325,166 · -0.92%">322,160</td>
+<td style="background:#f3f6f8" title="CModel 322,160 · RTL 325,166 · -0.92%">322,160</td>
+<td style="background:#f3f6f8" title="CModel 363,521 · RTL 384,900 · -5.55%">363,521</td>
+<td style="background:#f3f6f8" title="CModel 365,245 · RTL 374,136 · -2.38%">365,245</td>
+<td style="background:#f3f6f8" title="CModel 317,735 · RTL 326,180 · -2.59%">317,735</td>
+<td style="background:#f3f6f8" title="CModel 321,369 · RTL 334,646 · -3.97%">321,369</td>
+<td style="background:#f3f6f8" title="CModel 326,910 · RTL 334,688 · -2.32%">326,910</td>
+<td style="background:#ade6d4" title="CModel 266,888 · RTL 284,344 · -6.14%">266,888</td>
+</tr>
+<tr><th>Chase</th>
+<td style="background:#f3f6f8" title="CModel 133,975 · RTL 129,406 · +3.53%">133,975</td>
+<td style="background:#f3f6f8" title="CModel 133,975 · RTL 129,406 · +3.53%">133,975</td>
+<td style="background:#f3f6f8" title="CModel 133,975 · RTL 129,406 · +3.53%">133,975</td>
+<td style="background:#f3f6f8" title="CModel 133,915 · RTL 130,128 · +2.91%">133,915</td>
+<td style="background:#f3f6f8" title="CModel 134,150 · RTL 129,388 · +3.68%">134,150</td>
+<td style="background:#f3f6f8" title="CModel 133,975 · RTL 129,406 · +3.53%">133,975</td>
+<td style="background:#f3f6f8" title="CModel 134,455 · RTL 132,680 · +1.34%">134,455</td>
+<td style="background:#ade6d4" title="CModel 119,674 · RTL 120,696 · -0.85%">119,674</td>
+</tr>
+<tr><th>GEMM</th>
+<td style="background:#f3f6f8" title="CModel 22,894 · RTL 24,312 · -5.83%">22,894</td>
+<td style="background:#f3f6f8" title="CModel 22,894 · RTL 24,312 · -5.83%">22,894</td>
+<td style="background:#f3f6f8" title="CModel 22,894 · RTL 24,312 · -5.83%">22,894</td>
+<td style="background:#f3f6f8" title="CModel 38,638 · RTL 39,745 · -2.79%">38,638</td>
+<td style="background:#f3f6f8" title="CModel 23,307 · RTL 24,599 · -5.25%">23,307</td>
+<td style="background:#ade6d4" title="CModel 16,306 · RTL 18,369 · -11.23%">16,306</td>
+<td style="background:#f3f6f8" title="CModel 24,740 · RTL 25,370 · -2.48%">24,740</td>
+<td style="background:#f3f6f8" title="CModel 22,060 · RTL 23,261 · -5.16%">22,060</td>
+</tr>
+<tr><th>Gather</th>
+<td style="background:#f3f6f8" title="CModel 28,948 · RTL 30,981 · -6.56%">28,948</td>
+<td style="background:#f3f6f8" title="CModel 28,948 · RTL 30,981 · -6.56%">28,948</td>
+<td style="background:#f3f6f8" title="CModel 28,948 · RTL 30,996 · -6.61%">28,948</td>
+<td style="background:#f3f6f8" title="CModel 34,742 · RTL 36,471 · -4.74%">34,742</td>
+<td style="background:#f3f6f8" title="CModel 29,839 · RTL 31,626 · -5.65%">29,839</td>
+<td style="background:#f3f6f8" title="CModel 54,830 · RTL 53,603 · +2.29%">54,830</td>
+<td style="background:#f3f6f8" title="CModel 29,199 · RTL 33,366 · -12.49%">29,199</td>
+<td style="background:#ade6d4" title="CModel 24,011 · RTL 25,707 · -6.60%">24,011</td>
+</tr>
+<tr><th>Mixed</th>
+<td style="background:#f3f6f8" title="CModel 120,944 · RTL 134,479 · -10.06%">120,944</td>
+<td style="background:#f3f6f8" title="CModel 120,944 · RTL 134,479 · -10.06%">120,944</td>
+<td style="background:#f3f6f8" title="CModel 152,936 · RTL 158,519 · -3.52%">152,936</td>
+<td style="background:#f3f6f8" title="CModel 152,659 · RTL 153,746 · -0.71%">152,659</td>
+<td style="background:#f3f6f8" title="CModel 118,666 · RTL 133,309 · -10.98%">118,666</td>
+<td style="background:#f3f6f8" title="CModel 136,679 · RTL 144,859 · -5.65%">136,679</td>
+<td style="background:#f3f6f8" title="CModel 120,189 · RTL 133,762 · -10.15%">120,189</td>
+<td style="background:#ade6d4" title="CModel 105,922 · RTL 115,378 · -8.20%">105,922</td>
+</tr>
+<tr><th>K8</th>
+<td style="background:#f3f6f8" title="CModel 248,207 · RTL 248,148 · +0.02%">248,207</td>
+<td style="background:#f3f6f8" title="CModel 248,207 · RTL 248,148 · +0.02%">248,207</td>
+<td style="background:#f3f6f8" title="CModel 248,207 · RTL 248,163 · +0.02%">248,207</td>
+<td style="background:#f3f6f8" title="CModel 443,242 · RTL 444,421 · -0.27%">443,242</td>
+<td style="background:#f3f6f8" title="CModel 247,747 · RTL 248,068 · -0.13%">247,747</td>
+<td style="background:#ade6d4" title="CModel 176,177 · RTL 176,424 · -0.14%">176,177</td>
+<td style="background:#f3f6f8" title="CModel 252,297 · RTL 252,992 · -0.27%">252,297</td>
+<td style="background:#f3f6f8" title="CModel 223,877 · RTL 225,958 · -0.92%">223,877</td>
+</tr>
+</table></article>
+<article class=m2><p>绿色标出各负载的最少周期，含并列。悬停查看配对周期。</p><table><tr><th>负载</th><th>base</th><th>xy2</th><th>yx8</th><th>proof</th><th>cpu128</th><th>gpu4</th><th>narrow</th><th>ddr250</th></tr>
+<tr><th>VecAdd</th>
+<td style="background:#f3f6f8" title="CModel 27,896 · RTL 29,242 · -4.60%">29,242</td>
+<td style="background:#f3f6f8" title="CModel 27,896 · RTL 29,242 · -4.60%">29,242</td>
+<td style="background:#f3f6f8" title="CModel 27,896 · RTL 29,255 · -4.65%">29,255</td>
+<td style="background:#f3f6f8" title="CModel 30,962 · RTL 32,064 · -3.44%">32,064</td>
+<td style="background:#f3f6f8" title="CModel 27,830 · RTL 29,479 · -5.59%">29,479</td>
+<td style="background:#f3f6f8" title="CModel 32,564 · RTL 33,665 · -3.27%">33,665</td>
+<td style="background:#f3f6f8" title="CModel 29,197 · RTL 34,830 · -16.17%">34,830</td>
+<td style="background:#ade6d4" title="CModel 24,430 · RTL 25,622 · -4.65%">25,622</td>
+</tr>
+<tr><th>Stream+SAXPY</th>
+<td style="background:#f3f6f8" title="CModel 322,160 · RTL 325,166 · -0.92%">325,166</td>
+<td style="background:#f3f6f8" title="CModel 322,160 · RTL 325,166 · -0.92%">325,166</td>
+<td style="background:#f3f6f8" title="CModel 363,521 · RTL 384,900 · -5.55%">384,900</td>
+<td style="background:#f3f6f8" title="CModel 365,245 · RTL 374,136 · -2.38%">374,136</td>
+<td style="background:#f3f6f8" title="CModel 317,735 · RTL 326,180 · -2.59%">326,180</td>
+<td style="background:#f3f6f8" title="CModel 321,369 · RTL 334,646 · -3.97%">334,646</td>
+<td style="background:#f3f6f8" title="CModel 326,910 · RTL 334,688 · -2.32%">334,688</td>
+<td style="background:#ade6d4" title="CModel 266,888 · RTL 284,344 · -6.14%">284,344</td>
+</tr>
+<tr><th>Chase</th>
+<td style="background:#f3f6f8" title="CModel 133,975 · RTL 129,406 · +3.53%">129,406</td>
+<td style="background:#f3f6f8" title="CModel 133,975 · RTL 129,406 · +3.53%">129,406</td>
+<td style="background:#f3f6f8" title="CModel 133,975 · RTL 129,406 · +3.53%">129,406</td>
+<td style="background:#f3f6f8" title="CModel 133,915 · RTL 130,128 · +2.91%">130,128</td>
+<td style="background:#f3f6f8" title="CModel 134,150 · RTL 129,388 · +3.68%">129,388</td>
+<td style="background:#f3f6f8" title="CModel 133,975 · RTL 129,406 · +3.53%">129,406</td>
+<td style="background:#f3f6f8" title="CModel 134,455 · RTL 132,680 · +1.34%">132,680</td>
+<td style="background:#ade6d4" title="CModel 119,674 · RTL 120,696 · -0.85%">120,696</td>
+</tr>
+<tr><th>GEMM</th>
+<td style="background:#f3f6f8" title="CModel 22,894 · RTL 24,312 · -5.83%">24,312</td>
+<td style="background:#f3f6f8" title="CModel 22,894 · RTL 24,312 · -5.83%">24,312</td>
+<td style="background:#f3f6f8" title="CModel 22,894 · RTL 24,312 · -5.83%">24,312</td>
+<td style="background:#f3f6f8" title="CModel 38,638 · RTL 39,745 · -2.79%">39,745</td>
+<td style="background:#f3f6f8" title="CModel 23,307 · RTL 24,599 · -5.25%">24,599</td>
+<td style="background:#ade6d4" title="CModel 16,306 · RTL 18,369 · -11.23%">18,369</td>
+<td style="background:#f3f6f8" title="CModel 24,740 · RTL 25,370 · -2.48%">25,370</td>
+<td style="background:#f3f6f8" title="CModel 22,060 · RTL 23,261 · -5.16%">23,261</td>
+</tr>
+<tr><th>Gather</th>
+<td style="background:#f3f6f8" title="CModel 28,948 · RTL 30,981 · -6.56%">30,981</td>
+<td style="background:#f3f6f8" title="CModel 28,948 · RTL 30,981 · -6.56%">30,981</td>
+<td style="background:#f3f6f8" title="CModel 28,948 · RTL 30,996 · -6.61%">30,996</td>
+<td style="background:#f3f6f8" title="CModel 34,742 · RTL 36,471 · -4.74%">36,471</td>
+<td style="background:#f3f6f8" title="CModel 29,839 · RTL 31,626 · -5.65%">31,626</td>
+<td style="background:#f3f6f8" title="CModel 54,830 · RTL 53,603 · +2.29%">53,603</td>
+<td style="background:#f3f6f8" title="CModel 29,199 · RTL 33,366 · -12.49%">33,366</td>
+<td style="background:#ade6d4" title="CModel 24,011 · RTL 25,707 · -6.60%">25,707</td>
+</tr>
+<tr><th>Mixed</th>
+<td style="background:#f3f6f8" title="CModel 120,944 · RTL 134,479 · -10.06%">134,479</td>
+<td style="background:#f3f6f8" title="CModel 120,944 · RTL 134,479 · -10.06%">134,479</td>
+<td style="background:#f3f6f8" title="CModel 152,936 · RTL 158,519 · -3.52%">158,519</td>
+<td style="background:#f3f6f8" title="CModel 152,659 · RTL 153,746 · -0.71%">153,746</td>
+<td style="background:#f3f6f8" title="CModel 118,666 · RTL 133,309 · -10.98%">133,309</td>
+<td style="background:#f3f6f8" title="CModel 136,679 · RTL 144,859 · -5.65%">144,859</td>
+<td style="background:#f3f6f8" title="CModel 120,189 · RTL 133,762 · -10.15%">133,762</td>
+<td style="background:#ade6d4" title="CModel 105,922 · RTL 115,378 · -8.20%">115,378</td>
+</tr>
+<tr><th>K8</th>
+<td style="background:#f3f6f8" title="CModel 248,207 · RTL 248,148 · +0.02%">248,148</td>
+<td style="background:#f3f6f8" title="CModel 248,207 · RTL 248,148 · +0.02%">248,148</td>
+<td style="background:#f3f6f8" title="CModel 248,207 · RTL 248,163 · +0.02%">248,163</td>
+<td style="background:#f3f6f8" title="CModel 443,242 · RTL 444,421 · -0.27%">444,421</td>
+<td style="background:#f3f6f8" title="CModel 247,747 · RTL 248,068 · -0.13%">248,068</td>
+<td style="background:#ade6d4" title="CModel 176,177 · RTL 176,424 · -0.14%">176,424</td>
+<td style="background:#f3f6f8" title="CModel 252,297 · RTL 252,992 · -0.27%">252,992</td>
+<td style="background:#f3f6f8" title="CModel 223,877 · RTL 225,958 · -0.92%">225,958</td>
+</tr>
+</table></article>
+<p>后四列是新增整机配置，后五行是新增测试。K8 仅测 Qwen3-8B 的一小段 K 投影。</p></section>
+<section><h2>用 CModel 筛选候选架构</h2><p>损失为所选架构比 RTL 最快点多花的周期百分比。前三复选只比较 CModel 排名前三的 RTL 周期。并列按上表列顺序打破。</p>
+<table><tr><th>负载</th><th>CModel 最快</th><th>RTL 最快</th><th>只选第一损失</th><th>前三复选损失</th></tr>
+<tr><th>VecAdd</th><td>ddr250</td><td>ddr250</td><td>0.00%</td><td>0.00%</td></tr>
+<tr><th>Stream+SAXPY</th><td>ddr250</td><td>ddr250</td><td>0.00%</td><td>0.00%</td></tr>
+<tr><th>Chase</th><td>ddr250</td><td>ddr250</td><td>0.00%</td><td>0.00%</td></tr>
+<tr><th>GEMM</th><td>gpu4</td><td>gpu4</td><td>0.00%</td><td>0.00%</td></tr>
+<tr><th>Gather</th><td>ddr250</td><td>ddr250</td><td>0.00%</td><td>0.00%</td></tr>
+<tr><th>Mixed</th><td>ddr250</td><td>ddr250</td><td>0.00%</td><td>0.00%</td></tr>
+<tr><th>K8</th><td>gpu4</td><td>gpu4</td><td>0.00%</td><td>0.00%</td></tr>
+</table></section><a href="report.md">完整统计</a>　<a href="pairs.csv">配对数据</a>　<a href="metrics.csv">各阶段计数</a></body></html>

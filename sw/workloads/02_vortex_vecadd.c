@@ -40,14 +40,14 @@ int main(void) {
 
   noc_snapshot_t snap0, snap1;
   soc_noc_read_snapshot(&snap0);
-  uint64_t cpu_t0 = soc_rdcycle();
+  uint64_t cpu_t0 = soc_io_rdcycle();
 
   /* 64 blocks * 16 threads = 1024 GPU threads across 2 Vortex cores */
   vx_launch_kernel(SOC_GPU_KERNEL_BASE, SOC_GPU_KERNEL_ENTRY,
                    SOC_SHARED_ARG_BASE, 64U, 16U);
   uint64_t gpu_cycles = vx_wait_done();
 
-  uint64_t cpu_t1 = soc_rdcycle();
+  uint64_t cpu_t1 = soc_io_rdcycle();
   soc_noc_read_snapshot(&snap1);
 
   /* Displace stale L3 lines so CPU reads fresh GPU-written C[] from DRAM */

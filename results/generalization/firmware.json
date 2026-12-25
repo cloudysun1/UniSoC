@@ -1,0 +1,29 @@
+{
+  "02_vortex_vecadd": {
+    "cpu_bin": "73ff9047ff214d054fa9e35723159f05bf6735e9f62863518c7c621ab03f3fba",
+    "gpu_bin": "cf45811956640244bcbc294c5a080f1279381bc0f664ae6d68a217197f9d6b03"
+  },
+  "03_hetero_concurrent": {
+    "cpu_bin": "c6c11107d4c8dcc0b173cb030aa0d741610f46f563838e4b36ff8e33b72f167d",
+    "gpu_bin": "3c2c114fdf567c9237dbfd76d53bc6912b6b95f8ee13862e2ad3b34327324e41"
+  },
+  "chase": {
+    "cpu_bin": "8acdd34e6abcd4e098325a4262a4bab308cb4c340bc71a3e822b0cb7c33c2a9e"
+  },
+  "gemm": {
+    "cpu_bin": "9209f3e9d16a8dc59843af577295a7c965a83de8056f139e3de5fb8e7b82362a",
+    "gpu_bin": "fbf3930d4f9632d54e343755261bd657fa4db117dc0d2f3d757418d44b1928cf"
+  },
+  "gather": {
+    "cpu_bin": "6d4e3241c286a9fb7b5742cf31447ffabe57199b2b9ff1a445af43c75e62ef4a",
+    "gpu_bin": "5cfa5fedc617b63645c12c9c01f4fed5042b80f836260351bf5226c08cbd6d04"
+  },
+  "mixed": {
+    "cpu_bin": "5ee087f178645fbab6a1cd505480cb99a583cfaeac400670dd618f78f618e4c7",
+    "gpu_bin": "5cfa5fedc617b63645c12c9c01f4fed5042b80f836260351bf5226c08cbd6d04"
+  },
+  "key8": {
+    "cpu_bin": "048ce79d9113f48eb35b93f8810992a65c3873e80233076a36c3c9b17d0d3383",
+    "gpu_bin": "d40ce0f2f2c626365ed0adc1ac0c31bb0500d734900fe9f635959f5ede78a1bf"
+  }
+}

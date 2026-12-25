@@ -1,0 +1,8 @@
+c0g0r0/store fast {'roi_cycles': 3642, 'check': 314225} reproduced
+c0g0r0/store rtl {'roi_cycles': 4649, 'check': 314225} reproduced
+c1g0r0/conv fast {'roi_cycles': 17504, 'gpu_cycles': 14776} reproduced
+c1g0r0/conv rtl {'roi_cycles': 17561, 'gpu_cycles': 14665} reproduced
+c2g3r1/conv fast {'roi_cycles': 21589, 'gpu_cycles': 18865} reproduced
+c2g3r1/conv rtl {'roi_cycles': 15385, 'gpu_cycles': 12498} reproduced
+c3g3r0/branch fast {'roi_cycles': 29539, 'check': 2357536194} reproduced
+c3g3r0/branch rtl {'roi_cycles': 29811, 'check': 2357536194} reproduced

@@ -1,0 +1,40 @@
+{
+  "simulator": "gem5_cmodel",
+  "ddr_egress": "legacy",
+  "workload": "triad",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 2.729,
+  "metrics": {
+    "roi_cycles": 39239,
+    "gpu_cycles": 36243,
+    "errors": 0,
+    "gem5_simTicks": 54261000,
+    "gem5_hostSeconds": 0.8,
+    "gem5_cpu_numCycles": 52214,
+    "gem5_cpu_committedInsts": 7446,
+    "gem5_noc_memReads": 471,
+    "gem5_noc_memWrites": 512,
+    "gem5_vortex_gpuActiveCycles": 36243,
+    "gem5_vortex_gpuLaunches": 1,
+    "gem5_vortex_dmaReads": 258,
+    "gem5_vortex_dmaWrites": 512
+  },
+  "log": "/data/sunhaotian/SoC/results/confidence/c1g1r1/fast/triad_gem5.log",
+  "signature": {
+    "stamp": {
+      "id": "d9d33bd9b0a99dc0f0091323172007740f7f519fdbc5b11709abbd22958539f6",
+      "fast": "73c9a44fb93fb0e500ba0e3d070d543c6354a10f68bde9eeddfdf1f957e916ef",
+      "rtl": "037a65318ce88b477b412678c717d661a0d95cd2dbf695797f489fca243caa18",
+      "egress": "legacy"
+    },
+    "workload": {
+      "name": "triad",
+      "family": "GPU data",
+      "cpu": "6371b0ce97076f807cc2a762dbedd5b0a7f36324ccc5a2437334830b40c917a1",
+      "gpu": "9821c1029fb4e9fd0e77918af3bf6dea1f30fa56da86c76e502610c7564de67a",
+      "metric": "roi_cycles"
+    },
+    "engine": "fast"
+  }
+}

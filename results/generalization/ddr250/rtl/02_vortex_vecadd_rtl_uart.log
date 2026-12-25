@@ -1,0 +1,12 @@
+[BENCH] 02_vortex_vecadd start (N=1024)
+[METRIC] gpu_cycles=21337
+[METRIC] offload_wall_cycles=25622
+[METRIC] total_soc_cycles=86957
+[METRIC] gpu_noc_req_flits=2693
+[METRIC] gpu_noc_rsp_flits=2229
+[METRIC] gpu_noc_stall_cycles=7625
+[METRIC] gpu_noc_pkt_injected=3274
+[METRIC] gpu_dram_rd_reqs=278
+[METRIC] gpu_dram_wr_reqs=1024
+[METRIC] errors=0
+[PASS] 02_vortex_vecadd (errors=0)

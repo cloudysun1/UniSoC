@@ -1,0 +1,46 @@
+{
+  "simulator": "verilator_rtl",
+  "workload": "03_hetero_concurrent",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 1064.677,
+  "metrics": {
+    "solo_gpu_cycles": 30653,
+    "solo_wall_cycles": 35340,
+    "solo_noc_req_flits": 2501,
+    "solo_noc_rsp_flits": 1818,
+    "solo_noc_stall_cycles": 14541,
+    "solo_noc_pkt_injected": 2875,
+    "solo_dram_rd_reqs": 279,
+    "solo_dram_wr_reqs": 1024,
+    "concurrent_gpu_cycles": 151092,
+    "cpu_stream_cycles": 380960,
+    "concurrent_total_cycles": 384900,
+    "conc_noc_req_flits": 11409,
+    "conc_noc_rsp_flits": 28690,
+    "conc_noc_stall_cycles": 519266,
+    "conc_noc_pkt_injected": 20720,
+    "conc_dram_rd_reqs": 9293,
+    "conc_dram_wr_reqs": 1024,
+    "total_soc_cycles": 576471,
+    "errors": 0,
+    "rtl_sim_cycles": 583848,
+    "rtl_soc_cycles_reg": 583848,
+    "rtl_mem_read_reqs": 10376,
+    "rtl_mem_write_reqs": 2306,
+    "rtl_exited": true,
+    "rtl_exit_code": 0
+  },
+  "log": "/data/sunhaotian/SoC/results/generalization/yx8/rtl/03_hetero_concurrent_rtl.log",
+  "stamp": {
+    "point": "yx8",
+    "arch_id": "e78d89430cc237ba4400c6a13d4a87f4a0147270e4e85e854f880cc38ad93280",
+    "rtl": "/data/sunhaotian/SoC/out/phase2/yx/obj_dir/Vsoc_top",
+    "rtl_sha": "3016e0a5ac02b4003c11bbdba23544e7e45bda73d6eaf49c1455a257d641a28f",
+    "fast_sha": "758e1a3e6fa52bf07b791ab48546b4bc8dd44a354b8a56b7973d84a4d8034728",
+    "firmware": {
+      "cpu_bin": "c6c11107d4c8dcc0b173cb030aa0d741610f46f563838e4b36ff8e33b72f167d",
+      "gpu_bin": "3c2c114fdf567c9237dbfd76d53bc6912b6b95f8ee13862e2ad3b34327324e41"
+    }
+  }
+}

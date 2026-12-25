@@ -1,0 +1,40 @@
+{
+  "simulator": "gem5_cmodel",
+  "ddr_egress": "legacy",
+  "workload": "fma",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 3.475,
+  "metrics": {
+    "roi_cycles": 11519,
+    "gpu_cycles": 8660,
+    "errors": 0,
+    "gem5_simTicks": 22832000,
+    "gem5_hostSeconds": 0.61,
+    "gem5_cpu_numCycles": 18737,
+    "gem5_cpu_committedInsts": 2714,
+    "gem5_noc_memReads": 126,
+    "gem5_noc_memWrites": 128,
+    "gem5_vortex_gpuActiveCycles": 8660,
+    "gem5_vortex_gpuLaunches": 1,
+    "gem5_vortex_dmaReads": 76,
+    "gem5_vortex_dmaWrites": 128
+  },
+  "log": "/data/sunhaotian/SoC/results/confidence/c3g3r1/fast/fma_gem5.log",
+  "signature": {
+    "stamp": {
+      "id": "ae1761b9ff0a1fe0211a834a2df6b2de0906482bfedc5bebcacd0fcd74612cd1",
+      "fast": "e20c229c248447f4581877e013a1132beda0985bc3b0f63348d3666cfb9b792d",
+      "rtl": "4ffa6efc199d188e840b71854c39ec53ad4b3643d334181ebd70bfaed10954a0",
+      "egress": "legacy"
+    },
+    "workload": {
+      "name": "fma",
+      "family": "GPU compute",
+      "cpu": "7a24cca8ccf46c153f42301fa355c0f0df8308f83657981b1d0ab047f5fe577e",
+      "gpu": "4f5de528e7a6ed86a77a5aa3ac0e6da05cff032641e13188d3050ac3404eaa17",
+      "metric": "roi_cycles"
+    },
+    "engine": "fast"
+  }
+}

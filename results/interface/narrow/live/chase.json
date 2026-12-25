@@ -1,0 +1,28 @@
+{
+  "simulator": "gem5_cmodel",
+  "ddr_egress": "shared",
+  "workload": "chase",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 3.752,
+  "metrics": {
+    "cold_cycles": 126767,
+    "warm_cycles": 7688,
+    "roi_cycles": 134455,
+    "total_soc_cycles": 143504,
+    "errors": 0,
+    "gem5_simTicks": 154706000,
+    "gem5_hostSeconds": 1.9,
+    "gem5_cpu_numCycles": 146515,
+    "gem5_cpu_committedInsts": 15447,
+    "gem5_noc_memReads": 1040,
+    "gem5_noc_memWrites": 0,
+    "gem5_vortex_gpuActiveCycles": 0,
+    "gem5_vortex_gpuLaunches": 0,
+    "gem5_vortex_dmaReads": 0,
+    "gem5_vortex_dmaWrites": 0
+  },
+  "log": "/data/sunhaotian/SoC/results/interface/narrow/live/chase_gem5.log",
+  "accepted": 4600,
+  "delivered": 4600
+}

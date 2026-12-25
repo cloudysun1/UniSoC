@@ -1,0 +1,33 @@
+{
+  "simulator": "gem5_cmodel",
+  "ddr_egress": "shared",
+  "workload": "key8",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 7.491,
+  "metrics": {
+    "gpu_cycles": 234391,
+    "offload_wall_cycles": 237539,
+    "projection_cycles": 252717,
+    "gpu_noc_req_flits": 11274,
+    "gpu_noc_rsp_flits": 22093,
+    "gpu_noc_stall_cycles": 29065,
+    "gpu_noc_pkt_injected": 22244,
+    "gpu_dram_rd_reqs": 8258,
+    "gpu_dram_wr_reqs": 128,
+    "errors": 0,
+    "gem5_simTicks": 315292000,
+    "gem5_hostSeconds": 5.53,
+    "gem5_cpu_numCycles": 307101,
+    "gem5_cpu_committedInsts": 16209,
+    "gem5_noc_memReads": 8344,
+    "gem5_noc_memWrites": 136,
+    "gem5_vortex_gpuActiveCycles": 234391,
+    "gem5_vortex_gpuLaunches": 1,
+    "gem5_vortex_dmaReads": 8256,
+    "gem5_vortex_dmaWrites": 128
+  },
+  "log": "/data/sunhaotian/SoC/results/interface/narrow/live/key8_gem5.log",
+  "accepted": 35282,
+  "delivered": 35282
+}

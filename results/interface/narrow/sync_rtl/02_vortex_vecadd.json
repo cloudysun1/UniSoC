@@ -1,0 +1,31 @@
+{
+  "simulator": "verilator_rtl",
+  "workload": "02_vortex_vecadd",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 411.848,
+  "metrics": {
+    "gpu_cycles": 30237,
+    "offload_wall_cycles": 33429,
+    "total_soc_cycles": 98146,
+    "gpu_noc_req_flits": 2783,
+    "gpu_noc_rsp_flits": 2419,
+    "gpu_noc_stall_cycles": 15671,
+    "gpu_noc_pkt_injected": 3464,
+    "gpu_dram_rd_reqs": 278,
+    "gpu_dram_wr_reqs": 1024,
+    "errors": 0,
+    "rtl_sim_cycles": 122610,
+    "rtl_soc_cycles_reg": 122610,
+    "rtl_mem_read_reqs": 628,
+    "rtl_mem_write_reqs": 1217,
+    "rtl_exited": true,
+    "rtl_exit_code": 0
+  },
+  "log": "/data/sunhaotian/SoC/results/interface/narrow/sync_rtl/02_vortex_vecadd_rtl.log",
+  "arch_id": "7490eae031321421d24b9af2f90cf02e7d64297fa20aa830483dff3c439dcd58",
+  "firmware": {
+    "cpu_bin": "ad2d24e5c980d00b19e14f2c04b155ace7158ce42ff3c81282a1bd639cf86db5",
+    "gpu_bin": "cf45811956640244bcbc294c5a080f1279381bc0f664ae6d68a217197f9d6b03"
+  }
+}

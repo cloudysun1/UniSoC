@@ -1,0 +1,5 @@
+# Keep execution summaries and signatures. Full simulator traces stay local.
+*/fast/*_m5out/
+*/fast/*.log
+*/rtl/*.log
+*/rtl/*_rtl_stats.json

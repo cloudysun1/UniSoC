@@ -1,0 +1,40 @@
+{
+  "simulator": "verilator_rtl",
+  "workload": "03_hetero_concurrent",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 3126.558,
+  "metrics": {
+    "solo_gpu_cycles": 30712,
+    "solo_wall_cycles": 33785,
+    "solo_noc_req_flits": 2501,
+    "solo_noc_rsp_flits": 1818,
+    "solo_noc_stall_cycles": 14123,
+    "solo_noc_pkt_injected": 2875,
+    "solo_dram_rd_reqs": 279,
+    "solo_dram_wr_reqs": 1024,
+    "concurrent_gpu_cycles": 88638,
+    "cpu_stream_cycles": 329005,
+    "concurrent_total_cycles": 331862,
+    "conc_noc_req_flits": 11523,
+    "conc_noc_rsp_flits": 29032,
+    "conc_noc_stall_cycles": 404147,
+    "conc_noc_pkt_injected": 20948,
+    "conc_dram_rd_reqs": 9407,
+    "conc_dram_wr_reqs": 1024,
+    "total_soc_cycles": 522337,
+    "errors": 0,
+    "rtl_sim_cycles": 529747,
+    "rtl_soc_cycles_reg": 529747,
+    "rtl_mem_read_reqs": 10467,
+    "rtl_mem_write_reqs": 2306,
+    "rtl_exited": true,
+    "rtl_exit_code": 0
+  },
+  "log": "/data/sunhaotian/SoC/results/interface/base/sync_rtl/03_hetero_concurrent_rtl.log",
+  "arch_id": "d70817b2d085b6b26c5b4b11a0f900ecff3b61b7dce9b46690aff58bb2fe4821",
+  "firmware": {
+    "cpu_bin": "477a0cae8898b233212531cfa388a695236f612904793d0305144aa6a3627c6d",
+    "gpu_bin": "3c2c114fdf567c9237dbfd76d53bc6912b6b95f8ee13862e2ad3b34327324e41"
+  }
+}

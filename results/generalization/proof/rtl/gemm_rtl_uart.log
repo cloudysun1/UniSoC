@@ -1,0 +1,11 @@
+[METRIC] gpu_cycles=35424
+[METRIC] roi_cycles=39745
+[METRIC] total_soc_cycles=118225
+[METRIC] gpu_noc_req_flits=1205
+[METRIC] gpu_noc_rsp_flits=1576
+[METRIC] gpu_noc_stall_cycles=826
+[METRIC] gpu_noc_pkt_injected=1852
+[METRIC] gpu_dram_rd_reqs=139
+[METRIC] gpu_dram_wr_reqs=256
+[METRIC] errors=0
+[PASS] gemm

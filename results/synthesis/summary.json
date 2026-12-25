@@ -1,0 +1,161 @@
+{
+  "word": {
+    "tool": "Yosys 0.72+ (git sha1 d7023d2a3-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_h51a3fdd_1797356665/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+    "total": {
+      "cells": 3834579,
+      "memory_cells": 1181,
+      "latches": 297,
+      "flip_flop_cells": 210219
+    },
+    "subsystems": {
+      "soc_constellation$soc_top.u_constellation": {
+        "cells": 6013,
+        "memory_cells": 42,
+        "latches": 0,
+        "flip_flop_cells": 334
+      },
+      "soc_ddr4_hw$soc_top.u_ddr4": {
+        "cells": 24308,
+        "memory_cells": 23,
+        "latches": 0,
+        "flip_flop_cells": 423
+      },
+      "soc_periph_hub$soc_top.u_periph_hub": {
+        "cells": 212,
+        "memory_cells": 0,
+        "latches": 0,
+        "flip_flop_cells": 9
+      },
+      "soc_vortex_complex$soc_top.u_vortex_complex": {
+        "cells": 78873,
+        "memory_cells": 192,
+        "latches": 0,
+        "flip_flop_cells": 3767
+      },
+      "soc_xs_complex$soc_top.u_xs_complex": {
+        "cells": 3725173,
+        "memory_cells": 924,
+        "latches": 297,
+        "flip_flop_cells": 205686
+      }
+    },
+    "cell_types": {
+      "$add": 37202,
+      "$aldff": 92133,
+      "$and": 722171,
+      "$bmux": 22375,
+      "$bwmux": 119,
+      "$demux": 314,
+      "$dff": 118086,
+      "$div": 5,
+      "$dlatch": 297,
+      "$eq": 222088,
+      "$ge": 2997,
+      "$gt": 5096,
+      "$le": 828,
+      "$logic_and": 7676,
+      "$logic_not": 14919,
+      "$logic_or": 1523,
+      "$lt": 6145,
+      "$mem_v2": 1181,
+      "$mod": 7,
+      "$mul": 259,
+      "$mux": 1522542,
+      "$ne": 4713,
+      "$neg": 112,
+      "$not": 212623,
+      "$or": 555567,
+      "$pmux": 1481,
+      "$reduce_and": 88213,
+      "$reduce_bool": 180,
+      "$reduce_or": 69965,
+      "$reduce_xor": 5464,
+      "$shift": 2,
+      "$shiftx": 29,
+      "$shl": 2461,
+      "$shr": 1331,
+      "$sshl": 4,
+      "$sshr": 24,
+      "$sub": 7574,
+      "$xor": 106873
+    }
+  },
+  "generic": {
+    "tool": "Yosys 0.72+ (git sha1 d7023d2a3-dirty, Release, GNU /home/conda/feedstock_root/build_artifacts/bld/rattler-build_yosys_h51a3fdd_1797356665/build_env/bin/x86_64-conda-linux-gnu-c++ 15.3.0) [github.com/conda-forge/yosys-feedstock at main]",
+    "total": {
+      "cells": 20548306,
+      "memory_cells": 1181,
+      "latches": 297,
+      "flip_flop_cells": 1558176
+    },
+    "subsystems": {
+      "soc_constellation$soc_top.u_constellation": {
+        "cells": 68231,
+        "memory_cells": 42,
+        "latches": 0,
+        "flip_flop_cells": 1500
+      },
+      "soc_ddr4_hw$soc_top.u_ddr4": {
+        "cells": 45414,
+        "memory_cells": 23,
+        "latches": 0,
+        "flip_flop_cells": 3115
+      },
+      "soc_periph_hub$soc_top.u_periph_hub": {
+        "cells": 5997,
+        "memory_cells": 0,
+        "latches": 0,
+        "flip_flop_cells": 268
+      },
+      "soc_vortex_complex$soc_top.u_vortex_complex": {
+        "cells": 2098789,
+        "memory_cells": 192,
+        "latches": 0,
+        "flip_flop_cells": 248772
+      },
+      "soc_xs_complex$soc_top.u_xs_complex": {
+        "cells": 18329875,
+        "memory_cells": 924,
+        "latches": 297,
+        "flip_flop_cells": 1304521
+      }
+    },
+    "cell_types": {
+      "$_AND_": 2206456,
+      "$_DFFE_NP0P_": 4,
+      "$_DFFE_NP1P_": 1,
+      "$_DFFE_PN0P_": 2905,
+      "$_DFFE_PN_": 5816,
+      "$_DFFE_PP0N_": 16063,
+      "$_DFFE_PP0P_": 405018,
+      "$_DFFE_PP1N_": 493,
+      "$_DFFE_PP1P_": 8079,
+      "$_DFFE_PP_": 909588,
+      "$_DFF_NP0_": 2,
+      "$_DFF_PN0_": 987,
+      "$_DFF_PP0_": 58872,
+      "$_DFF_PP1_": 2783,
+      "$_DFF_P_": 121364,
+      "$_DLATCH_N_": 297,
+      "$_MUX_": 11066303,
+      "$_NOT_": 625799,
+      "$_OR_": 3765823,
+      "$_SDFFCE_PN0N_": 2,
+      "$_SDFFCE_PN0P_": 7020,
+      "$_SDFFCE_PN1P_": 28,
+      "$_SDFFCE_PP0N_": 47,
+      "$_SDFFCE_PP0P_": 2774,
+      "$_SDFFCE_PP1P_": 93,
+      "$_SDFFE_PN0P_": 901,
+      "$_SDFFE_PN1P_": 1,
+      "$_SDFFE_PP0N_": 24,
+      "$_SDFFE_PP0P_": 7788,
+      "$_SDFFE_PP1P_": 992,
+      "$_SDFF_PN0_": 471,
+      "$_SDFF_PP0_": 5353,
+      "$_SDFF_PP1_": 707,
+      "$_XOR_": 1324271,
+      "$mem_v2": 1181
+    }
+  }
+}

@@ -81,7 +81,8 @@ Stats simulate(const Trace &trace, bool backpressure, bool rtl) {
         if (!net) throw runtime_error("Invalid PopNet configuration");
     }
     // SoC mode moves the single egress slot into the AXI adapter.
-    const bool external = ddr && !rtl && bits>=396;
+    const char *mode = getenv("SOC_DDR_EGRESS");
+    const bool external = ddr && !rtl && (bits>=396 || (mode && string(mode)=="shared"));
     if (external) net->externalEgress(4);
     uint64_t slot=0;
     array<deque<Item>,5> queues;

@@ -2,7 +2,43 @@
 
 **A Unified Multi-Fidelity SoC Simulation Platform**
 
-统一架构参数的香山与 Vortex 异构 SoC 仿真平台。两端执行相同的 RV64 固件和 Vortex 内核。以 Constellation RTL 为基准校准 NoC，使用嵌入式 PopNet 做快速仿真。默认配置为单核香山 Kunminghu V3、双核 Vortex、1 GHz、非一致性共享 DDR4。CPU 与 GPU 共用一个内存控制器，CPU 的 L3 仍归 CPU 使用。
+UniSoC 从[同一份架构配置](configs/soc_arch.yaml)生成香山与 Vortex 异构 SoC 的 CModel 参数和 RTL。两端执行相同的 RV64 固件和 Vortex 内核，支持用 CModel 初筛架构、用整机 RTL 复选。默认配置为单核香山 Kunminghu V3、双核 Vortex、1 GHz、非一致性共享 DDR4。CPU 与 GPU 共用一个内存控制器，CPU 的 L3 仍归 CPU 使用。
+
+[实验报告](results/confidence/look32/report.md) · [逐项周期](results/confidence/look32/pairs.csv) · [DSE 排名](results/confidence/look32/rank.csv) · [架构参数](docs/phase3.md) · [整机综合](results/synthesis/README.md)
+
+## 对齐误差与 DSE 选型
+
+冻结 CModel 校准参数，按 CPU、GPU 配置分层随机抽取 **32 个架构**，同时改变 NoC 和 DDR 参数。每个架构运行 **24 项固定测试**，覆盖 CPU、GPU、并发访存和 Qwen3-8B 局部投影。两端的 768 组配对全部通过功能校验。
+
+**以整机 RTL 为基准，目标阶段周期 MAPE 为 4.52%。** 每项测试用 CModel 选出前 5 个架构，再在其中选取 RTL 周期最少的架构。相对这 32 个架构中的 RTL 最优点，平均周期损失为 **0.78%**。
+
+| 指标 | 本轮实测 |
+|---|---:|
+| 绝对百分比误差中位数 / P95 | 1.70% / 18.93% |
+| 架构排序正确率（RTL 周期差超过较快者的 2%） | 92.03% |
+| Top 5 复选命中 RTL 最优 | 19/24 |
+| Top 5 复选周期损失 ≤ 2% | 23/24 |
+| Top 5 复选最大周期损失 | 14.14%（GPU 卷积） |
+
+上述结果仅适用于本轮单核 CPU 架构样本和固定测试集。Qwen3-8B 只测了 4 个局部投影，其余 20 项的 MAPE 为 5.37%。[抽样方案](benchmarks/confidence/PLAN.md)中的 9,184 个候选架构仅用于本次实验。完整配置范围见[设计空间说明](docs/pdf_space.md)。
+
+### 复核与复跑
+
+在仓库根目录用装有 NumPy 和 SciPy 的 Python 复核已提交的配对记录和排名。此步骤无需仿真工具链或模型权重。下载后可用浏览器打开[交互误差矩阵](results/confidence/look32/matrix.html)。
+
+```bash
+python3 benchmarks/confidence/audit.py 32
+```
+
+完整仿真需要本地依赖、Qwen3-8B 权重及充足的计算资源。首次在**独立的新工作副本**复跑时，先把随仓库提供的结果移到备份目录，避免断点续跑逻辑将归档判为已完成。后续续跑只执行最后一行。并行度、日志和复跑方法见[实验说明](benchmarks/confidence/README.md)。
+
+```bash
+mkdir -p out
+mv -T -n results/confidence out/archived-confidence
+bash benchmarks/confidence/execute.sh
+```
+
+## 平台组成
 
 | 组件 | CModel | RTL |
 |---|---|---|
@@ -12,7 +48,9 @@
 | 共享 DRAM | Ramulator 2 + LiteDRAM 调度模型，可切换到 Verilated LiteDRAM | LiteDRAM，单通道 DDR4 x64，512 MiB 可见 |
 | 外设 | SocPeriphDevice、SocPopNet 计数器 | soc_periph_hub |
 
-当前整机结果见 [Phase 2 并发校准](docs/phase2.md) 和[分项实测](results/phase2/report.md)。默认配置 01 至 08 的固件全程平均绝对百分比误差为 0.61%。03 的并发 GPU 误差为 −0.91%，CPU Stream 为 −1.20%，并发阶段为 −0.92%。自由启动的 GPU、顺序写流量和小幅收益排序仍需整机 RTL 复核。
+当前 GPU 卸载测试在启动和完成计时前显式排空 MMIO。请给 CModel 和 RTL 使用同一份新固件。参见[接口验证结果](results/interface/report.md)、[复跑方法](benchmarks/interface/README.md)和[NoC 与 DDR 分别替换为 RTL 的对照实验](results/noc_attribution/README.md)。窄链路的 DDR 出口共用槽可通过 `SOC_DDR_EGRESS=shared` 在重新编译的 PopNet 上试验，默认保留 `legacy`。
+
+[Phase 2 并发校准](docs/phase2.md)与[分项实测](results/phase2/report.md)保留了旧固件结果。该阶段默认配置 01 至 08 的固件全程平均绝对百分比误差为 0.61%。[跨架构与跨负载验证](results/generalization/report.md)单独统计各目标阶段。不同固件与计时口径的误差应分开报告。
 
 [网络接入、校准方法与参数边界](docs/noc_calibration.md) · [逐 flit 校验](results/noc_calibration/network.md) · [内存架构和限制](docs/memory_calibration.md) · [独立内存扫描](results/memory_calibration/sweep/memory.md) · [Phase 1 三端整机实测](results/memory_calibration/comparison_report.md) · [Phase 1 数据](results/memory_calibration/comparison_summary.json) · [CPU 校准记录](docs/cpu_calibration.md)
 
@@ -57,9 +95,14 @@ make memory          # 生成控制器，构建快速和混合内存插件
 make memory-check    # 当前内存配置的独立校验
 make memory-sweep    # 12 个配置，含 4 个留出配置
 make memory-synth    # AXI 到 DFI 控制器的 Yosys 综合和 UltraScale+ 资源估算
+make synth-check     # AXI、DFI 和 UART 硬件接口与仿真接口对照
+make synth-soc       # 整机字级 RTLIL 和 Verilog，保留片上存储器
+make synth-gates     # 包含 synth-soc，再并行映射为通用门和存储器
 make compare         # 三端对照，写入 out/three_way
 make phase2-check    # 从留存的三设计点和留出负载数据生成校准报告
 ```
+
+默认整机在 Yosys 中通过层次和结构检查，13,671 个可达模块定义，未发现黑盒。综合路径使用 Vortex STD 浮点单元、DFI 接口和 UART 字节握手。上述性能实验使用仿真路径的 DPI 浮点单元，尚未验证两条路径的周期等价性。通用门级统计、硬件边界和验证范围见[整机综合记录](results/synthesis/README.md)。FPGA 布局布线与时序收敛仍待验证。
 
 内存参数在 [configs/soc_arch.yaml](configs/soc_arch.yaml) 的 `memory.ddr4`。改动后执行 `make memory`，运行整机 RTL 前还要执行 `make rtl`。独立内存扫描只重建控制器。仿真使用 DFI 存储模型，FPGA 还需要目标板的 PHY 和跨时钟域接口。
 

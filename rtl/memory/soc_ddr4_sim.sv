@@ -1,8 +1,13 @@
-// Simulation-only rational clock bridge. Capture requests on the selected
-// SoC edge, then advance the independent controller on the following half
-// cycle. For board integration use LiteDDR4 with a real PHY and AXI CDC.
+// Capture AXI requests on the selected SoC edge. The DPI simulation
+// advances the memory clock half a cycle later. The synchronous hardware
+// advances the controller on the next rising edge using a clock enable.
 `include "ddr_params.svh"
+`ifdef SYNTHESIS
+module soc_ddr4_hw #(parameter int AXI_ID_W=20) (
+  `include "soc_dfi_ports.svh"
+`else
 module soc_ddr4_sim #(parameter int AXI_ID_W=20) (
+`endif
   input  logic clk,
   input  logic rst_n,
 
@@ -47,8 +52,11 @@ module soc_ddr4_sim #(parameter int AXI_ID_W=20) (
   localparam int DIV = `MEM_CONTROLLER_DIV;
   logic [$clog2(DIV)-1:0] phase;
   wire fire = phase == 0;
-  logic tick, mclk = 0;
+  logic tick;
+`ifndef SYNTHESIS
+  logic mclk = 0;
   always_ff @(negedge clk) mclk <= rst_n ? tick : !mclk;
+`endif
   always_ff @(posedge clk) begin
     if (!rst_n) begin
       phase <= 0;
@@ -62,7 +70,9 @@ module soc_ddr4_sim #(parameter int AXI_ID_W=20) (
       if (s_axi_awvalid && s_axi_awready) stat_mem_write_reqs <= stat_mem_write_reqs + 1;
     end
   end
+`ifndef SYNTHESIS
   wire refresh, read_cmd, write_cmd, activate, precharge;
+`endif
   logic  awvalid;
   always_ff @(posedge clk) if (fire) awvalid <= s_axi_awvalid;
   logic  awready;
@@ -129,5 +139,29 @@ module soc_ddr4_sim #(parameter int AXI_ID_W=20) (
   always_ff @(posedge clk) if (fire && !s_axi_rvalid) s_axi_rid <= rid;
   logic [1:0] rresp;
   always_ff @(posedge clk) if (fire && !s_axi_rvalid) s_axi_rresp <= rresp;
+`ifdef SYNTHESIS
+  // Same admission limit as ddr4_sim, counted in controller cycles.
+  localparam int LIMIT = `MEM_MAX_OUTSTANDING;
+  logic [$clog2(LIMIT+1)-1:0] nr, nw;
+  wire ar_space = nr < LIMIT;
+  wire aw_space = nw < LIMIT;
+  wire int_arready, int_awready;
+  assign arready = ar_space && int_arready;
+  assign awready = aw_space && int_awready;
+  assign dfi_ce = rst_n && tick;
+  always_ff @(posedge clk) begin
+    if (!rst_n) begin
+      nr <= '0;
+      nw <= '0;
+    end else if (tick) begin
+      nr <= nr + (arvalid && arready) - (rvalid && rready && rlast);
+      nw <= nw + (awvalid && awready) - (bvalid && bready);
+    end
+  end
+  LiteDDR4_ce ctrl(.sys_clk(clk), .sys_rst(!rst_n), .sys_ce(tick || !rst_n),
+                   .arvalid(arvalid && ar_space), .awvalid(awvalid && aw_space),
+                   .arready(int_arready), .awready(int_awready), .*);
+`else
   ddr4_sim mem(.sys_clk(mclk), .sys_rst(!rst_n), .*);
+`endif
 endmodule

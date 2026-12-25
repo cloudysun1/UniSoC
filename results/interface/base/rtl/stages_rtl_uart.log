@@ -1,0 +1,11 @@
+[METRIC] assert_cycles=715
+[METRIC] release_cycles=448
+[METRIC] dcr_cycles=1655
+[METRIC] spin_cycles=167
+[METRIC] start_cycles=11
+[METRIC] poll_cycles=1284
+[METRIC] read_cycles=5
+[METRIC] gpu_cycles=1123
+[METRIC] roi_cycles=4285
+[METRIC] errors=0
+[PASS] stages

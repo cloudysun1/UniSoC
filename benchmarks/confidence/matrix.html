@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@TITLE@</title>
+<style>
+body{font:15px system-ui;background:#f6f7f9;color:#132536;margin:2vw}
+h1{font-size:clamp(20px,2vw,30px);margin:0}p{margin:.6em 0}
+button,select{background:white;border:1px solid #b5c3cb;border-radius:5px;padding:6px;color:inherit}
+div{overflow:auto;max-height:68vh;background:white;border:1px solid #cad1d8}
+table{border-spacing:2px;font:13px monospace;text-align:right}
+th,td{background:#e8eef4;padding:4px;min-width:44px}
+th{position:sticky;left:0;cursor:pointer}
+thead th{top:0;z-index:2;vertical-align:bottom}
+thead th:first-child{z-index:3}
+thead th:nth-child(n+3){writing-mode:vertical-rl;transform:none;text-align:left}
+td:hover,th:hover{box-shadow:inset 0 0 0 2px #324150}
+td{cursor:crosshair} b{color:#8f380c}
+article{font:13px monospace;overflow-wrap:anywhere;margin-top:14px;line-height:1.6}
+</style>
+<h1>@TITLE@</h1>
+<p>整机阶段周期 MAPE <b>@MEAN@</b>　蓝色为低估，橙色为高估。色深在绝对偏差 50% 饱和。每四列为一组。</p>
+<p><select id="mode"><option>有符号误差 %</option><option>绝对误差 %</option><option>CModel 周期</option><option>RTL 周期</option></select>
+<button id="reset">恢复抽样顺序</button>　点击列头升序排列，点击单元格查看周期和架构。</p>
+<div><table><thead></thead><tbody></tbody></table></div>
+<article id="details" aria-live="polite"></article>
+<script>
+const rows=@DATA@,work=@WORK@;
+const mode=document.querySelector('#mode'),head=document.querySelector('thead');
+let order=rows.slice();
+const error=([c,r])=>100*(c/r-1);
+const mean=row=>row[2].reduce((a,v)=>a+Math.abs(error(v)),0)/work.length;
+const metric=v=>[error(v),Math.abs(error(v)),v[0],v[1]][mode.selectedIndex];
+function inspect([name,meta,values],i){
+ const [c,r]=values[i];
+ document.querySelector('#details').textContent=name+' / '+work[i]+'　CModel '+c+'　RTL '+r+'　偏差 '+error(values[i]).toFixed(2)+'%　｜　'+meta;
+}
+function draw(){
+ let body=document.querySelector('tbody');body.replaceChildren();
+ for(const row of order){
+  let tr=body.insertRow(),label=document.createElement('th');tr.append(label);
+  label.textContent=row[0];label.title=row[1];label.onclick=()=>inspect(row,0);
+  tr.insertCell().textContent=mean(row).toFixed(2);
+  row[2].forEach((v,i)=>{
+   let td=tr.insertCell(),e=error(v),a=Math.min(1,Math.abs(e)/50);
+   td.style.backgroundColor='rgba('+(e<0?'18,91,150':'172,65,9')+','+a+')';
+   if(a>.66)td.style.color='white';
+   if(i%4===0)td.style.borderLeft='3px solid #ced5df';
+   td.textContent=metric(v).toFixed(mode.selectedIndex<2?1:0);
+   td.onclick=()=>inspect(row,i);td.title=row[0]+' / '+work[i]+'　'+v.join(' / ');
+  });
+ }
+}
+let h=head.insertRow();
+['架构','MAPE %',...work].forEach((s,i)=>{
+ let th=document.createElement('th');th.textContent=s;h.append(th);
+ th.onclick=()=>{order.sort((a,b)=>i===0?a[0].localeCompare(b[0]):i===1?mean(a)-mean(b):metric(a[2][i-2])-metric(b[2][i-2]));draw()};
+});
+document.querySelector('#reset').onclick=()=>{order=rows.slice();draw()};
+mode.onchange=draw;draw();inspect(rows[0],0);
+</script></html>

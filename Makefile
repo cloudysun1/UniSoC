@@ -5,6 +5,18 @@ SHELL    := /usr/bin/env bash
 
 all: compare
 
+.PHONY: synth-soc synth-gates synth-check
+SYNTH_JOBS ?= 24
+
+synth-soc:
+	source scripts/env.sh && python3 scripts/synth_soc.py
+
+synth-gates: synth-soc
+	source scripts/env.sh && python3 scripts/synth_gates.py --jobs $(SYNTH_JOBS)
+
+synth-check:
+	bash benchmarks/synthesis/check.sh
+
 
 config:
 	source $(SOC_ROOT)/scripts/env.sh && python3 $(SOC_ROOT)/scripts/gen_soc_config.py

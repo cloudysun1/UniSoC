@@ -1,0 +1,35 @@
+{
+  "simulator": "verilator_rtl",
+  "workload": "branch",
+  "returncode": 0,
+  "passed": true,
+  "wall_seconds": 405.279,
+  "metrics": {
+    "roi_cycles": 30625,
+    "check": 2357536194,
+    "errors": 0,
+    "rtl_sim_cycles": 42863,
+    "rtl_soc_cycles_reg": 42863,
+    "rtl_mem_read_reqs": 27,
+    "rtl_mem_write_reqs": 0,
+    "rtl_exited": true,
+    "rtl_exit_code": 0
+  },
+  "log": "/data/sunhaotian/SoC/results/confidence/c2g1r1/rtl/branch_rtl.log",
+  "signature": {
+    "stamp": {
+      "id": "d4829023bf6f412b836cdc4055a655bf6f6c365d43f2e372ff996ef189eb31a0",
+      "fast": "1941842653536bb0b6e8ece8bdb5cb7248149ec21192a97668e05bd16073d10c",
+      "rtl": "d9f0990eb4ce206d351e297bf8a55745ac993b8ca6e20dba2c7f8bde77808451",
+      "egress": "legacy"
+    },
+    "workload": {
+      "name": "branch",
+      "family": "CPU compute",
+      "cpu": "ee858daac4f26c2eafb48be901cf1da42e0d30b972d96c3ba5179992f158e2b8",
+      "gpu": null,
+      "metric": "roi_cycles"
+    },
+    "engine": "rtl"
+  }
+}
