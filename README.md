@@ -8,7 +8,7 @@ UniSoC 是一个面向架构设计空间探索（DSE）的异构 SoC 仿真平�
 
 两端从同一份 [soc_arch.yaml](configs/soc_arch.yaml) 读取架构参数，运行相同的 RV64 固件和 Vortex 内核。默认配置为单核香山、双核 Vortex、2×2 Mesh、1 GHz SoC 时钟和 512 MiB 可见内存。
 
-[![UniSoC 双端架构图，左侧为 CModel，右侧为可综合 RTL](docs/figures/unisoc-arch.svg)](docs/figures/unisoc-arch.svg)
+[![UniSoC 双端架构图，左侧为 CModel，右侧为可综合 RTL](assets/unisoc-arch.svg)](assets/unisoc-arch.svg)
 
 | 组件 | CModel | RTL |
 |---|---|---|
@@ -127,7 +127,7 @@ make point ARGS="--out out/points/example --verify both --run 02"
 - `results/fast/` 和 `results/rtl/` 分别保存两端的结果与日志。
 - `results/02_vortex_vecadd.json` 汇总配对周期和相对 RTL 的有符号误差 `error_pct`。正值表示 CModel 预测的周期更多。
 
-以上路径相对于 `out/points/example/`。可选参数、预设和组合约束见[设计点使用说明](docs/phase3.md)与[设计空间](docs/pdf_space.md)。
+以上路径相对于 `out/points/example/`。可选参数和预设见[参数定义](scripts/arch_schema.py)与[配置预设](configs/pdf_space.json)。使用 `make point ARGS="--help"` 查看命令选项。
 
 ### 组件测试与综合
 
@@ -143,8 +143,8 @@ make point ARGS="--out out/points/example --verify both --run 02"
 
 ### 示例与验证记录
 
-- [基准测试与数据来源](benchmarks/README.md) · [CPU 校准](docs/cpu_calibration.md) · [NoC 校准](docs/noc_calibration.md) · [内存模型](docs/memory_calibration.md)
-- [接口对齐](results/interface/README.md) · [NoC 与 DDR 替换实验](results/noc_attribution/README.md) · [并发校准](docs/phase2.md)
+- [基准测试与数据来源](benchmarks/README.md)
+- [接口对齐](results/interface/README.md) · [NoC 与 DDR 替换实验](results/noc_attribution/README.md)
 - [跨架构实验脚本](benchmarks/confidence/README.md) · [配对实验报告](results/confidence/look32/report.md) · [逐项周期](results/confidence/look32/pairs.csv) · [交互误差矩阵](results/confidence/look32/matrix.html)
 
 只需复核仓库中的 768 组配对记录和 DSE 排名时，可在装有 NumPy 和 SciPy 的 Python 环境执行 `python3 benchmarks/confidence/audit.py 32`，无需构建仿真器。

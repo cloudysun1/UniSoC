@@ -1,6 +1,6 @@
 # SoC 基准测试目录
 
-[上游地址与版本](sources.tsv) · [校验记录](smoke/verification.log) · [对齐审计](../docs/cmodel_rtl_alignment.md)
+[上游地址与版本](sources.tsv) · [校验记录](smoke/verification.log)
 
 在工程根目录运行 `python3 benchmarks/verify.py` 可离线复核归档、已有 Git 版本、样例、模型哈希和张量索引。external 保存新下载的源码，archives 保留 GitHub 源码包。riscv-tests 使用浅克隆，env 已按上游指定提交填充。builtin 使用相对链接指向已有的 third_party 和 sw。各套件沿用自己的许可。以下测试用途根据源码整理，执行情况见末节。
 

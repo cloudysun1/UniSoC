@@ -26,7 +26,7 @@ extra = [
     'third_party/XS-GEM5/src/cpu/o3/lsq_unit.cc','third_party/XS-GEM5/src/mem/cache/prefetch/sms.cc',
     'third_party/XS-GEM5/src/mem/cache/prefetch/base.hh','third_party/XS-GEM5/src/mem/cache/prefetch/base.cc',
     'third_party/litedram/litedram/core/multiplexer.py',
-    'Makefile', 'docs/phase2.md', 'scripts/run_compare.py','scripts/trace_rtl.sh',
+    'Makefile', 'scripts/run_compare.py','scripts/trace_rtl.sh',
     'scripts/build_constellation.py','benchmarks/noc/paired/check.cpp',
     'rtl/sim/phase2_trace.hh','rtl/sim/phase2.mk','rtl/sim/sim_main.cpp','rtl/sim/Makefile',
     'sw/workloads/03_hetero_concurrent.c','out/memory/base/libddr_fast.so',

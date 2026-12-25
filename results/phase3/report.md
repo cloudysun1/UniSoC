@@ -1,6 +1,6 @@
 # Phase 3　统一参数生成验证
 
-[使用与复现](../../docs/phase3.md) · [架构与固件计数](summary.json) · [NoC 生成及静态检查](noc.json) · [Phase 2 基线](../phase2/report.md)
+[使用与复现](../../README.md#使用) · [架构与固件计数](summary.json) · [NoC 生成及静态检查](noc.json) · [Phase 2 基线](../phase2/report.md)
 
 ## 验证范围
 

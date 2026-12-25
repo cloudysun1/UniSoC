@@ -1,6 +1,6 @@
 # 组内设计空间验证记录
 
-[设计空间和命令](../../docs/pdf_space.md) · [机器可读记录](pdf.json) · [核验脚本](../../scripts/pdf_check.py)
+[配置预设](../../configs/pdf_space.json) · [机器可读记录](pdf.json) · [核验脚本](../../scripts/pdf_check.py)
 
 ## 整机 CModel
 
