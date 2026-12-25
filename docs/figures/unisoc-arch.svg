@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="466" viewBox="0 0 920 466" role="img" aria-labelledby="title desc">
+  <title id="title">UniSoC 双端统一配置架构图</title>
+  <desc id="desc">论文与专利风格框图：顶层为 soc_arch.yaml 统一配置，左侧 (a) 为 CModel 架构，右侧 (b) 为可综合 RTL 架构，完整展示 CPU/GPU 缓存层级、NoC 与共享 DDR4。</desc>
+
+  <defs>
+    <marker id="arr-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
+      <path d="M 10 1.2 L 0 5 L 10 8.8 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto">
+      <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="466" fill="#ffffff"/>
+
+  <g font-family="'Helvetica Neue', Arial, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#0f172a">
+    <!-- TOP: Unified Config soc_arch.yaml -->
+    <rect x="310" y="14" width="300" height="44" rx="2" fill="#e8eef5" stroke="#1e293b" stroke-width="1.4"/>
+    <text x="460" y="32" font-size="12.5" font-weight="bold" text-anchor="middle">soc_arch.yaml</text>
+    <text x="460" y="48" font-size="10.5" text-anchor="middle" fill="#334155">统一架构配置 · 同源固件</text>
+
+    <!-- Orthogonal T-junction fork -->
+    <line x1="460" y1="58" x2="460" y2="74" stroke="#1e293b" stroke-width="1.3"/>
+    <circle cx="460" cy="74" r="2.2" fill="#1e293b"/>
+    <path d="M 460 74 L 232 74 L 232 91" fill="none" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arr-end)"/>
+    <path d="M 460 74 L 688 74 L 688 91" fill="none" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arr-end)"/>
+
+    <!-- ==================== (a) LEFT: CModel Architecture ==================== -->
+    <rect x="18" y="96" width="428" height="356" rx="2" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="6 3"/>
+    <text x="32" y="116" font-size="12.5" font-weight="bold">(a) CModel</text>
+    <line x1="32" y1="124" x2="432" y2="124" stroke="#cbd5e1" stroke-width="1"/>
+
+    <!-- Left CPU: XS-GEM5 -->
+    <rect x="32" y="134" width="192" height="146" rx="2" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+    <text x="128" y="151" font-size="11.5" font-weight="bold" text-anchor="middle">CPU (XS-GEM5)</text>
+    <rect x="42" y="159" width="172" height="24" rx="1.5" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+    <text x="128" y="175" font-size="10.5" text-anchor="middle">Kunminghu V3 核</text>
+    <rect x="42" y="189" width="83" height="24" rx="1.5" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="83.5" y="205" font-size="10.5" text-anchor="middle">L1I</text>
+    <rect x="131" y="189" width="83" height="24" rx="1.5" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="172.5" y="205" font-size="10.5" text-anchor="middle">L1D</text>
+    <rect x="42" y="219" width="172" height="24" rx="1.5" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="128" y="235" font-size="10.5" text-anchor="middle">私有 L2</text>
+    <rect x="42" y="249" width="172" height="24" rx="1.5" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>
+    <text x="128" y="265" font-size="10.5" font-weight="bold" text-anchor="middle">CPU 共享 L3</text>
+
+    <!-- Left GPU: Vortex SimX -->
+    <rect x="240" y="134" width="192" height="146" rx="2" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+    <text x="336" y="151" font-size="11.5" font-weight="bold" text-anchor="middle">GPU (Vortex SimX)</text>
+    <rect x="250" y="159" width="172" height="24" rx="1.5" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+    <text x="336" y="175" font-size="10.5" text-anchor="middle">RV64 SIMT 核</text>
+    <rect x="250" y="189" width="83" height="24" rx="1.5" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="291.5" y="205" font-size="10.5" text-anchor="middle">RegFile</text>
+    <rect x="339" y="189" width="83" height="24" rx="1.5" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="380.5" y="205" font-size="10.5" text-anchor="middle">L1D</text>
+    <rect x="250" y="219" width="172" height="24" rx="1.5" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="336" y="235" font-size="10.5" text-anchor="middle">共享 L2 (可选)</text>
+    <rect x="250" y="249" width="83" height="24" rx="1.5" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>
+    <text x="291.5" y="265" font-size="10.5" font-weight="bold" text-anchor="middle">访存主口</text>
+    <rect x="339" y="249" width="83" height="24" rx="1.5" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>
+    <text x="380.5" y="265" font-size="10.5" font-weight="bold" text-anchor="middle">MMIO 从口</text>
+
+    <!-- Left Buses: CPU/GPU <-> NoC -->
+    <line x1="128" y1="284" x2="128" y2="308" stroke="#1e293b" stroke-width="1.3" marker-start="url(#arr-start)" marker-end="url(#arr-end)"/>
+    <text x="135" y="300" font-size="9.5" fill="#334155">AXI</text>
+    <line x1="291.5" y1="284" x2="291.5" y2="308" stroke="#1e293b" stroke-width="1.3" marker-start="url(#arr-start)" marker-end="url(#arr-end)"/>
+    <line x1="380.5" y1="284" x2="380.5" y2="308" stroke="#1e293b" stroke-width="1.3" marker-start="url(#arr-start)" marker-end="url(#arr-end)"/>
+
+    <!-- Left NoC: PopNet -->
+    <rect x="32" y="312" width="400" height="46" rx="2" fill="#e8eef5" stroke="#1e293b" stroke-width="1.4"/>
+    <text x="232" y="331" font-size="11.5" font-weight="bold" text-anchor="middle">片上网络 NoC (PopNet)</text>
+    <text x="232" y="348" font-size="10" text-anchor="middle" fill="#334155">Mesh / Line / Torus · VN0 请求 / VN1 响应</text>
+
+    <!-- Left Bus: NoC <-> Shared DDR4 -->
+    <line x1="232" y1="362" x2="232" y2="386" stroke="#1e293b" stroke-width="1.3" marker-start="url(#arr-start)" marker-end="url(#arr-end)"/>
+    <text x="240" y="378" font-size="9.5" fill="#334155">非一致性共享</text>
+
+    <!-- Left Shared DDR4 -->
+    <rect x="32" y="390" width="400" height="48" rx="2" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.3"/>
+    <text x="232" y="410" font-size="11.5" font-weight="bold" text-anchor="middle">共享 DDR4 (LiteDRAM 调度 + Ramulator 2)</text>
+    <text x="232" y="427" font-size="10" text-anchor="middle" fill="#334155">DDR4 x64 · 512 MiB–2 GiB</text>
+
+    <!-- ==================== (b) RIGHT: RTL Architecture ==================== -->
+    <rect x="474" y="96" width="428" height="356" rx="2" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="6 3"/>
+    <text x="488" y="116" font-size="12.5" font-weight="bold">(b) RTL</text>
+    <line x1="488" y1="124" x2="888" y2="124" stroke="#cbd5e1" stroke-width="1"/>
+
+    <!-- Right CPU: XiangShan XSTop -->
+    <rect x="488" y="134" width="192" height="146" rx="2" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+    <text x="584" y="151" font-size="11.5" font-weight="bold" text-anchor="middle">CPU (XiangShan XSTop)</text>
+    <rect x="498" y="159" width="172" height="24" rx="1.5" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+    <text x="584" y="175" font-size="10.5" text-anchor="middle">Kunminghu V3 核</text>
+    <rect x="498" y="189" width="83" height="24" rx="1.5" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="539.5" y="205" font-size="10.5" text-anchor="middle">L1I</text>
+    <rect x="587" y="189" width="83" height="24" rx="1.5" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="628.5" y="205" font-size="10.5" text-anchor="middle">L1D</text>
+    <rect x="498" y="219" width="172" height="24" rx="1.5" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="584" y="235" font-size="10.5" text-anchor="middle">私有 L2</text>
+    <rect x="498" y="249" width="172" height="24" rx="1.5" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>
+    <text x="584" y="265" font-size="10.5" font-weight="bold" text-anchor="middle">CPU 共享 L3 (OpenLLC)</text>
+
+    <!-- Right GPU: Vortex_axi -->
+    <rect x="696" y="134" width="192" height="146" rx="2" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+    <text x="792" y="151" font-size="11.5" font-weight="bold" text-anchor="middle">GPU (Vortex_axi)</text>
+    <rect x="706" y="159" width="172" height="24" rx="1.5" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+    <text x="792" y="175" font-size="10.5" text-anchor="middle">SIMT 核 + STD FPU</text>
+    <rect x="706" y="189" width="83" height="24" rx="1.5" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="747.5" y="205" font-size="10.5" text-anchor="middle">RegFile</text>
+    <rect x="795" y="189" width="83" height="24" rx="1.5" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="836.5" y="205" font-size="10.5" text-anchor="middle">L1D</text>
+    <rect x="706" y="219" width="172" height="24" rx="1.5" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="792" y="235" font-size="10.5" text-anchor="middle">共享 L2 (可选)</text>
+    <rect x="706" y="249" width="83" height="24" rx="1.5" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>
+    <text x="747.5" y="265" font-size="10.5" font-weight="bold" text-anchor="middle">访存主口</text>
+    <rect x="795" y="249" width="83" height="24" rx="1.5" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>
+    <text x="836.5" y="265" font-size="10.5" font-weight="bold" text-anchor="middle">MMIO 从口</text>
+
+    <!-- Right Buses: CPU/GPU <-> NoC (with bus-width slash ticks) -->
+    <line x1="584" y1="284" x2="584" y2="308" stroke="#1e293b" stroke-width="1.3" marker-start="url(#arr-start)" marker-end="url(#arr-end)"/>
+    <line x1="580" y1="298" x2="588" y2="294" stroke="#1e293b" stroke-width="1.1"/>
+    <text x="592" y="300" font-size="9.5" fill="#334155">256b AXI4</text>
+
+    <line x1="747.5" y1="284" x2="747.5" y2="308" stroke="#1e293b" stroke-width="1.3" marker-start="url(#arr-start)" marker-end="url(#arr-end)"/>
+    <line x1="743.5" y1="298" x2="751.5" y2="294" stroke="#1e293b" stroke-width="1.1"/>
+    <text x="755" y="300" font-size="9.5" fill="#334155">256b</text>
+
+    <line x1="836.5" y1="284" x2="836.5" y2="308" stroke="#1e293b" stroke-width="1.3" marker-start="url(#arr-start)" marker-end="url(#arr-end)"/>
+    <line x1="832.5" y1="298" x2="840.5" y2="294" stroke="#1e293b" stroke-width="1.1"/>
+    <text x="844" y="300" font-size="9.5" fill="#334155">256b</text>
+
+    <!-- Right NoC: Constellation -->
+    <rect x="488" y="312" width="400" height="46" rx="2" fill="#e8eef5" stroke="#1e293b" stroke-width="1.4"/>
+    <text x="688" y="331" font-size="11.5" font-weight="bold" text-anchor="middle">片上网络 NoC (Constellation)</text>
+    <text x="688" y="348" font-size="10" text-anchor="middle" fill="#334155">Mesh / Line / Torus · VN0 请求 / VN1 响应</text>
+
+    <!-- Right Bus: NoC <-> Shared DDR4 -->
+    <line x1="688" y1="362" x2="688" y2="386" stroke="#1e293b" stroke-width="1.3" marker-start="url(#arr-start)" marker-end="url(#arr-end)"/>
+    <line x1="684" y1="376" x2="692" y2="372" stroke="#1e293b" stroke-width="1.1"/>
+    <text x="696" y="378" font-size="9.5" fill="#334155">256b AXI4</text>
+
+    <!-- Right Shared DDR4 -->
+    <rect x="488" y="390" width="400" height="48" rx="2" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.3"/>
+    <text x="688" y="410" font-size="11.5" font-weight="bold" text-anchor="middle">共享 DDR4 (LiteDDR4)</text>
+    <text x="688" y="427" font-size="10" text-anchor="middle" fill="#334155">四相 DFI · DDR4 x64 · 512 MiB–2 GiB</text>
+  </g>
+</svg>

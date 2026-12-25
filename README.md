@@ -4,6 +4,10 @@
 
 UniSoC 从[同一份架构配置](configs/soc_arch.yaml)生成香山与 Vortex 异构 SoC 的 CModel 参数和 RTL。两端执行相同的 RV64 固件和 Vortex 内核，支持用 CModel 初筛架构、用整机 RTL 复选。默认配置为单核香山 Kunminghu V3、双核 Vortex、1 GHz、非一致性共享 DDR4。CPU 与 GPU 共用一个内存控制器，CPU 的 L3 仍归 CPU 使用。
 
+[![UniSoC 双端架构图，左侧为 CModel，右侧为可综合 RTL，两端由 soc_arch.yaml 统一配置](docs/figures/unisoc-arch.svg)](docs/figures/unisoc-arch.svg)
+
+图中右侧为综合配置，GPU 使用 STD FPU。下文的周期对比使用 DPI 浮点仿真模型。
+
 [实验报告](results/confidence/look32/report.md) · [逐项周期](results/confidence/look32/pairs.csv) · [DSE 排名](results/confidence/look32/rank.csv) · [架构参数](docs/phase3.md) · [整机综合](results/synthesis/README.md)
 
 ## 对齐误差与 DSE 选型
